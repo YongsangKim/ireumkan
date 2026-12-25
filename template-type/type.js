@@ -1,0 +1,23 @@
+window.BigType=(box,opt)=>{
+const F='200px "Black Han Sans","Malgun Gothic",sans-serif',calm=matchMedia('(prefers-reduced-motion: reduce)'),cv=document.createElement('canvas'),g=cv.getContext('2d');
+cv.setAttribute('aria-hidden','true');box.append(cv);
+let W=0,H=0,D=1,rows=[],m={},rw=[],cw=[],heat=[],ptr=null,last=-9,raf=0,seen=true,fg=[255,255,255],hot=[255,106,69];
+const mix=(a,b,k)=>a+(b-a)*k,bump=(p,c)=>Math.exp(-((p-c)**2)/.05),now=()=>performance.now()/1000;
+const measure=()=>{g.font=F;for(const c of rows.flat()){const t=g.measureText(c),l=-t.actualBoundingBoxLeft;m[c]={l,w:Math.max(8,t.actualBoundingBoxRight-l),a:t.actualBoundingBoxAscent,h:Math.max(8,t.actualBoundingBoxAscent+t.actualBoundingBoxDescent)}}};
+const draw=(t,snap)=>{const live=ptr&&t-last<2.5,px=live?ptr[0]:.5+.42*Math.sin(t*.7),py=live?ptr[1]:.5+.42*Math.sin(t*.47+1),k=snap?1:.09,gap=Math.max(7,W*.009);
+g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.font=F;
+rows.forEach((r,i)=>{rw[i]=mix(rw[i],.6+1.2*bump(py,(i+.5)/rows.length),k)});
+const rs=rw.reduce((a,b)=>a+b,0),h0=H-gap*(rows.length-1);let y=0;
+rows.forEach((r,i)=>{const h=h0*rw[i]/rs;r.forEach((c,j)=>{cw[i][j]=mix(cw[i][j],.6+1.1*bump(px,(j+.5)/r.length),k)});
+const cs=cw[i].reduce((a,b)=>a+b,0),w0=W-gap*(r.length-1);let x=0;
+r.forEach((c,j)=>{const w=w0*cw[i][j]/cs,q=m[c],on=live&&px*W>=x&&px*W<=x+w&&py*H>=y&&py*H<=y+h,e=heat[i][j]=mix(heat[i][j],on?1:0,snap?1:.16);
+g.save();g.translate(x,y);g.scale(w/q.w,h/q.h);g.fillStyle=`rgb(${fg.map((v,n)=>mix(v,hot[n],e)|0)})`;g.fillText(c,-q.l,q.a);g.restore();x+=w+gap});y+=h+gap})};
+const loop=()=>{raf=0;draw(now());kick()};
+const kick=()=>{if(!raf&&seen&&!calm.matches&&rows.length)raf=requestAnimationFrame(loop)};
+const still=()=>{if(W&&rows.length)draw(calm.matches?1.2:now(),true)};
+const set=o=>{if(o.fg)fg=o.fg;if(o.hot)hot=o.hot;if(o.rows){rows=o.rows.map(r=>[...r]).filter(r=>r.length);rw=rows.map(()=>1);cw=rows.map(r=>r.map(()=>1));heat=rows.map(r=>r.map(()=>0));measure();const mine=rows;document.fonts.load(F,rows.flat().join('')).then(()=>{if(mine===rows){measure();still()}},()=>{})}still();kick()};
+const at=e=>{const b=cv.getBoundingClientRect();ptr=[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height];last=now()};
+box.addEventListener('pointermove',at);box.addEventListener('pointerdown',at);
+const ro=new ResizeObserver(()=>{D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;still()});ro.observe(cv);
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;kick()});io.observe(box);
+set(opt);return {set}};

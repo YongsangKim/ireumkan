@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>묵향서실</title>
+<meta name="claude:search" content="서실과 캘리그라피 공방 홈페이지 템플릿. 먹 산수 위에 먹이 번지고, 수업, 족자 작품, 글귀 써 보기, 글씨 의뢰, 서실 안내, 신청 칸이 이어진다. Korean ink wash calligraphy studio website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#class">본문으로 건너뛰기</a>
+<header id="head"><a class="logo" href="#top" data-shop="name">묵향서실</a>
+<button id="more" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#class">수업</a><a href="#works">작품</a><a href="#order">글씨 의뢰</a><a href="#room">서실</a><a href="#ask">신청</a></nav></header>
+<main>
+<section id="top"><canvas id="land" aria-hidden="true"></canvas><canvas id="ink" aria-hidden="true"></canvas>
+<h1 id="title"></h1><div class="seal"></div>
+<div class="copy"><p>붓을 처음 잡는 분도 두 시간이면 한 장을 완성합니다. 종이와 먹은 서실에 준비되어 있습니다.</p><a class="go" href="#ask" data-kind="하루 수업">하루 수업 신청</a></div></section>
+<section id="class"><h2>수업</h2><div id="classes"></div></section>
+<section id="works"><div class="bar"><h2>작품</h2><div><button id="prev" aria-label="이전 작품"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button id="next" aria-label="다음 작품"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
+<div id="wall" tabindex="0" role="group" aria-label="작품 족자, 좌우로 넘겨 보기"></div></section>
+<section id="order"><div class="say"><h2>글씨 의뢰</h2><p>쓰고 싶은 글귀를 적어 보세요. 실제 작품은 붓으로 새로 씁니다.</p>
+<label for="word">글귀 (열두 자까지)<input id="word" maxlength="12" value="봄은 온다" autocomplete="off"></label>
+<fieldset><legend>곁들일 그림</legend><div class="row" id="arts"></div></fieldset></div>
+<div id="sheet"><canvas aria-hidden="true"></canvas><p id="out" aria-live="polite"></p><div class="seal"></div></div>
+<div class="cost"><table><caption>의뢰 비용</caption><tbody id="costs"></tbody></table>
+<a class="go" id="orderGo" href="#ask">이 글귀로 의뢰하기</a></div></section>
+<section id="room"><div><h2>서실</h2><p class="big" id="open"></p><table><caption>여는 시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+<svg id="desk" viewBox="0 0 640 640" role="img" aria-label="벼루와 붓, 먹, 종이가 놓인 책상">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b5256"/><stop offset="1" stop-color="#1b1f22"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c9a0"/><stop offset=".5" stop-color="#b89f68"/><stop offset="1" stop-color="#8a7343"/></linearGradient><radialGradient id="g3"><stop offset="0" stop-color="#3c464b"/><stop offset="1" stop-color="#07090a"/></radialGradient></defs>
+<path d="M60 74 418 42 452 560 96 592Z" fill="#15181a" opacity=".16" transform="translate(14 16)"/><path d="M60 74 418 42 452 560 96 592Z" fill="#fbfbf9"/>
+<path d="M132 190C190 150 300 150 352 176 372 188 352 204 330 200 262 188 200 196 160 216 134 226 112 206 132 190Z" fill="#15181a"/><path d="M246 236C262 232 276 246 274 270 268 340 262 400 236 470 230 484 216 478 220 462 236 392 240 320 234 256 234 244 238 238 246 236Z" fill="#15181a"/><path d="M286 330C322 340 350 372 366 408 370 424 350 428 340 414 322 386 302 364 280 350 270 340 274 328 286 330Z" fill="#15181a"/>
+<rect x="372" y="500" width="42" height="42" rx="6" fill="#b3261e"/>
+<g transform="rotate(5 520 220)"><rect x="438" y="84" width="180" height="270" rx="22" fill="#15181a" opacity=".22" transform="translate(12 14)"/><rect x="438" y="84" width="180" height="270" rx="22" fill="url(#g1)"/><rect x="456" y="102" width="144" height="234" rx="14" fill="#24292c"/><ellipse cx="528" cy="156" rx="60" ry="40" fill="url(#g3)"/><path d="M486 142Q510 126 546 132" stroke="#9aa5aa" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/><path d="M458 210H598V322Q598 334 586 334H470Q458 334 458 322Z" fill="#343b3f"/></g>
+<g transform="rotate(-38 470 470)"><path d="M250 476H640V500H250Z" fill="#15181a" opacity=".18"/><rect x="290" y="456" width="350" height="24" rx="6" fill="url(#g2)"/><path d="M392 456V480M500 456V480M596 456V480" stroke="#6e5a30" stroke-width="3"/><rect x="262" y="452" width="34" height="32" rx="5" fill="#2b2f31"/><path d="M264 453C220 446 176 456 140 470 178 482 222 490 264 483Z" fill="#15181a"/><path d="M262 460C232 454 206 458 184 464" stroke="#5d666a" stroke-width="3" fill="none"/></g></svg></section>
+<section id="ask"><div><h2>신청</h2><p>수업은 하루 전까지, 글씨 의뢰는 필요한 날 2주 전까지 알려 주세요.</p></div>
+<form id="form"><fieldset><legend>무엇을 도와드릴까요?</legend><div class="row" id="kinds"></div></fieldset>
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">바라는 날<input id="f-date" name="바라는 날" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="4" required></textarea></label>
+<div class="wide"><button class="go" id="send">신청 보내기</button><p id="result" role="status"></p></div></form></section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 비용, 작품은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="ink.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

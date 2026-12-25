@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이름칸 | 홈페이지 템플릿</title>
+<meta name="claude:search" content="이름칸, 홈페이지 템플릿 목록 사이트. 가게 이름을 넣으면 카페, 서실, 전시 템플릿에 바로 들어간 모습을 PC와 폰 화면으로 보고, 고른 설정 그대로 제작 문의를 적는다. Website template gallery with live preview and inquiry form.">
+<meta name="description" content="가게 이름을 넣어 보고 고르는 홈페이지 템플릿, 이름칸. U-VIBE 제작.">
+<link rel="canonical" href="https://template.uvibe.kr/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="이름칸"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이름칸 | 홈페이지 템플릿"><meta property="og:description" content="가게 이름을 넣어 보고 고르는 홈페이지 템플릿. 카페, 공방, 전시에 맞는 모습을 PC와 폰 화면으로 바로 확인하세요.">
+<meta property="og:url" content="https://template.uvibe.kr/"><meta property="og:image" content="https://template.uvibe.kr/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#list">템플릿 목록으로 건너뛰기</a>
+<header><a class="logo" href="#top"><img src="logo.svg" alt="이름칸" width="89" height="30"><span>홈페이지 템플릿</span></a>
+<nav><a href="#list">템플릿</a><a href="#ways">가격</a><a href="#ask" class="cta">제작 문의</a></nav></header>
+<main id="home">
+<section id="top"><div class="say"><h1>내 가게 이름을<br>넣어 보고 고르는<br>홈페이지</h1><p>이름을 적으면 미리보기에 바로 들어갑니다. 마음에 들면 보던 모습 그대로 문의하세요.</p>
+<label for="name">가게 이름<input id="name" class="shop" maxlength="10" placeholder="예: 봄날식당" autocomplete="organization"></label>
+<div class="tabs" id="tabs" role="group" aria-label="미리 볼 템플릿"></div>
+<a class="btn" id="open" href="#color">자세히 보기</a></div>
+<div class="stage" id="hero"></div></section>
+<section id="list"><h2>템플릿</h2><div class="chips" id="fits" role="group" aria-label="업종으로 고르기"></div><div id="cards"></div><p id="next"></p></section>
+<section id="ways"><h2>받는 방법 두 가지</h2><div id="wayList"></div></section>
+<section id="how"><h2>맞춤 제작은 이렇게 진행합니다</h2><ol><li><b>고르기</b>템플릿에 가게 이름을 넣어 보고 마음에 드는 것을 고릅니다.</li><li><b>문의하기</b>보던 이름과 색이 문의 내용에 함께 담깁니다.</li><li><b>내용 맞추기</b>가게 문구와 사진을 넣고 PC와 폰에서 함께 확인합니다.</li><li><b>게시하기</b>완성된 홈페이지를 인터넷에 올립니다.</li></ol></section>
+<section id="ask"><div><h2>제작 문의</h2><p>아직 정하지 못한 것이 있어도 괜찮습니다. 아는 만큼만 적어 주세요.</p><div id="picked"></div></div>
+<form id="form"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><fieldset><legend>템플릿</legend><div class="chips" id="f-tpl"></div></fieldset><fieldset><legend>받는 방법</legend><div class="chips" id="f-way"></div></fieldset>
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-text" class="wide">하고 싶은 말<textarea id="f-text" name="내용" rows="4"></textarea></label>
+<div class="wide privacy"><p id="privacyText">이름, 연락처, 문의 내용은 문의 답변에만 쓰고 답변이 끝나면 지웁니다. 문의는 메일 전송 서비스 FormSubmit을 거쳐 전달됩니다. 동의하지 않으셔도 되지만, 그러면 문의를 받을 수 없습니다.</p><label for="f-agree" class="agree"><input type="checkbox" id="f-agree" name="개인정보 동의" value="동의함" required aria-describedby="privacyText">개인정보 수집과 이용에 동의합니다</label></div>
+<div class="wide"><button class="btn" id="send">문의 보내기</button><p id="result" role="status"></p></div></form></section>
+</main>
+<main id="detail" hidden>
+<a class="back" href="#list">템플릿 목록</a>
+<div class="desk"><div class="panel"><h1 id="d-name" tabindex="-1"></h1><p id="d-line"></p>
+<label for="d-shop">가게 이름<input id="d-shop" class="shop" maxlength="10"></label>
+<label for="d-phrase" id="d-phraseBox"><span></span><input id="d-phrase" maxlength="14"></label>
+<fieldset id="d-colorBox"><legend>색</legend><div class="chips" id="d-colors"></div></fieldset>
+<a class="btn" id="d-ask" href="#ask">이 모습으로 문의하기</a></div>
+<div class="view" id="view"><div class="tools"><div class="tabs" role="group" aria-label="화면 크기"><button data-mode="pc" aria-pressed="true">PC</button><button data-mode="phone" aria-pressed="false">폰</button></div><button id="full" aria-pressed="false">크게 보기</button></div><div class="stage" id="live"></div></div></div>
+<div class="facts"><div><h2>어떤 템플릿인가요</h2><p id="d-text"></p><p id="d-fit"></p></div><div><h2>들어 있는 것</h2><ul id="d-parts"></ul></div><div><h2>가격</h2><ul id="d-price"></ul></div></div>
+</main>
+<footer><img src="logo-white.svg" alt="이름칸" width="77" height="26"><p>U-VIBE 제작</p><a href="https://uvibe.kr">uvibe.kr</a></footer>
+<script src="data.js"></script><script src="script.js"></script>
+</body></html>
