@@ -60,13 +60,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-way]');if(
 addEventListener('message',e=>{const d=e.data;if(!d||d.kind!=='uvibe-color'||d.color===st.color||![...document.querySelectorAll('.stage iframe')].some(f=>f.contentWindow===e.source))return;const t=T.find(t=>t.colors);if(!t.colors.some(c=>c[0]===d.color))return;st.color=d.color;all('#d-colors input').forEach(i=>i.checked=i.value===d.color);sync()});
 addEventListener('hashchange',route);route();if(kept&&!by(location.hash.slice(1))){setRadio('템플릿',kept);sync()}
 
-form.addEventListener('input',()=>{$('result').textContent='';recap();save()});
+let askId='';
+form.addEventListener('input',()=>{askId='';$('result').textContent='';recap();save()});
 form.addEventListener('submit',async e=>{e.preventDefault();const {_honey,...f}=read(),r=$('result');if(_honey)return;
 if(!f['이름'].trim()||!f['연락처'].trim()){r.textContent='이름과 연락처를 적어 주세요.';return}
-const v={...f,미리보기:summary().join(' / ')||'없음',_subject:`[이름칸 문의] ${f['템플릿']} · ${f['이름'].trim()}`,_cc:S.formCc.join(String.fromCharCode(64)),_template:'table',_captcha:'false'};
+const v={...f,미리보기:summary().join(' / ')||'없음',_id:askId=askId||Date.now()+'-'+Math.random().toString(36).slice(2)};
 if(!S.formUrl){r.textContent='아직 문의 접수를 연결하지 않아 실제로 보내지 않았습니다.';return}
-$('send').disabled=true;r.textContent='보내는 중입니다. 1분쯤 걸릴 수 있습니다. 창을 닫지 말아 주세요.';
-try{const q=await fetch(S.formUrl,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(v)}),j=await q.json().catch(()=>({}));if(!q.ok||String(j.success)!=='true')throw 0;['f-name','f-contact','f-text'].forEach(i=>$(i).value='');$('f-agree').checked=false;save();r.textContent='문의를 보냈습니다. 확인하고 연락드리겠습니다.'}
+$('send').disabled=true;r.textContent='보내는 중입니다. 잠시만 기다려 주세요.';
+try{const q=await fetch(S.formUrl,{method:'POST',body:JSON.stringify(v)}),j=await q.json().catch(()=>({}));if(!q.ok||String(j.success)!=='true')throw 0;askId='';['f-name','f-contact','f-text'].forEach(i=>$(i).value='');$('f-agree').checked=false;save();r.textContent='문의를 보냈습니다. 확인하고 연락드리겠습니다.'}
 catch{r.textContent='문의를 보내지 못했습니다. 잠시 뒤 다시 보내 주세요.'}
 $('send').disabled=false});
 }

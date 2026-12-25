@@ -1,6 +1,5 @@
 window.SITE = {
-  formUrl: 'https://formsubmit.co/ajax/bea70531511ca6a42bce51ef53196fd7',
-  formCc: ['5happy31', 'naver.com'],
+  formUrl: 'https://script.google.com/macros/s/AKfycbztIqi0OoJ6Gu53tcZ4AA_prF6b9XYg8g6xVJnQVmpybKSwVUckOlxvPRRObp9rPVo4/exec',
   templates: [
     {
       id: 'color', path: 'template-color/', name: '컬러 드렌치', back: '#f4622a', on: '#430d02',
