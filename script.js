@@ -30,7 +30,7 @@ $('fits').innerHTML=fits.map((f,i)=>`<button data-fit="${esc(f)}" aria-pressed="
 $('cards').innerHTML=T.map(t=>`<a class="card" href="#${t.id}" data-card="${t.id}"><span class="shot" style="--back:${t.back}"><img class="pc" src="img/${t.id}-pc.jpg" alt="" width="1280" height="800"><img class="ph" src="img/${t.id}-phone.jpg" alt="" width="390" height="780"></span><h3>${esc(t.name)}</h3><p>${esc(t.line)}</p><small>${esc(t.fit.join(', '))}</small></a>`).join('');
 $('fits').onclick=e=>{const b=e.target.closest('button');if(!b)return;all('#fits button').forEach(x=>x.setAttribute('aria-pressed',x===b));all('.card').forEach(c=>c.hidden=b.dataset.fit!=='전체'&&!by(c.dataset.card).fit.includes(b.dataset.fit))};
 
-const setRadio=(name,v)=>all(`#form [name="${name}"]`).forEach(r=>r.checked=r.value===v);
+const setRadio=(name,v)=>{const l=all(`#form [name="${name}"]`);if(l.some(r=>r.value===v))l.forEach(r=>r.checked=r.value===v)};
 const chosen=()=>T.find(t=>t.name===read()['템플릿']);
 const summary=()=>{const t=chosen(),a=[];if(st.name.trim())a.push('가게 이름: '+st.name.trim());if(t?.colors){const c=t.colors.find(c=>c[0]===st.color)||t.colors[0];a.push('색: '+c[1])}if(t?.phrase&&(st.phrase[t.id]||'').trim())a.push('글귀: '+st.phrase[t.id].trim());return a};
 const recap=()=>{const a=summary();$('picked').innerHTML='<b>함께 보낼 미리보기 설정</b>'+(a.length?a.map(x=>`<div>${esc(x)}</div>`).join(''):'<div>아직 넣어 본 내용이 없습니다.</div>')};
