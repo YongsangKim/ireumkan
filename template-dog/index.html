@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>털뭉치</title>
+<meta name="claude:search" content="반려견 미용실 홈페이지 템플릿. 미용 테이블 위 강아지의 크기와 털 길이를 덧날 단추나 막대로 맞추면 모습이 바뀌고 목욕, 부분 미용, 전체 미용 가격과 걸리는 시간이 나온다. 가격표, 미용하는 날 순서, 미용 모양, 미용사, 영업시간, 예약 문의가 이어지는 청록색 원페이지. Dog grooming website template with a fur length picker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&family=Noto+Sans+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="tub">
+<a class="skip" href="#price">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">털뭉치</a>
+<button id="more" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#price">가격</a><a href="#day">미용하는 날</a><a href="#looks">미용 모양</a><a href="#people">미용사</a><a href="#store">오시는 길</a><a href="#ask">예약 문의</a></nav></header>
+<main>
+<section id="top"><h1 id="title"></h1>
+<div id="sizes" role="group" aria-label="강아지 크기 고르기"></div>
+<div id="pic"></div>
+<div id="table"><p id="lenCap"></p><div id="guards" role="group" aria-label="털 길이 고르기"></div><input type="range" id="len" min="0" step="1" aria-label="털 길이 막대"></div>
+<div id="bill"><div id="cares" role="group" aria-label="미용 고르기"></div><p id="sum" aria-live="polite"><strong id="won"></strong><span id="time"></span></p><a class="go" href="#ask">이대로 예약 문의</a></div></section>
+<section id="price"><h2>가격</h2><table id="board"></table><div class="under"><div><h3>털 길이에 따라 더하는 금액</h3><ol id="adds"></ol><p id="priceNote"></p></div><div><h3>따로 더할 수 있는 것</h3><ul id="extras"></ul></div></div></section>
+<section id="day"><div><h2>미용하는 날</h2><h3>오기 전에</h3><ul id="bring"></ul></div><ol id="steps"></ol></section>
+<section id="looks"><h2>미용 모양</h2><div id="cards"></div><p class="photo-note" id="photoNote" hidden></p></section>
+<section id="people"><h2>미용사</h2><div id="team"></div></section>
+<section id="store"><div><h2>오시는 길</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div><div id="front"></div></section>
+<section id="ask"><div><h2>예약 문의</h2><p>바라는 날과 아이에 대해 알려 주시면 가능한 시간을 답해 드립니다. 답을 받으셔야 예약이 정해집니다.</p><p class="big" id="guess" aria-live="polite"></p></div>
+<form id="form"><fieldset><legend>어떤 미용을 원하세요?</legend><div class="row" id="kinds"></div></fieldset>
+<label for="f-size">강아지 크기<select id="f-size" name="강아지 크기"></select></label>
+<label for="f-len">털 길이<select id="f-len" name="털 길이"></select></label>
+<label for="f-look">원하는 모양<select id="f-look" name="원하는 모양"></select></label>
+<label for="f-date">바라는 날<input id="f-date" name="바라는 날" type="date"></label>
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-text" class="wide">아이 이름과 나이, 미리 알아야 할 점<textarea id="f-text" name="내용" rows="3"></textarea></label>
+<input type="hidden" id="f-won" name="예상 금액"><input type="hidden" id="f-time" name="걸리는 시간">
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form></section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

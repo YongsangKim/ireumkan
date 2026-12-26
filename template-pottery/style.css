@@ -1,0 +1,165 @@
+[data-d]{--bg:#C9D8CE;--surface:#EDF3EE;--panel:#B7C9BD;--ink:#13221E;--muted:#314942;--accent:#8A3A24;--accent-ink:#FAF6F0;--line:#233B34;--glaze1:#6FA892;--glaze2:#467A66;--glaze-in:#335D4E;--glaze-hi:#D3F2E5;--glaze-stroke:#26473C;--clay-foot:#A87B5B;--halo:transparent;--wheel:#3A4944;--form:dark}
+[data-d=porcelain]{--bg:#EFECE6;--surface:#FAF9F6;--panel:#E0DBD1;--ink:#18243A;--muted:#3E4F69;--accent:#22447A;--accent-ink:#F7F5F0;--line:#2A3B58;--glaze1:#FAF8F2;--glaze2:#DFD9CD;--glaze-in:#C7C0B3;--glaze-hi:#FFFFFF;--glaze-stroke:#7A7265;--clay-foot:#BD9F82;--halo:transparent;--wheel:#3A4557;--form:dark}
+[data-d=blackglaze]{--bg:#191D1F;--surface:#242A2D;--panel:#121517;--ink:#EFE9DF;--muted:#C2BCB2;--accent:#7FC4B5;--accent-ink:#14211E;--line:#6C7A7F;--glaze1:#2A3035;--glaze2:#0F1214;--glaze-in:#07090A;--glaze-hi:#B5DDD3;--glaze-stroke:#7E9993;--clay-foot:#9C6F50;--halo:rgba(239,233,223,.09);--wheel:#495459;--form:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:400 17px/1.65 "Gowun Dodum","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;--side:clamp(16px,4vw,64px)}
+body[data-d=blackglaze]{color-scheme:dark}
+body,header,section,footer,.wheel-box,.controls,.match,.glaze-box{transition:background-color .35s,color .35s,border-color .35s}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--ink);color:var(--bg);padding:10px 16px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:16px;min-height:68px;padding:0 var(--side)}
+.logo{font:400 clamp(24px,2.5vw,32px)/1.2 "Song Myung","Malgun Gothic",serif;margin-right:auto;max-width:55vw;overflow-wrap:anywhere}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
+nav a:hover,footer a:hover,dd a:hover{text-decoration:underline;text-underline-offset:6px}
+h1,h2,h3{font-family:"Song Myung","Malgun Gothic",serif;font-weight:400;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5vw,68px);line-height:1.08}
+button,.go,.chip{font:400 16px/1.2 "Gowun Dodum","Malgun Gothic",sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1.5px solid var(--line);border-radius:2px;background:transparent;color:inherit;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.go:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#more{display:none;min-height:44px;padding:0 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+section{padding:clamp(52px,7vw,104px) var(--side)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 40px;margin-bottom:clamp(28px,4vw,48px);border-bottom:1.5px solid var(--line);padding-bottom:18px}
+.sec-head p{margin:0;max-width:34em;color:var(--muted)}
+
+#top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:center;padding-top:clamp(20px,3vw,40px)}
+.hero-stage{display:flex;flex-direction:column;gap:10px}
+.stage-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+h1{font-size:clamp(56px,7vw,104px);line-height:1}
+.dim{margin:0;font-size:18px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wheel-box{background:transparent;border:0;padding:4px 0 0;touch-action:pan-y;user-select:none;cursor:ew-resize}
+#wheelSvg svg{display:block;width:100%;height:auto;max-height:min(62vh,520px)}
+.wheel-hint{margin:4px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+
+.hero-panel{display:flex;flex-direction:column;gap:16px}
+.controls,.match,.glaze-box{background:var(--surface);border:1.5px solid var(--line);padding:18px 20px}
+.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.presets button{min-height:44px;padding:0 8px;font-size:15px}
+.presets button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.slider-grid{display:grid;gap:14px}
+.slider-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.slider-top span{color:var(--accent);font-weight:700}
+.slider-ctrl{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.slider-ctrl button{min-width:44px;min-height:44px;padding:0;font-size:20px}
+.slider-ctrl button[aria-disabled=true]{opacity:.45;cursor:default}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
+
+.match-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.match-top strong{font-family:"Song Myung","Malgun Gothic",serif;font-size:24px;font-weight:400}
+#matchMeta{color:var(--accent);font-variant-numeric:tabular-nums}
+#matchDesc{margin:0 0 14px;color:var(--muted)}
+.match-actions .go{width:100%}
+
+.glaze-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.glaze-label{font-size:15px;color:var(--muted)}
+#themes button{min-height:44px;padding:0 14px;font-size:15px}
+#themes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+#classes{background:var(--surface);border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+#classList{display:grid;gap:0}
+.cls-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto auto;gap:12px 24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.cls-row:last-child{border-bottom:0}
+.cls-vessel{font-family:"Song Myung","Malgun Gothic",serif;font-size:26px;color:var(--accent)}
+.cls-info h3{font-size:22px;margin-bottom:4px}
+.cls-info p{margin:0;color:var(--muted);font-size:15px}
+.cls-price{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cls-price strong{display:block;font-size:19px}
+.cls-price span{display:block;font-size:14px;color:var(--muted)}
+.cls-pick{min-height:44px;padding:0 14px;white-space:nowrap}
+
+#workList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.work-item{border-top:2px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.work-art{background:var(--surface);border:1.5px solid var(--line);aspect-ratio:4/3;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.work-art svg,.work-art img{width:100%;height:100%;object-fit:cover;display:block}
+.work-item h3{font-size:24px}
+.work-item p{margin:0;color:var(--muted)}
+
+#maker{background:var(--panel);border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(28px,5vw,72px);align-items:center}
+#makerInfo{order:1}
+#makerArt{order:2;border:1.5px solid var(--line);background:var(--surface);overflow:hidden}
+#makerArt svg,#makerArt img{display:block;width:100%;height:auto}
+#makerInfo h2{margin-bottom:8px}
+.maker-role{color:var(--accent);margin:0 0 16px}
+#makerInfo p{max-width:34em;margin:0 0 22px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1.5px solid var(--line);padding-top:16px;margin:0}
+.facts dt{font-size:14px;color:var(--muted)}
+.facts dd{margin:4px 0 0}
+
+#store{background:var(--surface);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:end;padding-bottom:0}
+#store>div:first-child{padding-bottom:clamp(44px,6vw,84px)}
+#store h2{margin-bottom:14px}
+.big{font:400 clamp(22px,2.4vw,32px)/1.35 "Song Myung","Malgun Gothic",serif;margin:0 0 18px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding-bottom:8px}
+th,td{text-align:left;padding:8px 12px;border-top:1px solid var(--line);font-weight:400}
+td{text-align:right}
+tr.today{background:var(--ink);color:var(--bg)}
+#store dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;margin:22px 0 0}
+#store dt{color:var(--muted)}
+#store dd{margin:0}
+#front svg{display:block;width:100%;height:auto}
+
+#ask{background:var(--ink);color:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(28px,5vw,80px);border-top:1.5px solid var(--line)}
+#ask p{color:inherit;opacity:.92}
+.slip{margin-top:22px;padding:16px 18px;border:1.5px dashed currentColor}
+.slip h3{font-size:20px;margin-bottom:6px}
+.slip p{margin:0;font-variant-numeric:tabular-nums}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px;color-scheme:var(--form)}
+fieldset,.wide{grid-column:1/-1}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0 0 10px}
+input:not([type=radio]):not([type=range]),textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 0;font:400 17px/1.55 "Gowun Dodum","Malgun Gothic",sans-serif;color:inherit;background:none;border:0;border-bottom:1.5px solid currentColor;border-radius:0;resize:vertical}
+.chip{position:relative;border-color:currentColor}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip:has(:checked){background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.chip:has(:focus-visible){outline:3px solid var(--bg);outline-offset:3px}
+#ask :focus-visible,footer :focus-visible{outline:3px solid var(--bg);outline-offset:3px}
+#ask .go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#ask .go:hover{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+#ask .go:focus-visible{outline:3px solid var(--bg);outline-offset:4px}
+#result{margin:14px 0 0;min-height:26px;white-space:pre-line}
+
+footer{background:var(--ink);color:var(--bg);border-top:1px solid var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:20px var(--side) 32px}
+footer b{font:400 22px/1.2 "Song Myung","Malgun Gothic",serif}
+footer p{margin:0 auto 0 0;font-size:15px;opacity:.9}
+
+@media(max-width:1020px){
+#top,#maker,#store,#ask{grid-template-columns:minmax(0,1fr)}
+#makerArt{order:1;max-width:360px}
+#makerInfo{order:2}
+#workList{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cls-row{grid-template-columns:minmax(0,1fr) auto}
+.cls-vessel{grid-column:1/-1}
+.cls-pick{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:760px){
+header{min-height:56px}
+#more{display:inline-flex}
+nav{display:none;position:absolute;inset:100% 0 auto;background:var(--ink);color:var(--bg);flex-direction:column;gap:0;padding:10px var(--side) 18px;border-bottom:1.5px solid var(--line)}
+nav.on{display:flex}
+nav a{min-height:50px;font-size:19px}
+#top{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding-top:12px;padding-bottom:36px}
+.hero-stage,.hero-panel{display:contents}
+.stage-head{order:1;gap:4px 12px}
+h1{font-size:32px}
+.dim{font-size:14px}
+.wheel-box{order:2;padding:2px 0}
+#wheelSvg svg{max-height:212px}
+.wheel-hint{font-size:12px;margin-top:2px}
+.controls{order:3;padding:10px 12px}
+.presets{gap:6px;margin-bottom:10px}
+.presets button{font-size:14px;padding:0 4px}
+.slider-grid{gap:8px}
+.slider-top{font-size:14px;margin-bottom:2px}
+.match{order:4;padding:12px 14px}
+.match-top{padding-bottom:6px;margin-bottom:6px}
+.match-top strong{font-size:19px}
+#matchDesc{font-size:14px;margin-bottom:10px}
+.glaze-box{order:5;padding:12px 14px}
+#workList,.facts,form{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.photo-note{margin:16px 0 0;text-align:right;font-size:14px;color:var(--muted)}
