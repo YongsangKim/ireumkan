@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한아름</title>
+<meta name="claude:search" content="꽃집 홈페이지 템플릿. 꽃을 한 송이씩 눌러 꽃다발을 만들고 포장지 색을 고르면 가격과 합계가 주문 문의 칸에 자동으로 이어진다. Florist custom bouquet builder one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gothic+A1:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="paper">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">한아름</a>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">꽃다발 만들기</a><a href="#catalog">꽃과 가격</a><a href="#gallery">작업</a><a href="#florist">만드는 사람</a><a href="#store">매장</a><a href="#ask">주문 문의</a></nav></header>
+<main>
+<section id="top">
+<div class="stage">
+<div class="stage-head"><span id="stemCount" aria-live="polite">0 / 15송이</span><strong id="heroTotal" aria-live="polite">0원</strong></div>
+<div class="bouquet-box" id="bouquet" role="img" aria-label="고른 꽃으로 묶은 꽃다발 그림"></div>
+<div class="wrap-bar"><span class="wrap-label">포장지</span><div class="row" id="wraps" role="group" aria-label="포장지 색 고르기"></div></div>
+</div>
+<div class="bench">
+<h1><span>오늘의</span><span>꽃다발</span></h1>
+<p class="lead">꽃을 누르면 한 송이씩 꽂히고, 빼기 단추로 줄일 수 있습니다.</p>
+<div class="picker" id="picker" role="group" aria-label="꽃 고르기"></div>
+<p class="limit-note" id="limitNote" aria-live="polite"></p>
+<div class="bench-actions"><a class="go" href="#ask" data-kind="꽃다발 주문">이 구성으로 주문 문의</a><button type="button" id="clearBouquet" class="ghost">비우기</button></div>
+</div>
+</section>
+<section id="catalog">
+<div class="sec-head"><h2>꽃과 가격</h2><p>오늘 들어온 한 송이 단가와 기본 다발 가격입니다. 아래 목록에서도 다발에 바로 더할 수 있습니다.</p></div>
+<div class="catalog-grid">
+<div class="size-col"><h3>크기별 안내</h3><ul id="sizeList"></ul></div>
+<div class="stem-col"><h3>오늘의 꽃</h3><div id="stemCatalog"></div></div>
+</div>
+</section>
+<section id="gallery">
+<div class="sec-head"><h2>작업</h2><p>계절에 따라 꽃 종류와 색감이 조금씩 달라집니다.</p></div>
+<div id="workGrid"></div><p class="photo-note" hidden></p>
+</section>
+<section id="florist"><div id="floristArt"></div><div id="floristBio"></div></section>
+<section id="store">
+<div id="front"></div>
+<div class="store-info"><h2>매장</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+</section>
+<section id="ask">
+<div class="ask-head"><h2>주문 문의</h2><p>첫 화면에서 고른 꽃과 포장지, 합계가 내용 칸에 자동으로 들어갑니다. 받으실 시각이나 카드 문구를 이어서 적어 주세요.</p><div class="slip" id="slip" aria-live="polite"></div></div>
+<form id="form"><fieldset><legend>어떤 문의인가요?</legend><div class="row" id="kinds"></div></fieldset>
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">찾으러 오실 날<input id="f-date" name="찾으러 오실 날" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="5" required></textarea></label>
+<input type="hidden" id="f-pick" name="고른 꽃"><input type="hidden" id="f-wrap" name="포장지"><input type="hidden" id="f-won" name="합계">
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form>
+</section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

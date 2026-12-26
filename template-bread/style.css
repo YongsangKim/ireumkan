@@ -1,0 +1,205 @@
+[data-d]{--bg:#F3D15B;--surface:#FFF8E6;--panel:#E7C146;--ink:#2C190B;--muted:#5A381D;--accent:#8F2D14;--accent-ink:#FFF8E6;--line:#2C190B;--tray:#3C2412;--crust1:#C87A32;--crust2:#8C4818;--crumb:#F7DEB0;--form:dark}
+[data-d=rye]{--bg:#E6D8BE;--surface:#F7F1E3;--panel:#D8C7A8;--ink:#22160E;--muted:#4F3928;--accent:#275332;--accent-ink:#F7F2E6;--line:#22160E;--tray:#3A2A1E;--crust1:#BA7030;--crust2:#7E4218;--crumb:#F2D8A7;--form:dark}
+[data-d=oven]{--bg:#221A14;--surface:#2F241C;--panel:#1A130E;--ink:#F5E9D6;--muted:#D1BEA3;--accent:#E59A38;--accent-ink:#221A14;--line:#8C735B;--tray:#140E0A;--crust1:#D48A3B;--crust2:#8D4D1A;--crumb:#F5DBA8;--form:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:400 17px/1.65 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;--side:clamp(16px,4vw,64px)}
+body[data-d=oven]{color-scheme:dark}
+body,header,section,footer,.rack,.detail,.bag{transition:background-color .35s,color .35s,border-color .35s}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--ink);color:var(--bg);padding:10px 16px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--line);display:flex;align-items:center;gap:16px;min-height:72px;padding:0 var(--side)}
+.logo{font:900 clamp(22px,2.4vw,30px)/1.2 "Hahmlet","Malgun Gothic",serif;margin-right:auto;max-width:55vw;overflow-wrap:anywhere}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+nav a:hover,footer a:hover,dd a:hover{text-decoration:underline;text-underline-offset:6px}
+h1,h2,h3{font-family:"Hahmlet","Malgun Gothic",serif;font-weight:900;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(38px,5.2vw,72px);line-height:1.08}
+button,.go,.chip{font:600 16px/1.2 "IBM Plex Sans KR","Malgun Gothic",sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:2px solid var(--line);border-radius:4px;background:transparent;color:inherit;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.go:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.ghost:hover{background:var(--ink);color:var(--bg)}
+#more{display:none;min-height:44px;padding:0 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+section{padding:clamp(52px,7vw,108px) var(--side)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:clamp(28px,4vw,52px);border-bottom:2px solid var(--line);padding-bottom:20px}
+.sec-head p{margin:0;max-width:34em;color:var(--muted)}
+
+#top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4.5vw,64px);align-items:start;padding-top:clamp(28px,4vw,56px)}
+.theme-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.theme-bar button{min-height:44px;padding:0 14px;font-size:14px}
+.theme-bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h1{font-size:clamp(54px,7.2vw,108px);line-height:1.02}
+h1 span{display:block}
+#clockTime{font-variant-numeric:tabular-nums;color:var(--accent)}
+#clockTitle{font-size:clamp(34px,4.2vw,58px);margin-top:4px}
+#clockNote{margin:16px 0 22px;font-size:18px;color:var(--muted);max-width:28em}
+
+.dial{background:var(--surface);border:2px solid var(--line);padding:18px 20px;margin-bottom:20px}
+.dial-label{display:block;font-weight:600;margin-bottom:10px}
+#timeRange{display:block;width:100%;height:44px;margin:0 0 12px;accent-color:var(--accent);cursor:pointer}
+#timeBtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#timeBtns button{min-height:44px;padding:0 6px;font-variant-numeric:tabular-nums}
+#timeBtns button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.bag{background:var(--surface);border:2px solid var(--line);padding:18px 20px}
+.bag-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+.bag-head strong{font-family:"Hahmlet","Malgun Gothic",serif;font-size:20px}
+#bagTotal{font-weight:600;font-size:20px;font-variant-numeric:tabular-nums;color:var(--accent)}
+#bagList{margin:0 0 14px;min-height:28px;font-size:16px}
+.bag-actions{display:flex;flex-wrap:wrap;gap:10px}
+.bag-actions .go{flex:1 1 160px}
+
+.hero-right{display:flex;flex-direction:column;gap:16px}
+.rack-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+.rack-hint{color:var(--muted)}
+.rack{background:var(--tray);border:3px solid var(--line);padding:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;min-height:152px;padding:12px 8px 10px;border:2px solid transparent;border-radius:2px;background:var(--surface);color:var(--ink);text-align:center}
+.slot.ready{border-color:var(--line)}
+.slot.ready:hover{border-color:var(--accent)}
+.slot.ready[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:-3px;background:var(--bg)}
+.slot.empty{background:transparent;border:2px dashed #9D8873;color:#F5E9D6;cursor:default}
+.slot-art{width:100%;height:76px;display:flex;align-items:center;justify-content:center}
+.slot-art svg,.slot-art img{width:100%;height:100%;object-fit:cover;display:block}
+.slot-name{font-weight:600;font-size:15px;line-height:1.25}
+.slot-price{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.slot-badge{position:absolute;top:6px;right:6px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.slot-wait{font-size:14px;line-height:1.4;opacity:.9;margin:auto}
+
+.detail{background:var(--surface);border:2px solid var(--line);padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:center}
+.detail h3{font-size:24px;line-height:1.2}
+.detail-meta{font-size:15px;color:var(--muted);margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.detail p{margin:0;font-size:16px}
+.qty{display:inline-flex;align-items:center;gap:8px}
+.qty button{min-width:44px;min-height:44px;padding:0 12px;font-size:20px}
+.qty span{min-width:34px;text-align:center;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.qty button[aria-disabled=true]{opacity:.45;cursor:default}
+
+#menu{background:var(--surface);border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+#ledger{display:grid;gap:28px}
+.batch{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px 36px;align-items:start;padding-top:20px;border-top:2px solid var(--line)}
+.batch:first-child{border-top:0;padding-top:0}
+.batch-time h3{font-size:32px;font-variant-numeric:tabular-nums;color:var(--accent)}
+.batch-time p{margin:4px 0 0;font-weight:600}
+.batch ul{list-style:none;margin:0;padding:0}
+.batch li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.batch li:last-child{border-bottom:0}
+.item-info strong{display:block;font-size:18px}
+.item-info span{display:block;font-size:15px;color:var(--muted)}
+.item-price{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item-add{min-height:44px;padding:0 14px;font-size:15px;white-space:nowrap}
+
+#scenes{display:grid;grid-template-columns:1.35fr 1fr;gap:24px}
+.scene-card{border:2px solid var(--line);background:var(--surface);display:flex;flex-direction:column}
+.scene-card:first-child{grid-row:span 2}
+.scene-art{background:var(--panel);border-bottom:2px solid var(--line);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.scene-card:first-child .scene-art{aspect-ratio:4/3;flex:1}
+.scene-art svg,.scene-art img{width:100%;height:100%;object-fit:cover;display:block}
+.scene-body{padding:18px 20px}
+.scene-body h3{font-size:22px;margin-bottom:6px}
+.scene-body p{margin:0;color:var(--muted)}
+
+#baker{background:var(--panel);border-top:2px solid var(--line);border-bottom:2px solid var(--line);display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+#bakerArt{border:2px solid var(--line);background:var(--surface);overflow:hidden}
+#bakerArt svg,#bakerArt img{display:block;width:100%;height:auto}
+#bakerInfo h2{margin-bottom:8px}
+.baker-role{font-weight:600;color:var(--accent);margin:0 0 16px}
+#bakerInfo p{max-width:34em;margin:0 0 24px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:2px solid var(--line);padding-top:18px;margin:0}
+.facts div{display:flex;flex-direction:column;gap:4px}
+.facts dt{font-size:14px;color:var(--muted);font-weight:600}
+.facts dd{margin:0;font-weight:600}
+
+#store{background:var(--surface);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:end;padding-bottom:0}
+#store>div:first-child{padding-bottom:clamp(44px,6vw,88px)}
+#store h2{margin-bottom:16px}
+.big{font:700 clamp(22px,2.4vw,32px)/1.35 "Hahmlet","Malgun Gothic",serif;margin:0 0 20px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:600;padding-bottom:8px}
+th,td{text-align:left;padding:8px 12px;border-top:1px solid var(--line);font-weight:400}
+td{text-align:right}
+tr.today{background:var(--ink);color:var(--bg)}
+tr.today th,tr.today td{font-weight:600}
+#store dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;margin:24px 0 0}
+#store dt{font-weight:600}
+#store dd{margin:0}
+#front svg{display:block;width:100%;height:auto}
+
+#ask{background:var(--ink);color:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(28px,5vw,80px);border-top:2px solid var(--line)}
+#ask p{color:inherit;opacity:.9}
+.ticket{margin-top:24px;padding:18px 20px;border:2px dashed currentColor}
+.ticket h3{font-size:20px;margin-bottom:8px}
+.ticket p{margin:0;font-variant-numeric:tabular-nums}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px;color-scheme:var(--form)}
+fieldset,.wide{grid-column:1/-1}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0 0 10px;font-weight:600}
+label{font-weight:600}
+input:not([type=radio]):not([type=range]),textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 0;font:400 17px/1.55 "IBM Plex Sans KR","Malgun Gothic",sans-serif;color:inherit;background:none;border:0;border-bottom:2px solid currentColor;border-radius:0;resize:vertical}
+.chip{position:relative;border-color:currentColor}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip:has(:checked){background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.chip:has(:focus-visible){outline:3px solid var(--bg);outline-offset:3px}
+#ask :focus-visible,footer :focus-visible{outline:3px solid var(--bg);outline-offset:3px}
+#ask .go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#ask .go:hover{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+#ask .go:focus-visible{outline:3px solid var(--bg);outline-offset:4px}
+#result{margin:14px 0 0;min-height:26px;white-space:pre-line}
+
+footer{background:var(--ink);color:var(--bg);border-top:1px solid var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:20px var(--side) 32px}
+footer b{font:900 22px/1.2 "Hahmlet","Malgun Gothic",serif}
+footer p{margin:0 auto 0 0;font-size:15px;opacity:.9}
+
+@media(max-width:1040px){
+#top,#scenes,#baker,#store,#ask{grid-template-columns:minmax(0,1fr)}
+.scene-card:first-child{grid-row:auto}
+#bakerArt{max-width:420px}
+}
+@media(max-width:760px){
+header{min-height:56px}
+#more{display:inline-flex}
+nav{display:none;position:absolute;inset:100% 0 auto;background:var(--ink);color:var(--bg);flex-direction:column;gap:0;padding:10px var(--side) 18px;border-bottom:2px solid var(--line)}
+nav.on{display:flex}
+nav a{min-height:50px;font-size:19px}
+#top{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding-top:12px;padding-bottom:40px}
+.hero-left,.hero-right{display:contents}
+#top h1{order:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:32px;line-height:1.1}
+#clockTitle{font-size:22px;margin-top:0}
+#clockNote{order:2;margin:0;font-size:14px;line-height:1.4}
+.dial{order:3;padding:10px 12px;margin-bottom:0}
+.dial-label{font-size:13px;margin-bottom:4px}
+#timeRange{height:44px;margin-bottom:6px}
+#timeBtns{gap:6px}
+#timeBtns button{font-size:14px;padding:0 4px}
+.rack-head{order:4;font-size:13px}
+.rack{order:5;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px}
+.slot{min-height:92px;padding:6px;gap:3px}
+.slot-art{height:38px}
+.slot-name{font-size:13px}
+.slot-price,.slot-wait{font-size:12px}
+.detail{order:6}
+.bag{order:7}
+.theme-bar{order:8;margin-bottom:0}
+.batch{grid-template-columns:minmax(0,1fr)}
+.facts{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+.detail{grid-template-columns:minmax(0,1fr)}
+.batch li{grid-template-columns:minmax(0,1fr) auto}
+.batch li .item-add{grid-column:1/-1;justify-self:start}
+form{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.photo-note{margin:16px 0 0;text-align:right;font-size:14px;color:var(--muted)}
+.batch .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.batch .pics li{border:2px solid var(--line);background:var(--bg);padding:0 0 16px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;gap:12px 16px}
+.item-pic{grid-column:1/-1;aspect-ratio:4/3;background:var(--panel);border-bottom:2px solid var(--line);overflow:hidden}
+.item-pic img,.item-pic svg{width:100%;height:100%;object-fit:cover;display:block}
+.batch .pics .item-info{grid-column:1/-1;align-self:start;padding:0 18px}
+.batch .pics .item-info strong{font-size:20px}
+.batch .pics .item-price{padding-left:18px;font-size:20px}
+.batch .pics .item-add{grid-column:auto;justify-self:end;margin-right:18px}
+@media(max-width:760px){.slot.photo .slot-art{height:72px}}
+@media(max-width:560px){.batch .pics{grid-template-columns:minmax(0,1fr);gap:18px}}

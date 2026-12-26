@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>필름실</title>
+<meta name="claude:search" content="사진관 홈페이지 템플릿. 필름 띠를 넘겨 촬영 종류를 고르고 인화 크기를 바꾸면 액자 크기와 가격, 소요시간이 바로 계산되어 촬영 예약 문의로 이어진다. Analog photo studio filmstrip one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Serif+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="baryta">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">필름실</a>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">필름과 인화</a><a href="#rates">촬영 가격</a><a href="#works">사진 예시</a><a href="#maker">찍는 사람</a><a href="#store">스튜디오</a><a href="#ask">촬영 예약</a></nav></header>
+<main>
+<section id="top">
+<div class="hero-stage">
+<div class="wall-view" id="wallView">
+<div class="frame-stage" id="frameStage" role="img" aria-label="고른 촬영 종류와 인화 크기 액자 미리보기"></div>
+<div class="dim-bar" aria-live="polite"><span id="dimLabel">13 × 18 cm</span><span id="shootLabel">가족 사진</span><span class="photo-note" hidden></span></div>
+</div>
+<div class="hero-panel">
+<div class="theme-bar" id="themes" role="group" aria-label="화면 색 고르기"></div>
+<h1><span>한 컷을</span><span>크게 남기다</span></h1>
+<p class="hero-note" id="shootNote"></p>
+<div class="quote-box" aria-live="polite"><strong id="quotePrice">0원</strong><span id="quoteTime">약 0분</span></div>
+<div class="size-wrap"><span class="ctl-label">인화 크기</span><div class="size-row" id="sizes" role="group" aria-label="인화 크기 고르기"></div></div>
+<div class="panel-cta"><a class="go" href="#ask" data-kind="촬영 예약">이 구성으로 촬영 예약</a></div>
+</div>
+</div>
+<div class="film-bar">
+<button type="button" class="film-nav" id="prevShoot" aria-label="이전 촬영 종류">◀</button>
+<div class="film-track" id="filmTrack" tabindex="0" role="region" aria-label="필름 띠 촬영 종류 고르기 (좌우 화살표나 끌기로 이동)">
+<div class="sprockets" aria-hidden="true"></div>
+<div class="film-frames" id="filmFrames" role="group" aria-label="촬영 종류 선택"></div>
+<div class="sprockets" aria-hidden="true"></div>
+</div>
+<button type="button" class="film-nav" id="nextShoot" aria-label="다음 촬영 종류">▶</button>
+</div>
+</section>
+<section id="rates">
+<div class="sec-head"><h2>촬영 가격</h2><p>촬영 시간과 기본 보정, 인화 1매가 포함된 기준입니다.</p></div>
+<div class="rates-grid">
+<div class="rate-col"><h3>촬영 종류별</h3><ul id="shootRates"></ul></div>
+<div class="rate-col"><h3>인화 크기 추가 및 옵션</h3><ul id="extraRates"></ul></div>
+</div>
+</section>
+<section id="works"><div class="sec-head"><h2>사진 예시</h2><p>인물과 빛의 균형에 집중해 유행을 타지 않게 찍습니다.</p></div><div id="workList"></div><p class="photo-note" hidden></p></section>
+<section id="maker"><div id="makerArt"></div><div id="makerBio"></div></section>
+<section id="store">
+<div class="store-info"><h2>스튜디오</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+<div id="front"></div>
+</section>
+<section id="ask">
+<div class="ask-head"><h2>촬영 예약</h2><p>위에서 고른 촬영 종류와 인화 크기, 가격·시간이 내용 칸에 자동으로 들어갑니다. 원하시는 시간대나 인원 수를 이어서 적어 주세요.</p><div class="slip" id="slip" aria-live="polite"></div></div>
+<form id="form"><fieldset><legend>어떤 예약인가요?</legend><div class="row" id="kinds"></div></fieldset>
+<input type="hidden" id="f-pick" name="촬영 종류"><input type="hidden" id="f-size" name="인화 크기"><input type="hidden" id="f-won" name="합계"><input type="hidden" id="f-time" name="걸리는 시간">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">희망 촬영일<input id="f-date" name="희망 촬영일" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="5" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form>
+</section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

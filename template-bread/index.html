@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>첫판</title>
+<meta name="claude:search" content="빵집 홈페이지 템플릿. 시계 막대를 움직이면 시각에 맞춰 진열대에 빵이 채워지고, 여러 빵을 골라 개수와 합계 금액을 예약 문의 칸으로 바로 넘긴다. Bakery bake-schedule one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;900&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="butter">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">첫판</a>
+<button id="more" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">굽는 시각</a><a href="#menu">빵과 가격</a><a href="#scene">굽는 모습</a><a href="#baker">만드는 사람</a><a href="#store">매장</a><a href="#ask">예약 문의</a></nav></header>
+<main>
+<section id="top">
+<div class="hero-left">
+<div class="theme-bar" id="themes" role="group" aria-label="화면 색 고르기"></div>
+<h1 aria-live="polite"><span id="clockTime">12:00</span><span id="clockTitle">정오 오븐</span></h1>
+<p id="clockNote"></p>
+<div class="dial">
+<label for="timeRange" class="dial-label">굽는 시각 맞추기</label>
+<input id="timeRange" type="range" min="0" max="3" step="1" value="2" aria-label="굽는 시각 막대">
+<div class="row" id="timeBtns" role="group" aria-label="시각 선택"></div>
+</div>
+<div class="bag" id="bag" aria-live="polite">
+<div class="bag-head"><strong>고른 빵</strong><span id="bagTotal">0원</span></div>
+<p id="bagList">진열대에서 빵을 눌러 담아 보세요.</p>
+<div class="bag-actions"><a class="go" href="#ask" data-kind="빵 예약">예약 문의하기</a><button type="button" id="bagClear" class="ghost">비우기</button></div>
+</div>
+</div>
+<div class="hero-right">
+<div class="rack-head"><span id="rackCount"></span><span class="rack-hint">빵을 누르면 담기고 상세 정보가 열립니다</span></div>
+<div class="rack" id="rack" role="group" aria-label="빵 진열대"></div>
+<div class="detail" id="detail" aria-live="polite"></div>
+</div>
+</section>
+<section id="menu"><div class="sec-head"><h2>빵과 가격</h2><p>시간대마다 구워지는 순서대로 정리했습니다. 목록에서도 바로 담을 수 있습니다.</p></div><div id="ledger"></div><p class="photo-note" hidden></p></section>
+<section id="scene"><div class="sec-head"><h2>굽는 모습</h2><p>반죽부터 포장까지 가게 안에서 직접 합니다.</p></div><div id="scenes"></div><p class="photo-note" hidden></p></section>
+<section id="baker"><div id="bakerArt"></div><div id="bakerInfo"></div></section>
+<section id="store"><div><h2>매장</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div><div id="front"></div></section>
+<section id="ask"><div><h2>예약 문의</h2><p>고르신 빵과 개수가 내용 칸에 함께 들어갑니다. 찾으러 오실 시각이나 남길 말씀을 이어서 적어 주세요.</p><div class="ticket" id="ticket"></div></div>
+<form id="form"><fieldset><legend>어떤 문의인가요?</legend><div class="row" id="kinds"></div></fieldset>
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">찾으러 오실 날<input id="f-date" name="찾으러 오실 날" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="5" required></textarea></label>
+<input type="hidden" id="f-pick" name="고른 빵"><input type="hidden" id="f-won" name="합계">
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form></section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>
