@@ -24,7 +24,7 @@ addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow)return;
 const ro=new ResizeObserver(fit);ro.observe(box);const v={show,clear,send:()=>{send();paint()}};views.push(v);return v};
 const hero=screen($('hero'),true),live=screen($('live'),false);
 
-const radio=(name,list,on)=>list.map(([v,t,c],i)=>`<label class="chip"><input type="radio" name="${name}" id="${name==='템플릿'?'t':name==='방법'?'w':'c'}-${i}" value="${esc(v)}"${v===on?' checked':''}>${c?`<i style="background:${c}"></i>`:''}${esc(t)}</label>`).join('');
+const radio=(name,list,on)=>list.map(([v,t,c,a=c,b=a],i)=>`<label class="chip"><input type="radio" name="${name}" id="${name==='템플릿'?'t':name==='방법'?'w':'c'}-${i}" value="${esc(v)}"${v===on?' checked':''}>${c?`<i style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></i>`:''}${esc(t)}</label>`).join('');
 const LATER='아직 고르는 중',options=key=>S.kinds.map(k=>`<optgroup label="${esc(k)}">${T.filter(t=>t.kind===k).map(t=>`<option value="${esc(t[key])}">${esc(t.name)}</option>`).join('')}</optgroup>`).join('');
 $('mini').innerHTML=options('id');$('from').textContent=S.ways[0].price+'부터';
 $('f-tpl').innerHTML=`<option>${LATER}</option>`+options('name');$('f-tpl').value=by(st.tpl).name;
@@ -49,16 +49,38 @@ const setRadio=(name,v)=>{if(name==='템플릿'){if([...$('f-tpl').options].some
 const chosen=()=>T.find(t=>t.name===read()['템플릿']);
 const summary=()=>{const t=chosen(),a=[];if(st.name.trim())a.push('가게 이름: '+st.name.trim());if(t?.colors)a.push('색: '+colorOf(t)[1]);if(t?.phrase&&(st.phrase[t.id]||'').trim())a.push('글귀: '+st.phrase[t.id].trim());return a};
 const won=s=>+s.replace(/\D/g,''),money=n=>n.toLocaleString('ko-KR')+'원';
+const label=t=>t?`<span class="kind">${esc(t.kind)}</span><b>${esc(t.name)}</b>`:`<b>${LATER}</b>`;
+const face=()=>{for(const [i,t] of [['mini',by($('mini').value)],['f-tpl',chosen()]]){const b=$(i+'-b'),h=label(t);if(b.innerHTML!==h)b.innerHTML=h}$('mini-b').setAttribute('aria-label','템플릿 고르기, 지금 '+by($('mini').value).kind+' '+by($('mini').value).name)};
 const card=()=>{const t=chosen(),i=$('f-shot');i.hidden=!t;if(t&&i.getAttribute('src')!=='img/'+t.id+'-pc.jpg')i.src='img/'+t.id+'-pc.jpg';$('f-line').textContent=t?t.line:'문의하신 뒤에 정하셔도 됩니다.'};
 const total=()=>{const f=read(),w=S.ways.find(w=>w.id===f['방법']),rows=[];if(f['방법'])rows.push([f['방법'],w?w.price:'상담 뒤 안내']);if(f['관리자'])rows.push([S.admin.id,S.admin.price]);
 const sum=w?money(won(w.price)+(f['관리자']?won(S.admin.price):0))+(w.price.endsWith('부터')?'부터':''):f['방법']?'상담 뒤 안내':'받는 방법을 골라 주세요';
 const h=rows.map(([a,b])=>`<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')+`<div class="sum"><b>예상 합계</b><strong${w?'':' class="none"'}>${esc(sum)}</strong></div><p>부가세 포함입니다. 전용 주소를 쓰시면 등록비는 해마다 실비로 따로 받습니다.</p>`;if($('total').innerHTML!==h)$('total').innerHTML=h};
-const recap=()=>{card();total();const a=summary();$('picked').innerHTML='<b>함께 보낼 미리보기 설정</b>'+(a.length?a.map(x=>`<div>${esc(x)}</div>`).join(''):'<div>아직 넣어 본 내용이 없습니다.</div>')};
+const recap=()=>{face();card();total();const a=summary();$('picked').innerHTML='<b>함께 보낼 미리보기 설정</b>'+(a.length?a.map(x=>`<div>${esc(x)}</div>`).join(''):'<div>아직 넣어 본 내용이 없습니다.</div>')};
 const sync=()=>{all('.shop').forEach(i=>{if(i.value!==st.name)i.value=st.name});views.forEach(v=>v.send());recap();save()};
 all('.shop').forEach(i=>i.addEventListener('input',()=>{st.name=i.value;$('result').textContent='';sync()}));
 const pick=(id,radio=true)=>{st.tpl=id;$('mini').value=id;$('open').href='#'+id;if(radio)setRadio('템플릿',by(id).name)};
 const choose=id=>{pick(id);hero.show(id);sync()};
 $('mini').onchange=e=>choose(e.target.value);
+
+const pk=$('pk'),pkList=$('pk-list'),sheet=matchMedia('(max-width:900px)');let pkSel=null,pkBack=false,pkWait=false;
+const pkPush=()=>{try{history.pushState({pk:1},'');pkBack=true}catch{}};
+const pkNow=()=>pkSel.id==='mini'?by(pkSel.value):chosen();
+const pkRow=(t,all1,now)=>`<button type="button" class="row" data-id="${t?t.id:''}" aria-pressed="${t===now}">${t?`<img src="img/${t.id}-pc.jpg" alt="" width="1280" height="800" loading="lazy">`:''}<span><span class="nm">${all1&&t?label(t):`<b>${esc(t?t.name:LATER)}</b>`}</span><small>${esc(t?t.fit.join(', '):'문의하신 뒤에 정하셔도 됩니다.')}</small></span>${t===now?`<em>${pkSel.id==='mini'?'지금 보는 중':'고른 템플릿'}</em>`:''}</button>`;
+const pkShow=k=>{const now=pkNow(),all1=k==='전체';all('#pk-kinds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===k));
+pkList.innerHTML=(pkSel.id==='f-tpl'?pkRow(undefined,all1,now):'')+S.kinds.filter(x=>all1||x===k).flatMap(x=>T.filter(t=>t.kind===x)).map(t=>pkRow(t,all1,now)).join('');pkList.scrollTop=0};
+const pkPlace=()=>{if(!pkSel)return;if(sheet.matches){pk.style.cssText='';return}const r=$(pkSel.id+'-b').getBoundingClientRect(),w=Math.min(480,innerWidth-32),down=innerHeight-r.bottom-24,up1=r.top-24,below=down>=420||down>=up1,h=Math.min(560,Math.max(300,below?down:up1));
+pk.style.cssText=`width:${w}px;height:${h}px;left:${Math.max(16,Math.min(r.left,innerWidth-w-16))+scrollX}px;top:${(below?r.bottom+8:r.top-8-h)+scrollY}px`};
+const pkOpen=i=>{pkSel=$(i);const now=pkNow();$('pk-now').textContent='지금 고른 것: '+(now?now.kind+', '+now.name:LATER);pkPlace();pkShow(now?now.kind:'전체');pk.showModal();$(i+'-b').setAttribute('aria-expanded',true);
+if(sheet.matches){document.body.style.overflow='hidden';if(!pkWait)pkPush()}
+const on=pkList.querySelector('[aria-pressed=true]');on.focus({preventScroll:true});pkList.scrollTop=on.offsetTop-pkList.offsetTop-(pkList.clientHeight-on.offsetHeight)/2};
+$('pk-kinds').innerHTML=['전체',...S.kinds].map(k=>`<button type="button" data-kind="${esc(k)}">${esc(k)}</button>`).join('');
+$('pk-kinds').onclick=e=>{const b=e.target.closest('button');if(b)pkShow(b.dataset.kind)};
+pkList.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=by(b.dataset.id),v=!t?LATER:pkSel.id==='mini'?t.id:t.name;if(pkSel.value!==v){pkSel.value=v;for(const n of ['input','change'])pkSel.dispatchEvent(new Event(n,{bubbles:true}))}pk.close()};
+pk.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d&&!['Home','End'].includes(e.key))return;const l=[...pkList.children],i=l.indexOf(document.activeElement);e.preventDefault();(e.key==='Home'?l[0]:e.key==='End'?l.at(-1):l[i<0?0:Math.max(0,Math.min(l.length-1,i+d))]).focus()});
+pk.addEventListener('click',e=>{if(e.target===pk)pk.close()});$('pk-x').onclick=()=>pk.close();
+pk.addEventListener('close',()=>{all('.pick').forEach(b=>b.setAttribute('aria-expanded',false));document.body.style.overflow='';if(pkBack){pkBack=false;pkWait=true;history.back()}});
+addEventListener('popstate',()=>{if(pkWait){pkWait=false;if(pk.open&&sheet.matches)pkPush();return}if(pk.open){pkBack=false;pk.close()}});addEventListener('resize',()=>{if(pk.open)pkPlace()});
+for(const i of ['mini','f-tpl'])$(i+'-b').onclick=()=>pkOpen(i);
 
 const view=$('view'),big=on=>{view.classList.toggle('on',on);$('full').textContent=on?'닫기':'크게 보기';$('full').setAttribute('aria-pressed',on);document.body.style.overflow=on?'hidden':''};
 $('full').onclick=()=>big(!view.classList.contains('on'));
