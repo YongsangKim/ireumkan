@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두바퀴</title>
+<meta name="claude:search" content="자전거 가게와 수리점 홈페이지 템플릿. 자전거 그림의 뼈대 색, 바퀴, 손잡이, 안장, 바구니 같은 부품을 이름표로 바꾸고 키 막대를 움직이면 안장 높이와 뼈대 크기, 완성차 값, 조립 날 수가 계산된다. Bicycle shop bike builder one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Gothic+Coding:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="signal">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">두바퀴</a>
+<nav id="nav"><a href="#top">맞춰 보기</a><a href="#repair">수리 값</a><a href="#sizes">뼈대 크기</a><a href="#roads">바퀴와 길</a><a href="#check">타기 전 점검</a><a href="#mechanic">정비사</a><a href="#store">안내</a><a href="#ask">문의</a></nav>
+<div class="theme-bar" id="themes" role="group" aria-label="화면 색 고르기"></div>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button></header>
+<main>
+<section id="top">
+<div class="stage" id="stage">
+<h1 id="poster"><span>내 몸에</span> <span>맞게</span></h1>
+<div class="bike" id="bike"></div>
+<svg class="leads" id="leads" aria-hidden="true"></svg>
+<div class="tabs" id="tabs" role="group" aria-label="바꿀 부품"></div>
+<div class="tags" id="tags"></div>
+</div>
+<div class="bar">
+<div class="tall">
+<label for="tall">키 <output id="tallOut" for="tall">170cm</output></label>
+<input id="tall" type="range" step="1">
+<div class="scale" id="scale" aria-hidden="true"></div>
+</div>
+<button type="button" id="bell" aria-label="벨 울리고 바퀴 돌리기"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22 C4 11 9 6 16 6 S28 11 28 22 Z" fill="currentColor"/><rect x="3" y="23" width="26" height="4" rx="2" fill="currentColor"/><rect x="14" y="2" width="4" height="4" fill="currentColor"/></svg><span>따릉</span></button>
+<dl class="nums" aria-live="polite">
+<div class="n-price"><dt>완성차 값</dt><dd id="price"></dd></div>
+<div><dt>뼈대</dt><dd id="size"></dd></div>
+<div><dt>조립</dt><dd id="days"></dd></div>
+</dl>
+<a class="go" href="#ask" data-kind="자전거 맞추기">이 자전거로 문의</a>
+</div>
+</section>
+<section id="repair" class="s-dark">
+<div class="sec-head"><h2>어디가 이상한가요?</h2><p>그림의 동그라미나 아래 이름을 누르면 증상과 수리 값이 나옵니다.</p></div>
+<div class="repair-grid">
+<div class="sheet"><div class="diagram"><svg viewBox="-10 -30 1040 640" role="img" aria-label="수리 부위를 표시한 자전거 옆모습"><use href="#bikeAll"></use></svg><div id="spots"></div></div></div>
+<div class="fix-side"><div id="fix" aria-live="polite"><h3 id="fixName"></h3><p id="fixSym"></p><p class="fix-num"><strong id="fixPrice"></strong><span id="fixTime"></span></p><button type="button" id="fixAdd" class="solid"></button></div></div>
+</div>
+<div id="repairList" role="group" aria-label="수리 항목 고르기"></div>
+</section>
+<section id="sizes" class="s-paper">
+<div class="sec-head"><h2>키와 뼈대 크기</h2><p>칸을 누르면 첫 화면 자전거가 그 크기로 바뀝니다. 다리 길이에 따라 한 크기 차이가 날 수 있어 가게에서 다시 잽니다.</p></div>
+<div id="ruler"><p class="pin" id="pin"></p><div class="bands" id="bands" role="group" aria-label="뼈대 크기 고르기"></div></div>
+</section>
+<section id="roads">
+<div class="sec-head"><h2>바퀴마다 편한 길</h2><p>타이어를 앞에서 자른 모양입니다. 폭이 넓을수록 울퉁불퉁한 길을 잘 받아 냅니다.</p></div>
+<div id="roadGrid"></div>
+</section>
+<section id="check" class="s-pop">
+<div class="check-head"><h2>타기 전 점검</h2><p class="count" aria-live="polite"><strong id="checkNum">0</strong><span id="checkAll"></span></p><p id="checkMsg"></p><button type="button" id="checkReset">표시 지우기</button></div>
+<ul id="checkList"></ul>
+</section>
+<section id="mechanic" class="s-dark"><div id="mechArt"></div><div id="mechBio"></div></section>
+<section id="store" class="s-paper">
+<div class="store-now"><h2>영업시간과 오시는 길</h2><p class="big" id="open"></p><dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+<table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+</section>
+<section id="ask">
+<div class="ask-head"><h2>문의</h2><p>고른 자전거와 수리 항목이 내용 칸에 자동으로 들어갑니다.</p><div class="slip" id="slip" aria-live="polite"></div></div>
+<form id="form"><fieldset><legend>무엇을 도와드릴까요?</legend><div class="row" id="kinds"></div></fieldset>
+<input type="hidden" id="f-color" name="뼈대 색"><input type="hidden" id="f-wheel" name="바퀴"><input type="hidden" id="f-bar" name="손잡이"><input type="hidden" id="f-saddle" name="안장"><input type="hidden" id="f-extra" name="더할 것"><input type="hidden" id="f-height" name="키"><input type="hidden" id="f-size" name="뼈대 크기"><input type="hidden" id="f-days" name="조립 날 수"><input type="hidden" id="f-won" name="완성차 값"><input type="hidden" id="f-repair" name="수리 항목">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="6" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form>
+</section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

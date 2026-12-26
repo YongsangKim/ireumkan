@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마루끝</title>
+<meta name="claude:search" content="한옥 숙소 홈페이지 템플릿. 방 안에서 문을 끌어 여닫으며 마당을 보고, 계절과 시각을 바꾸고, 방과 날 수, 인원, 아침상을 골라 값을 확인하고 예약 문의로 잇는다. Korean hanok stay interactive sliding door website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;700&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="dawn">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">마루끝</a>
+<nav id="nav"><a href="#rooms">방</a><a href="#pricing">가격</a><a href="#day">하루</a><a href="#table">아침상</a><a href="#promise">약속</a><a href="#store">오시는 길</a><a href="#ask">문의</a></nav>
+<div class="themes" id="themes" role="group" aria-label="화면 색 고르기"></div>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button></header>
+<main>
+<section id="top">
+<div class="scene" id="scene">
+<div class="opening"><svg id="yard" viewBox="0 0 900 510" preserveAspectRatio="xMidYMax slice" role="img" aria-label="마당 그림"></svg></div>
+<div class="jamb" aria-hidden="true"></div>
+<div class="floor" aria-hidden="true"><i class="spill"></i></div>
+<svg class="deco lantern" viewBox="0 0 90 140" aria-hidden="true"><ellipse cx="45" cy="130" rx="40" ry="8" fill="#000" opacity=".45"/><path d="M14 122h62l6 8H8z" fill="#3a2213"/><rect x="18" y="34" width="54" height="86" fill="#E7DBC0"/><rect class="lit" x="18" y="34" width="54" height="86" fill="#FFC457"/><circle class="lit" cx="45" cy="78" r="44" fill="#FFB43C" fill-opacity=".28"/><path d="M18 34v86M72 34v86M45 34v86M18 62h54M18 92h54" stroke="#4C301C" stroke-width="4" fill="none"/><path d="M10 34h70l-10-12H20z" fill="#4C301C"/><path d="M34 22q11-22 22 0" fill="none" stroke="#2a1a0e" stroke-width="4"/></svg>
+<svg class="deco cushion" viewBox="0 0 160 70" aria-hidden="true"><ellipse cx="80" cy="56" rx="76" ry="11" fill="#000" opacity=".4"/><path d="M24 22Q80 12 136 22Q156 40 148 52Q80 66 12 52Q4 40 24 22z" fill="#7E2E22"/><path d="M28 24Q80 16 132 24Q146 36 140 44Q80 54 20 44Q14 36 28 24z" fill="#A84A34"/><path d="M50 30Q80 26 110 30Q116 35 112 39Q80 43 48 39Q44 35 50 30z" fill="#D9B46A"/></svg>
+<div class="door dl" id="doorL"><div class="paper"><i class="shade"></i><div class="bul"><h1><span>문을 열면</span> <span>마당입니다</span></h1></div></div><button type="button" class="ring" id="ringL" role="slider" aria-label="문 열기" aria-valuemin="0" aria-valuemax="100"></button></div>
+<div class="door dr" id="doorR"><div class="paper"><i class="shade"></i><div class="bul"></div></div><span class="ring" aria-hidden="true"></span></div>
+</div>
+<div class="ctl">
+<div class="seasons" id="seasons" role="group" aria-label="계절 고르기"></div>
+<label class="time" for="hour"><output id="hourText">오후 4시</output><input type="range" id="hour" min="6" max="23" step="0.5" value="16" aria-label="시각, 아침 6시부터 밤 11시까지"></label>
+<button type="button" id="doorBtn">문 닫기</button>
+</div>
+<div class="band">
+<div class="rooms" id="roomPick" role="group" aria-label="방 고르기"></div>
+<div class="step" role="group" aria-label="묵는 날 수"><button type="button" data-step="nights" data-d="-1" aria-label="하루 줄이기">−</button><output id="nights" aria-live="polite">1박</output><button type="button" data-step="nights" data-d="1" aria-label="하루 늘리기">＋</button></div>
+<div class="step" role="group" aria-label="인원"><button type="button" data-step="people" data-d="-1" aria-label="한 명 줄이기">−</button><output id="people" aria-live="polite">2명</output><button type="button" data-step="people" data-d="1" aria-label="한 명 늘리기">＋</button></div>
+<button type="button" id="bf" aria-pressed="true">아침상</button>
+<div class="sum" aria-live="polite"><strong id="total">0원</strong><span id="note"></span></div>
+<a class="go" href="#ask" data-kind="예약 문의">예약 문의</a>
+</div>
+</section>
+<section id="rooms">
+<h2 id="roomsTitle">방은 셋입니다</h2>
+<p class="lead">위에서 본 집입니다. 방을 누르면 크기와 인원, 값이 바뀌고 위의 고른 방도 함께 바뀝니다.</p>
+<div class="rooms-grid">
+<div class="plan" id="plan">
+<div class="p-back"><span>뒷담</span></div>
+<div class="p-rooms" id="planRooms" role="group" aria-label="평면에서 방 고르기"></div>
+<div class="p-maru"><span>툇마루</span></div>
+<div class="p-yard"><i class="p-tree"></i><i class="p-jars"></i><i class="p-steps"></i><span class="p-t1">감나무</span><span class="p-t2">장독대</span><span class="p-gate">대문</span></div>
+</div>
+<div id="roomInfo" aria-live="polite"></div>
+</div>
+</section>
+<section id="pricing">
+<h2>하룻밤 값</h2>
+<p class="lead">봄과 가을은 성수기라 방값이 올라갑니다. 고른 방과 계절의 칸에 색이 칠해집니다.</p>
+<table class="price"><caption>방 하나 하룻밤 값(원)</caption><thead id="priceHead"></thead><tbody id="priceBody"></tbody></table>
+<ul class="addon" id="addon"></ul>
+</section>
+<section id="day">
+<div class="dial-wrap"><svg id="dial" viewBox="0 0 400 400" role="img" aria-label="하루 시간표를 둥글게 그린 해시계"></svg></div>
+<div class="day-text"><h2>마당의 하루</h2><ol id="dayList"></ol><p class="day-now" aria-live="polite"><b id="dayName"></b><span id="dayDesc"></span></p><button type="button" id="dayLook">이 시각의 마당 보기</button></div>
+</section>
+<section id="table">
+<div class="tb-text"><h2>아침상</h2><p class="lead" id="bfLead"></p><p class="dish-now" aria-live="polite"><b id="dishName"></b><span id="dishText"></span></p><button type="button" id="bf2" aria-pressed="true">아침상 함께 하기</button></div>
+<div class="soban" id="soban" role="group" aria-label="상 위의 그릇. 누르면 이름이 나옵니다"></div>
+</section>
+<section id="promise"><h2>머무는 약속</h2><ul id="promises"></ul></section>
+<section id="host"><div id="hostArt"></div><div id="hostText"></div></section>
+<section id="store">
+<div class="store-info"><h2>연락 시간과 오시는 길</h2><p class="big" id="open"></p><table><caption>연락 받는 시간</caption><tbody id="hours"></tbody></table></div>
+<div class="store-way"><svg id="map" viewBox="0 0 560 360" role="img" aria-label="정류장에서 돌담길을 따라 대문까지 가는 약도"></svg>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+</section>
+<section id="ask">
+<div class="ask-head"><h2>문의</h2><p>고르신 방, 계절, 날 수, 인원, 아침상, 합계가 내용 칸 첫 줄에 들어갑니다. 값은 견본이며 확정은 답장으로 알려 드립니다.</p><div class="slip" id="slip" aria-live="polite"></div></div>
+<form id="form"><fieldset><legend>무엇을 도와드릴까요?</legend><div class="row" id="kinds"></div></fieldset>
+<input type="hidden" id="f-season" name="계절"><input type="hidden" id="f-room" name="방"><input type="hidden" id="f-nights" name="묵는 날"><input type="hidden" id="f-people" name="인원"><input type="hidden" id="f-bf" name="아침상"><input type="hidden" id="f-won" name="합계">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">들어오는 날<input id="f-date" name="들어오는 날" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="5" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form>
+</section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

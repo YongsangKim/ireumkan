@@ -1,0 +1,239 @@
+[data-d]{--bg:#FFE6E8;--ink:#6A0D20;--accent:#B01439;--on:#FFFFFF;--card:#FFF9F7;--case:#7C1530;--case-ink:#FFF4F1;--cup:#C8274A;--stripe-empty:#FFF3F1;--trim:#C8274A;--band:#FFC94A;--band-ink:#4A1E00;--ice:#1F4E8C;--ice-ink:#F2F8FF;--pop:#FF9DB0;--pop-ink:#43040F}
+[data-d=mint]{--bg:#D8F2E7;--ink:#3A2115;--accent:#4A2B1C;--on:#F3FFF9;--card:#F7FFFB;--case:#3A2115;--case-ink:#F1FFF8;--cup:#1F7A62;--stripe-empty:#EFFBF5;--trim:#4A2B1C;--band:#1F6B55;--band-ink:#F5FFFA;--ice:#4A2B1C;--ice-ink:#F1FFF8;--pop:#9FE3C6;--pop-ink:#2E1A0F}
+[data-d=night]{--bg:#141B3C;--ink:#F8F1DC;--accent:#F8E7B0;--on:#141B3C;--card:#242D58;--case:#0A0F2A;--case-ink:#F8F1DC;--cup:#33428C;--stripe-empty:#1E2750;--trim:#F8E7B0;--band:#F8E7B0;--band-ink:#141B3C;--ice:#3A2A6E;--ice-ink:#F8F1DC;--pop:#6E1F3E;--pop-ink:#FFF1E8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip;--side:clamp(12px,3vw,48px);--case-h:142px;transition:background-color .35s}
+body[data-d=night]{color-scheme:dark}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+ul,ol{list-style:none;margin:0;padding:0}
+p{margin:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px}
+header{position:sticky;top:0;z-index:10;height:68px;display:flex;align-items:center;gap:18px;padding:0 var(--side);background:var(--card);border-bottom:2px solid var(--ink)}
+.logo{font:400 30px/1.2 "Bagel Fat One","Malgun Gothic",sans-serif;margin-right:auto;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+nav{display:flex;gap:clamp(12px,1.8vw,28px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px}
+nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+#themes{display:flex}
+#themes button{width:44px;height:44px;padding:0;background:none;border:0;border-radius:50%;display:grid;place-items:center}
+#themes i{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(135deg,#FFC3CD 50%,#A01535 50%)}
+#themes [data-theme=mint] i{background:linear-gradient(135deg,#A6E8CF 50%,#4A2B1C 50%)}
+#themes [data-theme=night] i{background:linear-gradient(135deg,#1B2450 50%,#F8F1DC 50%)}
+#themes [aria-pressed=true] i{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)}
+#more{display:none;min-height:44px;padding:0 14px;font-weight:600;background:none;border:2px solid var(--ink);border-radius:99px}
+
+#top{overflow-x:clip;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,33vw,460px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) var(--case-h);grid-template-areas:"t1 art t2" "opts art order" "case case case";column-gap:8px;height:calc(100svh - 68px);min-height:660px;max-height:900px}
+.awning{position:absolute;z-index:-1;left:0;right:0;top:0;bottom:var(--case-h);display:flex;flex-direction:column;overflow:hidden}
+.awning i{flex:1;position:relative;background:var(--stripe-empty);filter:drop-shadow(0 7px 4px rgba(70,10,25,.16))}
+.awning i.has{background:var(--tint)}
+[data-d=night] .awning i.has{background:var(--shade)}
+.awning::before{content:"";position:absolute;z-index:4;left:0;right:0;top:0;height:26px;background:var(--trim);-webkit-mask:linear-gradient(#000 0 0) top/100% 10px no-repeat,radial-gradient(32px 16px at 50% 0,#000 98%,#0000) 0 10px/64px 16px repeat-x;mask:linear-gradient(#000 0 0) top/100% 10px no-repeat,radial-gradient(32px 16px at 50% 0,#000 98%,#0000) 0 10px/64px 16px repeat-x}
+.awning i::before{content:"";position:absolute;left:0;right:0;top:100%;height:32px;background:var(--trim);-webkit-mask:radial-gradient(32px 31px at 50% 0,#000 98%,#0000) 0 0/64px 32px repeat-x;mask:radial-gradient(32px 31px at 50% 0,#000 98%,#0000) 0 0/64px 32px repeat-x}
+.awning i::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:inherit;-webkit-mask:radial-gradient(32px 22px at 50% 0,#000 98%,#0000) 0 0/64px 22px repeat-x;mask:radial-gradient(32px 22px at 50% 0,#000 98%,#0000) 0 0/64px 22px repeat-x}
+.awning i:nth-child(1){z-index:3}.awning i:nth-child(2){z-index:2}.awning i:nth-child(3){z-index:1}
+.t1,.t2{margin:0;font:400 clamp(44px,6.2vw,88px)/1.12 "Bagel Fat One","Malgun Gothic",sans-serif;white-space:nowrap;letter-spacing:-.01em;padding-top:clamp(22px,4.6vh,48px)}
+.t1{grid-area:t1;justify-self:end;padding-left:var(--side)}
+.t2{grid-area:t2;justify-self:start;padding-right:var(--side)}
+.art{grid-area:art;position:relative;min-height:0;margin-bottom:-18px;z-index:2;pointer-events:none}
+#stack{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+#stack .scoop,#vessel{pointer-events:auto}
+.scoop{cursor:pointer;transition:transform .45s cubic-bezier(.3,1.4,.6,1);outline:none}
+.scoop:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+.body{transform-box:fill-box;transform-origin:50% 92%;transition:transform .6s}
+.drip{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.55);transition:transform .6s}
+.melt .body{transform:scale(1.05,.93);transition:transform 5s ease-in}
+.melt .drip{transform:scaleY(1.55);transition:transform 6s ease-in}
+.drop{animation:drop .62s cubic-bezier(.45,.05,.6,1) both}
+@keyframes drop{0%{transform:translateY(-260px) scale(.94,1.08);opacity:0}18%{opacity:1}55%{transform:translateY(0) scale(1.12,.82)}75%{transform:translateY(-12px) scale(.96,1.05)}100%{transform:none}}
+#ghost{transition:transform .45s}
+#tops{pointer-events:none;transition:transform .45s cubic-bezier(.3,1.4,.6,1)}
+
+.opts{grid-area:opts;justify-self:end;margin:6px 0 40px var(--side)}
+.opts,.order{align-self:stretch;width:min(100% - var(--side),390px);display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:14px 16px;background:var(--card);border:2px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 rgba(0,0,0,.14)}
+.group b{display:block;font-size:14px;margin-bottom:5px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:50px;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;font-weight:600;font-size:15px;background:var(--card);border:2px solid var(--ink);border-radius:14px}
+.seg small{font-size:14px;font-weight:400}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:inset 0 0 0 2px var(--card)}
+.seg button:disabled{cursor:default;border-style:dashed}
+.seg button:disabled{opacity:1;color:var(--ink)}
+
+.order{grid-area:order;justify-self:start;margin:6px var(--side) 40px 0}
+#picked{display:flex;flex-direction:column;gap:5px}
+#picked li>*{width:100%;height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:99px;font-size:15px}
+#picked button{background:var(--card);border:2px solid var(--ink);font-weight:600;text-align:left}
+#picked i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink)}
+#picked small{font-size:14px;font-weight:400}
+#picked em{margin-left:auto;font-style:normal;font-size:14px;font-weight:400;text-decoration:underline;white-space:nowrap}
+#picked .empty{border:2px dashed var(--ink);background:var(--card)}
+.allergy{display:flex;align-items:center;gap:10px}
+.allergy b{font-size:14px;white-space:nowrap}
+#allergens{display:flex;gap:5px;flex:1}
+#allergens li{flex:1;text-align:center;padding:5px 0;font-size:14px;border:2px dashed var(--ink);border-radius:99px;background:var(--card);white-space:nowrap}
+#allergens li.on{border-style:solid;background:var(--ink);color:var(--bg);font-weight:600}
+.buy{display:flex;flex-direction:column;gap:8px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 4px;font-weight:600;font-size:15px}
+.sum strong{font:400 36px/1.3 "Bagel Fat One","Malgun Gothic",sans-serif;white-space:nowrap}
+.go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:99px;background:var(--accent);color:var(--on);font-weight:600;font-size:18px;box-shadow:0 5px 0 var(--case)}
+.go:hover{background:var(--ink);color:var(--bg)}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--case)}
+
+.case{grid-area:case;position:relative;background:var(--case);color:var(--case-ink);padding:19px var(--side) 4px}
+.case::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(#fff,#C3CDD3 35%,#8E9BA3 70%,#E5EBEE);box-shadow:0 6px 10px rgba(0,0,0,.28)}
+.say{position:absolute;left:var(--side);top:-32px;z-index:4;max-width:96%;white-space:nowrap;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:3px 14px;font-size:14px;font-weight:600}
+.say:empty{display:none}
+#flavors{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:4px 10px;max-width:1340px;margin:0 auto}
+#flavors button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0 4px;background:none;border:0;border-radius:14px;font-size:14px;font-weight:600;line-height:1.3;text-align:center}
+#flavors svg{width:100%;max-width:122px;height:auto;display:block;transition:transform .2s}
+#flavors button:hover svg,#flavors button:focus-visible svg{transform:translateY(-5px)}
+#flavors button:active svg{transform:translateY(2px)}
+#flavors button:focus-visible{outline-color:var(--case-ink)}
+#flavors .n{position:absolute;right:2px;top:0;min-width:24px;height:24px;border-radius:99px;background:var(--card);color:var(--ink);border:2px solid var(--ink);font-size:13px;line-height:20px}
+#flavors .n:empty{display:none}
+
+@media(max-width:1100px){nav{gap:12px}.logo{font-size:26px}}
+@media(max-width:980px){
+#more{display:inline-flex;align-items:center}
+nav{display:none;position:absolute;inset:100% 0 auto;background:var(--card);flex-direction:column;gap:0;padding:8px var(--side) 16px;border-bottom:2px solid var(--ink)}
+nav.on{display:flex}nav a{min-height:50px;font-size:18px}
+}
+@media(max-width:899px){
+header{height:60px;gap:6px}html{scroll-padding-top:60px}
+#top{display:flex;flex-direction:column;height:auto;min-height:0;max-height:none;--t:clamp(42px,11.8vw,72px);--art:clamp(282px,41svh,460px)}
+.awning{bottom:auto;height:calc(var(--t)*2.24 + var(--art) + 10px)}
+.t1,.t2{font-size:var(--t);line-height:1.12;text-align:center;padding:0;align-self:center}
+.t1{padding-top:10px}
+.art{height:var(--art);width:100%;margin-bottom:-12px}
+.case{order:1;padding:18px 8px 2px}
+.say{left:50%;transform:translateX(-50%);top:-30px;font-size:13px}
+#flavors{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 6px}
+#flavors button{font-size:13px;gap:1px;padding:4px 0 2px;letter-spacing:-.03em;white-space:nowrap}
+.opts,.order{width:min(100% - 24px,520px);align-self:center;margin:0;justify-content:flex-start;gap:12px}
+.order{order:2;margin-top:12px}
+.buy{order:-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+.sum{flex-direction:column;align-items:flex-start;gap:0;padding:0 4px;font-size:13px}
+.sum strong{font-size:28px;line-height:1.2}
+.go{font-size:16px;min-height:54px}
+.opts{order:3;margin:14px 0 28px}
+#packGroup.off{display:none}
+}
+@media(min-width:900px) and (max-height:780px){
+#picked li>*{height:36px}#picked{gap:3px}.seg button{min-height:44px}.opts,.order{padding:8px 14px;gap:4px}.go{min-height:46px}.sum strong{font-size:28px}.group b{margin-bottom:1px}.buy{gap:4px}
+.t1,.t2{padding-top:30px}
+}
+body.longname .logo{font-size:20px;white-space:normal;line-height:1.1;min-width:0;overflow-wrap:anywhere}
+
+section:not(#top){padding:clamp(52px,7vw,104px) var(--side)}
+h2{margin:0;font:400 clamp(38px,5vw,68px)/1.15 "Bagel Fat One","Malgun Gothic",sans-serif}
+h3{margin:0;font-size:19px;font-weight:600}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.head p{max-width:34em}
+.pill,#tubList button{min-height:46px;padding:0 20px;border-radius:99px;border:2px solid currentColor;background:none;font-weight:600}
+
+#tubs{background:var(--case);color:var(--case-ink);border-top:14px solid var(--trim)}
+#tubList{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:44px 24px;grid-auto-flow:dense}
+#tubList li{display:flex;flex-direction:column;gap:6px}
+#tubList:has(.photo){align-items:start}
+#tubList .pic{border-bottom:12px solid #C9D3D8;box-shadow:0 10px 12px -6px rgba(0,0,0,.5);margin-bottom:8px}
+#tubList svg{display:block;width:100%;height:auto}
+#tubList li.photo{grid-column:span 2}
+#tubList img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#tubList h3{font:400 26px/1.3 "Bagel Fat One","Malgun Gothic",sans-serif}
+#tubList p{font-size:14px;flex:1}
+.left{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;white-space:nowrap}
+.left i{flex:1;height:12px;border-radius:9px;background:rgba(0,0,0,.35);border:1px solid var(--case-ink);overflow:hidden}.left b{display:block;height:100%}
+#tubList button{font-size:14px;margin-top:4px}
+#tubList button:hover{background:var(--case-ink);color:var(--case)}
+#tubs :focus-visible,#ask>.ask-head :focus-visible{outline-color:var(--case-ink)}
+
+#pricing{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 clamp(32px,6vw,96px)}
+#pricing .head{grid-column:1/-1}
+#priceStacks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;align-self:start;padding:24px 12px;border-radius:200px 200px 24px 24px;background:var(--pop);color:var(--pop-ink)}
+#priceStacks li{display:flex;flex-direction:column;align-items:center;text-align:center}
+#priceStacks svg{width:min(100%,150px);height:auto;margin-bottom:10px}
+#priceStacks li:nth-child(1) svg{clip-path:inset(33% 0 0 0);margin-top:-30%}
+#priceStacks li:nth-child(2) svg{clip-path:inset(16% 0 0 0);margin-top:-15%}
+#priceStacks strong{font:400 clamp(22px,3.2vw,44px)/1.3 "Bagel Fat One","Malgun Gothic",sans-serif;white-space:nowrap}
+#priceList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px;align-content:start}
+#priceList h3{padding-bottom:8px;border-bottom:4px solid var(--trim)}
+#priceList li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--ink);font-size:15px}
+#priceList li span:last-child{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+
+#making{background:var(--band);color:var(--band-ink)}
+#steps{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px;counter-reset:step}
+#steps::before{content:"";position:absolute;left:0;right:0;top:118px;height:18px;border-radius:9px;background:linear-gradient(#fff,#9BA9B1 60%,#D8E0E4)}
+#steps li{position:relative;text-align:center}
+#steps svg{display:block;width:100%;max-width:140px;height:150px;margin:0 auto 12px;position:relative;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+#steps time{display:block;font:400 30px/1.3 "Bagel Fat One","Malgun Gothic",sans-serif}
+#steps p{font-size:14px;margin-top:6px}
+
+#packing{background:var(--ice);color:var(--ice-ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.pack-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.pack-copy label{display:flex;justify-content:space-between;align-self:stretch;align-items:baseline;font-weight:600;margin-top:14px}
+#minLabel{font:400 32px/1.2 "Bagel Fat One","Malgun Gothic",sans-serif}
+#minutes{width:100%;height:44px;margin:0;accent-color:var(--ice-ink);cursor:pointer}
+.grams{display:flex;align-items:baseline;gap:14px;font-weight:600}
+.grams strong{font:400 clamp(56px,8vw,112px)/1.1 "Bagel Fat One","Malgun Gothic",sans-serif}
+#usePack:hover{background:var(--ice-ink);color:var(--ice)}
+#packing :focus-visible{outline-color:var(--ice-ink)}
+#iceArt svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
+
+#maker{background:var(--pop);color:var(--pop-ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,5vw,80px);align-items:center}
+#makerArt{width:100%;max-width:460px;justify-self:end}
+#makerArt svg,#makerArt img{display:block;width:100%;height:auto}
+#makerArt img{aspect-ratio:1;object-fit:cover;border-radius:50%}
+#makerRole{font-weight:600}
+#makerName{font-size:clamp(56px,9vw,128px)}
+#makerBio{font-size:clamp(19px,2vw,26px);line-height:1.7;max-width:22em;margin-top:16px}
+
+#store{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+#front svg{display:block;width:100%;height:auto}
+.big{font:400 clamp(24px,2.6vw,34px)/1.4 "Bagel Fat One","Malgun Gothic",sans-serif;margin:14px 0;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 12px;text-align:left;font-weight:400;border-bottom:1px solid var(--ink)}td{text-align:right}
+tr.today{background:var(--ink);color:var(--bg)}tr.today th,tr.today td{font-weight:600}
+.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:22px 0 0}
+dt{font-weight:600}dd{margin:0}
+#tel{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+.info dt:last-of-type{align-self:center}
+
+#ask{background:var(--case);color:var(--case-ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ask-head>p{margin:14px 0 24px}
+.ticket{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;padding:22px 20px;background:var(--card);color:var(--ink);border-radius:20px;border:3px dashed var(--trim)}
+#slipArt svg{display:block;width:100%;height:auto}
+#slip strong{font:400 36px/1.3 "Bagel Fat One","Malgun Gothic",sans-serif}
+#slip dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:14px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;background:var(--card);color:var(--ink);padding:clamp(18px,3vw,40px);border-radius:28px}
+fieldset,.wide{grid-column:1/-1}fieldset{border:0;margin:0;padding:0}legend{padding:0 0 10px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:99px;font-weight:600;font-size:15px}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip:has(:checked){background:var(--ink);color:var(--bg)}
+.chip:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+form label:not(.chip){font-weight:600;font-size:15px}
+input:not([type=radio],[type=range],[type=hidden]),textarea{display:block;width:100%;min-height:48px;margin-top:5px;padding:10px 14px;font:400 16px/1.5 "IBM Plex Sans KR","Malgun Gothic",sans-serif;color:inherit;background:var(--bg);border:2px solid var(--ink);border-radius:14px;resize:vertical}
+#send{width:100%;border:0;cursor:pointer}
+#result{margin:12px 0 0;font-weight:600;white-space:pre-line}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:22px var(--side) 32px;background:var(--card);border-top:2px solid var(--ink)}
+footer b{font:400 24px/1.3 "Bagel Fat One","Malgun Gothic",sans-serif;overflow-wrap:anywhere}footer p{margin-right:auto;font-size:14px}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+@media(max-width:899px){
+section:not(#top){padding:48px 16px}
+#tubList{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}
+#tubList h3{font-size:21px}#tubList p,.left{font-size:13px}.left{flex-direction:column;align-items:stretch;gap:3px}.left i{flex:none}
+#tubList button{padding:0 6px}
+#pricing,#packing,#maker,#store,#ask{grid-template-columns:minmax(0,1fr)}
+#priceStacks{margin-bottom:32px}
+#steps{grid-auto-flow:row;gap:26px}
+#steps::before{left:44px;right:auto;top:0;bottom:0;width:14px;height:auto;background:linear-gradient(90deg,#fff,#9BA9B1 60%,#D8E0E4)}
+#steps li{display:grid;grid-template-columns:100px minmax(0,1fr);column-gap:16px;text-align:left;align-items:center}
+#steps svg{grid-row:1/4;height:116px;margin:0}
+#makerArt{justify-self:center}
+}
+@media(max-width:560px){#priceList,form{grid-template-columns:minmax(0,1fr)}form>*{grid-column:1/-1}.ticket{grid-template-columns:72px minmax(0,1fr)}
+body.longname .logo{font:600 14px/1.2 "IBM Plex Sans KR","Malgun Gothic",sans-serif}body.longname #themes button{width:34px}body.longname header{gap:4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

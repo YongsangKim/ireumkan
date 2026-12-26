@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>빳빳</title>
+<meta name="claude:search" content="세탁소 수선 홈페이지 템플릿. 천장 레일에 옷을 걸면 보관증에 한 줄씩 찍히고 합계와 찾는 날이 계산되어 문의로 이어진다. Laundry and alterations one-page website template with clothing rail and receipt.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gothic+A1:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="sky">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".28" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+<linearGradient id="drop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B87A"/><stop offset="1" stop-color="#9A6433"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7F9"/><stop offset="1" stop-color="#7D8A94"/></linearGradient>
+<linearGradient id="film" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".4" stop-color="#fff" stop-opacity=".07"/><stop offset=".75" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+</defs></svg>
+<header><a class="logo" href="#top" data-shop="name">빳빳</a>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">옷 걸어 보기</a><a href="#prices">세탁 가격</a><a href="#stains">얼룩 안내</a><a href="#route">맡기는 길</a><a href="#repairs">수선</a><a href="#store">오시는 길</a><a href="#ask">문의</a></nav></header>
+<main>
+<section id="top">
+<div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="closet">
+<div class="view" id="view" role="group" aria-label="레일에 걸린 옷"><div class="track" id="track"></div></div>
+<button type="button" class="arrow" id="prev" aria-label="왼쪽 옷 보기">‹</button>
+<button type="button" class="arrow" id="next" aria-label="오른쪽 옷 보기">›</button>
+</div>
+<div class="headline">
+<h1>맡길 옷을 <br class="m">걸어 보세요</h1>
+<p class="hint">아래 옷을 누르면 레일에 걸립니다. 걸린 옷을 다시 누르면 빠집니다.</p>
+<div id="themes" role="group" aria-label="화면 색 고르기"></div>
+</div>
+<div class="counter">
+<div id="picker" role="group" aria-label="맡길 옷 고르기"></div>
+<div class="order">
+<div id="pickups" role="group" aria-label="맡기는 방법"></div>
+<p class="sum" aria-live="polite"><strong id="total">0원</strong><span id="when"></span></p>
+<a class="go" id="cta" href="#ask" data-kind="세탁 맡기기">이대로 문의하기</a>
+</div>
+</div>
+<div class="desk">
+<div class="ticket" id="ticket" aria-label="보관증">
+<p class="t-head"><b><span data-shop="name">빳빳</span> 보관증</b><span id="t-date"></span></p>
+<ol id="lines"></ol>
+<p class="t-sum"><span>합계</span><strong id="t-total">0원</strong></p>
+<p class="t-when"><span>찾는 날</span><strong id="t-when">-</strong></p>
+</div>
+<svg class="printer" viewBox="0 0 320 92" aria-hidden="true">
+<ellipse cx="160" cy="85" rx="156" ry="6" fill="#000" opacity=".22"/>
+<path d="M18 18 L34 4 H286 L302 18 Z" fill="#59636E"/>
+<rect x="30" y="9" width="260" height="6" rx="3" fill="#0D1116"/>
+<path d="M18 18 H302 V76 Q302 84 294 84 H26 Q18 84 18 76 Z" fill="#323A44"/>
+<path d="M18 18 H302 V26 H18 Z" fill="#fff" opacity=".12"/>
+<path d="M262 18 H302 V76 Q302 84 294 84 H262 Z" fill="#000" opacity=".2"/>
+<circle cx="46" cy="52" r="6" fill="#7BF09A"/><circle cx="44" cy="50" r="2" fill="#fff"/>
+<rect x="66" y="47" width="30" height="10" rx="5" fill="#59636E"/>
+<g stroke="#1B2128" stroke-width="3" stroke-linecap="round"><path d="M210 44 H270 M210 54 H270 M210 64 H270"/></g>
+</svg>
+</div>
+</section>
+<section id="prices">
+<div class="sec-head"><h2>세탁 가격</h2><p>옷 안쪽 표시처럼 품목마다 세탁 방법과 값을 적었습니다.</p></div>
+<ul id="priceList"></ul>
+<ul id="extraList"></ul>
+</section>
+<section id="stains">
+<div class="stain-head"><h2>얼룩 안내</h2><p>얼룩을 고르고 단계를 누르면 천 조각이 어떻게 옅어지는지 보입니다. 옷감과 시간이 지난 정도에 따라 다 빠지지 않을 수 있습니다.</p><div id="stainTabs" role="group" aria-label="얼룩 종류"></div></div>
+<div class="swatch"><div id="cloth"></div><p id="stainState" role="status"></p></div>
+<div class="steps"><ol id="stainSteps"></ol><button type="button" id="stainReset">처음 모습 보기</button></div>
+</section>
+<section id="route"><div class="sec-head"><h2>맡기고 찾는 길</h2><p>번호표 한 장이 옷을 끝까지 따라갑니다.</p></div><ol id="routeList"></ol></section>
+<section id="repairs"><div class="sec-head"><h2>수선 전후</h2><p>치수는 입어 보신 자리에 표시한 뒤 맞춥니다.</p></div><ul id="fixList"></ul><a class="go" href="#ask" data-kind="수선 문의">수선 문의하기</a></section>
+<section id="owner"><div id="ownerArt"></div><div id="ownerBio"></div></section>
+<section id="store">
+<div class="store-info"><h2>영업시간과 오시는 길</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+<div id="front"></div>
+</section>
+<section id="ask">
+<div class="ask-head"><h2>문의</h2><p>걸어 둔 옷, 맡기는 방법, 합계, 찾는 날이 내용 칸 첫 줄에 들어갑니다. 얼룩 위치나 줄일 길이를 이어서 적어 주세요.</p><div id="slip" aria-live="polite"></div></div>
+<form id="form"><fieldset><legend>무엇을 도와드릴까요?</legend><div class="row" id="kinds"></div></fieldset>
+<input type="hidden" id="f-items" name="맡길 것"><input type="hidden" id="f-pickup" name="맡기는 방법"><input type="hidden" id="f-won" name="합계"><input type="hidden" id="f-when" name="찾는 날">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="6" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form>
+</section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

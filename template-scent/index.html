@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>잔향실</title>
+<meta name="claude:search" content="향수와 향초 공방 홈페이지 템플릿. 원료병을 눌러 큰 유리병에 처음, 가운데, 끝 향을 섞고 비율을 바꾸면 층과 색이 바뀌며 수업료와 시간이 계산된다. Perfume and candle workshop one-page website template with interactive blending bench.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="amber">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">잔향실</a>
+<div class="theme-bar" id="themes" role="group" aria-label="화면 색 고르기"></div>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">섞어 보기</a><a href="#class">수업과 가격</a><a href="#order">수업 순서</a><a href="#dict">향 사전</a><a href="#gift">선물과 단체</a><a href="#store">오시는 길</a><a href="#ask">문의</a></nav></header>
+<main>
+<section id="top">
+<h1><span>세 가지 향을</span> <span>섞어 보세요</span></h1>
+<div class="bench" aria-hidden="true"></div>
+<div class="flask-wrap"><div id="flask"></div>
+<label class="tag"><span class="tag-shop" data-shop="name" aria-hidden="true">잔향실</span><input id="scentName" maxlength="8" placeholder="향 이름 적기" autocomplete="off" aria-label="내가 만든 향 이름, 8글자까지"></label></div>
+<div class="tabs" id="tabs" role="group" aria-label="원료 무리 고르기"></div>
+<div id="shelves"></div>
+<div class="note"><p id="sentence" aria-live="polite"></p></div>
+<div class="mix">
+<div id="ratios"></div>
+</div>
+<div class="stir-box"><button type="button" id="stir">저어 보기</button><p>원료병을 누르면 병이 기울어 방울이 떨어집니다.</p></div>
+<div class="order">
+<div class="products" id="products" role="group" aria-label="무엇으로 만들지 고르기"></div>
+<div class="total">
+<div class="people" role="group" aria-label="인원 고르기"><button type="button" id="less" aria-label="한 명 줄이기">−</button><output id="count" aria-live="polite">2명</output><button type="button" id="plus" aria-label="한 명 늘리기">+</button></div>
+<p class="price" aria-live="polite"><strong id="won">0원</strong><span id="time"></span></p>
+</div>
+<a class="go" href="#ask" data-kind="수업 예약">이 배합으로 수업 문의</a>
+</div>
+</section>
+<section id="class">
+<div class="class-head"><h2>수업과 가격</h2><p>한 사람이 한 병을 만드는 값입니다. 원료와 병, 배합표가 모두 들어 있습니다.</p></div>
+<ul id="rates"></ul>
+<p class="class-foot" id="classFoot"></p>
+</section>
+<section id="order">
+<div class="order-head"><h2>수업 순서</h2><p id="orderLead"></p></div>
+<p class="chart-note">처음에 묻힌 시향지 한 장이 수업하는 동안 어떻게 달라지는지 그린 선입니다. 작업대에서 고른 원료의 색으로 그려집니다.</p>
+<ul class="legend" id="legend"></ul>
+<div class="chart" id="chart"></div>
+<ol id="steps"></ol>
+</section>
+<section id="dict">
+<div class="dict-side"><h2>향 사전</h2><p>원료를 누르면 어디에서 얻는지, 어떤 냄새인지 보여 드립니다.</p><div id="dictList"></div></div>
+<div class="dict-page"><div id="dictArt"></div><div class="dict-text" aria-live="polite"><p id="dictGroup"></p><h3 id="dictName"></h3><p id="dictPlant"></p><p id="dictDesc"></p><a class="go" id="dictAdd" href="#top">이 원료를 병에 담기</a></div></div>
+</section>
+<section id="gift">
+<h2>선물과 단체</h2>
+<ul id="gifts"></ul>
+<div class="crowd"><div><h3>여럿이 함께</h3><p id="groupText"></p></div><p class="crowd-price"><strong id="groupPrice"></strong><span id="groupRange"></span></p><a class="go" href="#ask" data-kind="단체 수업">단체 수업 문의</a></div>
+</section>
+<section id="maker"><div id="makerArt"></div><div id="makerBio"></div></section>
+<section id="store">
+<div class="store-info"><h2>영업시간과 오시는 길</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+<div id="front"></div>
+</section>
+<section id="ask">
+<div class="ask-head"><h2>문의</h2><p>작업대에서 고른 배합과 상품, 인원, 수업료가 내용 칸에 들어갑니다. 원하는 날짜와 시간을 이어서 적어 주세요.</p><div class="slip" id="slip" aria-live="polite"></div></div>
+<form id="form"><fieldset><legend>무엇을 도와드릴까요?</legend><div class="row" id="kinds"></div></fieldset>
+<input type="hidden" id="f-scent" name="향 이름"><input type="hidden" id="f-mix" name="배합"><input type="hidden" id="f-product" name="만들 것"><input type="hidden" id="f-people" name="인원"><input type="hidden" id="f-won" name="수업료와 시간">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">원하는 날짜<input id="f-date" name="원하는 날짜" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="5" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form>
+</section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

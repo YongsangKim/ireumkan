@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>밑줄</title>
+<meta name="claude:search" content="동네 책방 홈페이지 템플릿. 화면 가득한 책장에서 기분을 고르면 맞는 책이 앞으로 나오고, 책등을 누르면 표지와 짧은 소개가 펼쳐지며, 책을 종이 꾸러미에 담아 포장과 받는 방법을 골라 주문 문의로 잇는다. Neighborhood bookshop interactive bookshelf one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="forest">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">밑줄</a>
+<div id="themes" role="group" aria-label="책장 색 고르기"></div>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">책장</a><a href="#monthly">이달의 세 권</a><a href="#price">가격과 포장</a><a href="#meet">모임</a><a href="#find">책 찾기</a><a href="#store">안내</a><a href="#ask">문의</a></nav></header>
+<main>
+<section id="top">
+<div class="case">
+<div class="head"><h1><span>오늘 어떤 책이</span> <span>필요하세요?</span></h1><div id="moods" role="group" aria-label="기분에 맞는 책 고르기"></div></div>
+<div class="deco" id="deco" aria-hidden="true"></div>
+<div class="stand" id="stand">
+<div class="cover" id="cover" role="img"></div>
+<div class="leaf" aria-live="polite">
+<h2 id="bTitle"></h2><p class="by" id="bAuthor"></p>
+<p class="intro" id="bIntro"></p><p class="when" id="bWhen"></p>
+<div class="buy"><strong id="bPrice"></strong><button type="button" id="put">꾸러미에 담기</button></div>
+</div>
+</div>
+<div class="board b1" aria-hidden="true"></div>
+<div class="shelf" id="shelf" role="group" aria-label="책장. 책등을 누르면 책이 펼쳐집니다"></div>
+<div class="board b2" aria-hidden="true"></div>
+<div class="counter">
+<div class="parcel" id="parcel" role="img"></div>
+<div class="sum" aria-live="polite"><span id="sumCount"></span><strong id="sumWon"></strong><span id="sumNote"></span></div>
+<div class="opts"><div class="seg" id="wraps" role="group" aria-label="포장 고르기"></div><div class="seg" id="ways" role="group" aria-label="받는 방법 고르기"></div></div>
+<a class="go" href="#ask" data-kind="꾸러미 주문">꾸러미 주문 문의</a>
+</div>
+</div>
+<div class="bar"><p id="barSum"></p><a class="go" href="#ask" data-kind="꾸러미 주문">꾸러미 주문 문의</a></div>
+</section>
+<section id="monthly"><div class="head2"><h2>이달의 세 권</h2><p id="monthNote"></p></div><div id="spreads"></div></section>
+<section id="price"><div class="wrapcol"><h2>가격과 포장</h2><p id="range"></p><div id="wrapCards" role="group" aria-label="포장 고르기"></div><h3>받는 방법</h3><div id="wayCards" role="group" aria-label="받는 방법 고르기"></div></div><div id="receipt" aria-live="polite"></div></section>
+<section id="meet"><div class="head2"><h2>모임 달력</h2><p>표시된 날을 누르면 모임 내용을 볼 수 있습니다.</p></div>
+<div class="calbox"><div class="calhead"><h3 id="calTitle"></h3><div role="group" aria-label="달 고르기"><button type="button" data-month="0">이번 달</button><button type="button" data-month="1">다음 달</button></div></div><div id="cal"></div></div>
+<div id="note" aria-live="polite"></div></section>
+<section id="find"><div class="findart" aria-hidden="true"><svg viewBox="0 0 360 300"><ellipse cx="178" cy="280" rx="160" ry="11" fill="#000" opacity=".28"/><path d="M30 120H300V276H30z" fill="#9a6a40"/><path d="M30 120 54 98H324L300 120z" fill="#c99a64"/><path d="M300 120 324 98V252L300 276z" fill="#6e4728"/><g fill="#b98752" stroke="#5b3a22" stroke-width="3"><path d="M44 134H124V192H44zM126 134H206V192H126zM208 134H288V192H208zM44 204H124V262H44zM208 204H288V262H208z"/></g><g fill="#fbf4e2"><path d="M62 144H106V160H62zM144 144H188V160H144zM226 144H270V160H226zM62 214H106V230H62zM226 214H270V230H226z"/></g><g fill="#e6c67a"><circle cx="84" cy="176" r="6"/><circle cx="166" cy="176" r="6"/><circle cx="248" cy="176" r="6"/><circle cx="84" cy="246" r="6"/><circle cx="248" cy="246" r="6"/></g><path d="M122 222H212V274H122z" fill="#d3a873" stroke="#5b3a22" stroke-width="3"/><path d="M122 222 134 206H224L212 222z" fill="#4a2f1a"/><path d="M138 208l6-30h60l-4 30z" fill="#fbf4e2"/><path d="M148 188h44M146 198h36" stroke="#a8936a" stroke-width="3"/><circle cx="167" cy="252" r="6" fill="#e6c67a"/><g transform="rotate(-18 232 72)"><circle cx="222" cy="62" r="50" fill="#dff0ee" fill-opacity=".55" stroke="#b08a3c" stroke-width="11"/><path d="M196 42q14-20 38-14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M258 98l46 46" stroke="#5b3a22" stroke-width="18" stroke-linecap="round"/></g></svg></div>
+<div class="card"><h2>책 찾아 드리기</h2><p>제목이 가물가물해도 괜찮습니다. 표지 색, 주인공, 읽던 때처럼 기억나는 것을 적어 주세요.</p>
+<label for="q-title">책 제목<input id="q-title" autocomplete="off" maxlength="60" placeholder="아는 만큼만"></label>
+<label for="q-memo">기억나는 줄거리<textarea id="q-memo" rows="3" maxlength="300" placeholder="예: 파란 표지, 우체국에서 일하는 할머니 이야기"></textarea></label>
+<button type="button" class="apply" id="findGo">문의에 옮겨 적기</button><p id="findSay" role="status"></p></div></section>
+<section id="keeper"><div id="keeperArt"></div><div id="keeperText"></div></section>
+<section id="store"><div id="front"></div><div class="info"><h2>영업시간과 오시는 길</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div></section>
+<section id="ask"><div class="letter"><div class="head2"><h2>문의</h2><p>고른 책, 모임, 찾는 책이 내용 칸에 자동으로 들어갑니다. 우편으로 받으실 분은 받을 주소도 적어 주세요.</p></div>
+<form id="form"><fieldset><legend>무엇을 도와드릴까요?</legend><div class="row2" id="kinds"></div></fieldset>
+<input type="hidden" id="f-bag" name="담은 책"><input type="hidden" id="f-wrap" name="포장"><input type="hidden" id="f-way" name="받는 방법"><input type="hidden" id="f-won" name="합계"><input type="hidden" id="f-meet" name="모임"><input type="hidden" id="f-find" name="찾는 책">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="6" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form></div></section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

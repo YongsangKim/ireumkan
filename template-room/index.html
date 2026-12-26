@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>온벽</title>
+<meta name="claude:search" content="인테리어 도배 바닥 가게 홈페이지 템플릿. 화면 가득한 방 그림에서 벽지와 바닥, 낮과 저녁 조명을 바꾸고 평수에 따라 예상 금액과 공사 일수를 본다. Interior wallpaper and flooring one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="brick">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">온벽</a>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#pricing">자재 가격</a><a href="#steps">공사 순서</a><a href="#compare">전후 비교</a><a href="#leader">담당자</a><a href="#store">상담 안내</a><a href="#ask">문의</a></nav>
+<div class="theme-bar" id="themes" role="group" aria-label="화면 색 고르기"></div></header>
+<main>
+<section id="top">
+<div class="scene">
+<div id="walls" aria-hidden="true"></div>
+<div id="room" role="img"></div>
+<h1><span>벽부터</span> <span>바꿔 보세요</span></h1>
+<button type="button" id="light" aria-pressed="false"><span class="sw" aria-hidden="true"></span><span id="lightName">낮</span></button>
+</div>
+<div class="tray">
+<div class="pick wall-pick"><span class="lbl" id="wallLbl">벽지</span><div class="fan" id="wallBtns" role="group" aria-label="벽지 고르기"></div></div>
+<div class="pick floor-pick"><span class="lbl" id="floorLbl">바닥</span><div class="floors" id="floorBtns" role="group" aria-label="바닥 고르기"></div></div>
+<div class="segs">
+<div class="seg" id="sizeBtns" role="group" aria-label="평수 고르기"></div>
+<div class="seg" id="scopeBtns" role="group" aria-label="공사 범위 고르기"></div>
+</div>
+<div class="quote">
+<div class="sum" aria-live="polite"><strong id="total">0원</strong><span id="days"></span><small id="priceNote"></small></div>
+<a class="go" id="cta" href="#ask">이 방 문의하기</a>
+</div>
+</div>
+</section>
+<section id="pricing">
+<div class="sec-head"><h2>자재 가격</h2><p>견본을 누르면 위의 방에도 바로 바뀝니다. <span id="priceNote2"></span></p></div>
+<h3>벽지</h3><ul id="wallRates"></ul>
+<h3>바닥</h3><ul id="floorRates"></ul>
+</section>
+<section id="steps">
+<div class="sec-head"><h2>방 하나가 바뀌는 순서</h2><p>평수가 작거나 도배만 할 때는 하루에 두 단계를 함께 합니다.</p></div>
+<ol id="stepList"></ol>
+</section>
+<section id="compare">
+<div class="sec-head"><h2>시공 전과 후</h2><p id="cmpNow"></p></div>
+<div id="cmpBox"><div class="mini" id="before"></div><div class="mini" id="after"></div><span class="tag t-before">전</span><span class="tag t-after">후</span><input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="전후 비교 막대"><span class="handle" aria-hidden="true"></span></div>
+<div class="cmp-btns" role="group" aria-label="전후 보기 고르기"><button type="button" data-cut="100">전만 보기</button><button type="button" data-cut="50">반씩 보기</button><button type="button" data-cut="0">후만 보기</button></div>
+<p id="photoNote" hidden></p>
+</section>
+<section id="leader"><div id="leaderArt"></div><div id="leaderBio"></div></section>
+<section id="store">
+<div class="store-top"><div><h2>상담 시간과 오시는 길</h2><p class="big" id="open"></p>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+<div id="front"></div></div>
+<table><caption>요일별 상담 시간</caption><tbody id="hours"></tbody></table>
+</section>
+<section id="ask">
+<div class="ask-head"><h2>공사 문의</h2><p>방에서 고른 내용이 내용 칸에 들어갑니다. 주소의 동네 이름과 원하는 날짜를 이어서 적어 주세요.</p><div id="slip" aria-live="polite"></div></div>
+<form id="form"><fieldset><legend>어떤 공사인가요?</legend><div class="row" id="kinds"></div></fieldset>
+<input type="hidden" id="f-size" name="평수"><input type="hidden" id="f-scope" name="공사 범위"><input type="hidden" id="f-wall" name="벽지"><input type="hidden" id="f-floor" name="바닥"><input type="hidden" id="f-won" name="예상 금액"><input type="hidden" id="f-days" name="공사 일수">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">공사 희망일<input id="f-date" name="공사 희망일" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="6" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form>
+</section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모락</title>
+<meta name="claude:search" content="찻집 홈페이지 템플릿. 녹차, 백차, 청차, 홍차, 말린 국화, 보리를 고르고 우리는 시간과 물 온도를 바꾸면 유리 주전자의 물색과 잎, 맛 그림이 바뀌며 따르기로 백자 찻잔을 채운다. 다과, 인원, 자리를 고르면 합계가 계산된다. Korean tea house interactive brewing one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;700&family=Hahmlet:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="matcha">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">모락</a>
+<div id="themes" role="group" aria-label="화면 색 고르기"></div>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">우려 보기</a><a href="#menu">차림표</a><a href="#home">우리는 법</a><a href="#snack">다과</a><a href="#seat">자리</a><a href="#class">수업</a><a href="#store">오시는 길</a><a href="#ask">문의</a></nav></header>
+<main>
+<section id="top">
+<div id="lattice" aria-hidden="true"></div>
+<div class="title"><h1><span>얼마나</span> <span>우릴까요</span></h1><p>잎을 고르고 시간을 끌어 보세요.</p></div>
+<div id="scene" role="img"></div>
+<p id="say" aria-hidden="true"></p>
+<div class="brew">
+<div id="teas" role="group" aria-label="차 고르기"></div>
+<div class="time"><div class="time-head"><label for="time">우리는 시간</label><output id="timeOut" for="time"></output><span id="idealOut"></span></div>
+<div class="track"><span id="mark" aria-hidden="true"></span><input type="range" id="time"></div></div>
+<div class="temp"><span class="lbl" id="tempLbl">물 온도</span><div id="temps" role="group" aria-labelledby="tempLbl"></div></div>
+<button type="button" id="pour">따르기</button>
+</div>
+<div class="order">
+<div class="taste"><div id="taste"></div><div class="say"><h2 id="teaName"></h2><p id="verdict" aria-live="polite"></p></div></div>
+<div class="pick snacks"><span class="lbl" id="snackLbl">다과</span><div id="snacks" role="group" aria-labelledby="snackLbl"></div></div>
+<div class="pick people"><span class="lbl" id="peopleLbl">인원</span><div class="stepper" role="group" aria-labelledby="peopleLbl"><button type="button" id="less" aria-label="한 명 줄이기">−</button><output id="count" aria-live="polite"></output><button type="button" id="plus" aria-label="한 명 늘리기">+</button></div></div>
+<div class="pick seats"><span class="lbl" id="seatLbl">자리</span><div id="seats" role="group" aria-labelledby="seatLbl"></div><p id="seatNote" class="note" role="status"></p></div>
+<div class="total" aria-live="polite"><strong id="total"></strong><span id="stay"></span></div>
+<a class="go" href="#ask" data-kind="자리 예약">이대로 자리 문의</a>
+</div>
+</section>
+<section id="menu"><div class="menu-head"><h2>차림표</h2><p>잔에 담긴 빛은 알맞게 우렸을 때의 빛입니다. 값은 한 사람 몫입니다.</p></div>
+<ul id="cups"></ul>
+<div class="leafshop"><h3>찻잎 담아 가기</h3><div id="packs"></div></div></section>
+<section id="home"><div class="home-copy"><h2>우리는 법</h2><p>차를 고르면 물 온도와 시간, 잎의 양이 나옵니다.</p>
+<div id="homeTeas" role="group" aria-label="우리는 법을 볼 차 고르기"></div>
+<dl id="facts"></dl><ol id="steps"></ol></div>
+<div class="timer"><div id="dial"></div>
+<div class="timer-set"><button type="button" id="minus10">10초 줄이기</button><button type="button" id="plus10">10초 늘리기</button></div>
+<div class="timer-run"><button type="button" id="run">시작</button><button type="button" id="again">두 번째 우림</button><button type="button" id="stop">처음으로</button></div>
+<p id="timerSay" role="status"></p></div></section>
+<section id="snack"><h2>다과</h2><p class="lead">누르면 첫 화면의 찻상 접시에 놓입니다. 값은 한 접시 몫입니다.</p><div id="plates"></div></section>
+<section id="seat"><div class="seat-copy"><h2>자리</h2><p>위에서 내려다본 그림입니다. 앉을 곳을 누르세요.</p><div id="seatList"></div><p id="seatNote2" class="note"></p><a class="go" href="#ask" data-kind="자리 예약">이 자리로 예약 문의</a></div>
+<div id="floor"></div></section>
+<section id="class"><h2>찻자리 수업</h2><div id="classList"></div></section>
+<section id="owner"><div id="ownerArt"></div><div id="ownerBio"></div></section>
+<section id="store"><div class="store-info"><h2>영업시간과 오시는 길</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+<div id="front"></div></section>
+<section id="ask"><div class="ask-head"><h2>문의</h2><p>첫 화면에서 고른 차와 다과, 인원, 자리가 내용 칸에 들어갑니다. 오실 시각이나 더 궁금한 것을 이어서 적어 주세요.</p><div id="slip" aria-live="polite"></div></div>
+<form id="form"><fieldset><legend>어떤 문의인가요?</legend><div class="row" id="kinds"></div></fieldset>
+<input type="hidden" id="f-tea" name="차"><input type="hidden" id="f-brew" name="우림"><input type="hidden" id="f-snack" name="다과"><input type="hidden" id="f-people" name="인원"><input type="hidden" id="f-seat" name="자리"><input type="hidden" id="f-won" name="합계">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">방문 희망일<input id="f-date" name="방문 희망일" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="6" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form></section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>
