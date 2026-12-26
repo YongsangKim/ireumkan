@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한그릇</title>
+<meta name="claude:search" content="국숫집 홈페이지 템플릿. 맑은 국물, 매운 국물, 비빔과 면 양, 고명을 고르면 위에서 본 국수 그릇 그림과 합계가 바로 바뀌어 포장 주문 문의로 이어진다. Korean noodle shop one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Serif+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="nam">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">한그릇</a>
+<button id="more" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">국수 맞추기</a><a href="#menu">차림표</a><a href="#kitchen">주방</a><a href="#cook">만드는 사람</a><a href="#store">매장</a><a href="#ask">포장 문의</a></nav></header>
+<main>
+<section id="top">
+<div class="bowl-stage">
+<div class="stage-title">
+<h1 aria-live="polite" id="dishName">잔치국수</h1>
+<p id="dishDesc"></p>
+</div>
+<div class="bowl-wrap" id="bowlSvg"></div>
+<div class="photo-tags" id="photoTags" aria-live="polite"></div>
+</div>
+<div class="order-panel">
+<div class="pick-block">
+<span class="pick-label">국물</span>
+<div class="grid-3" id="brothBtns" role="group" aria-label="국물 고르기"></div>
+</div>
+<div class="pick-block">
+<span class="pick-label">면의 양</span>
+<div class="grid-2" id="sizeBtns" role="group" aria-label="면의 양 고르기"></div>
+</div>
+<div class="pick-block">
+<span class="pick-label">고명 얹기</span>
+<div class="top-grid" id="topBtns" role="group" aria-label="고명 고르기"></div>
+</div>
+<div class="sum-box" aria-live="polite">
+<div class="sum-row"><span id="sumDetail"></span><strong id="sumPrice">0원</strong></div>
+<a class="go" href="#ask" data-kind="포장 주문">이대로 포장 문의</a>
+</div>
+<div class="theme-row">
+<span class="pick-label">식탁 색</span>
+<div class="row" id="themes" role="group" aria-label="화면 색 고르기"></div>
+</div>
+</div>
+</section>
+<section id="menu"><div class="sec-head"><h2>차림표</h2><p>국수와 함께 곁들이기 좋은 접시 메뉴입니다.</p></div><div id="menuBoard"></div></section>
+<section id="kitchen"><div class="sec-head"><h2>주방에서</h2><p>육수부터 포장 용기까지 매일 손수 준비합니다.</p></div><div id="kitchenGrid"></div></section>
+<section id="cook"><div id="cookArt"></div><div id="cookInfo"></div></section>
+<section id="store"><div><h2>매장</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div><div id="front"></div></section>
+<section id="ask"><div><h2>포장 문의</h2><p>위에서 맞추신 국수와 고명, 합계가 내용 칸에 자동으로 들어갑니다. 찾으러 오실 시각과 수량을 이어서 적어 주세요.</p><div class="memo" id="memo"></div></div>
+<form id="form"><fieldset><legend>어떤 문의인가요?</legend><div class="row" id="kinds"></div></fieldset>
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">찾으러 오실 날<input id="f-date" name="찾으러 오실 날" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="5" required></textarea></label>
+<input type="hidden" id="f-bowl" name="고른 국수"><input type="hidden" id="f-tops" name="고명"><input type="hidden" id="f-won" name="합계">
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form></section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다. <small class="sample-note">사진은 예시입니다.</small></p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

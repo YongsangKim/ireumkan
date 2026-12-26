@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한조각</title>
+<meta name="claude:search" content="케이크 집 홈페이지 템플릿. 크기(1호, 2호, 3호), 시트 맛, 크림 색, 장식, 12글자 문구를 고르면 케이크 그림과 합계, 사전 주문 기한이 바로 바뀌어 주문 문의 칸으로 이어진다. Custom cake shop one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Myeongjo:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="pistachio">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">한조각</a>
+<button id="more" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">케이크 맞추기</a><a href="#works">만든 케이크</a><a href="#price">크기와 가격</a><a href="#craft">만드는 방식</a><a href="#store">매장</a><a href="#ask">주문 문의</a></nav></header>
+<main>
+<section id="top">
+<div class="cake-stage">
+<div class="stage-head">
+<h1 aria-live="polite" id="cakeHeading">2호 생크림 케이크</h1>
+<p class="lead-time" id="leadTime">3일 전 주문</p>
+</div>
+<div class="cake-wrap" id="cakeSvg"></div>
+</div>
+<div class="cake-panel">
+<div class="ctrl-row">
+<span class="ctrl-label">크기</span>
+<div class="grid-3" id="sizeBtns" role="group" aria-label="케이크 크기 고르기"></div>
+</div>
+<div class="ctrl-row">
+<span class="ctrl-label">시트 맛</span>
+<div class="grid-3" id="sheetBtns" role="group" aria-label="시트 맛 고르기"></div>
+</div>
+<div class="ctrl-row">
+<span class="ctrl-label">크림 색</span>
+<div class="grid-4" id="creamBtns" role="group" aria-label="크림 색 고르기"></div>
+</div>
+<div class="ctrl-row">
+<span class="ctrl-label">장식</span>
+<div class="grid-4" id="decoBtns" role="group" aria-label="장식 고르기"></div>
+</div>
+<div class="ctrl-row">
+<div class="letter-head"><label for="letterInput" class="ctrl-label">케이크 위 문구 (12글자까지)</label><span id="letterCount">0 / 12</span></div>
+<input id="letterInput" type="text" maxlength="12" value="" placeholder="문구를 비워 두셔도 됩니다">
+</div>
+<div class="total-bar" aria-live="polite">
+<div><strong id="totalPrice">51,000원</strong><span id="totalMeta">3일 전까지 주문</span></div>
+<a class="go" href="#ask" data-kind="홀케이크 주문">이 케이크 주문 문의</a>
+</div>
+<div class="theme-bar">
+<span class="ctrl-label">상자 색</span>
+<div class="row" id="themes" role="group" aria-label="화면 색 고르기"></div>
+</div>
+</div>
+</section>
+<section id="works"><div class="sec-head"><h2>만든 케이크</h2><p>마음에 드는 케이크를 고르면 같은 구성으로 맞춰 드립니다.</p></div><div id="workGrid"></div><p class="photo-note" id="photoNote" hidden></p></section>
+<section id="price"><div class="sec-head"><h2>크기와 가격</h2><p>기본 크기에 시트 맛, 크림 색, 장식을 더해 가격을 정합니다.</p></div><div id="priceTable"></div></section>
+<section id="craft"><div class="sec-head"><h2>만드는 방식</h2><p>주문하신 날에 맞춰 굽고 크림을 올립니다.</p></div><div id="craftGrid"></div><dl class="guide-list" id="guideList"></dl></section>
+<section id="store"><div><h2>매장</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div><div id="front"></div></section>
+<section id="ask"><div><h2>주문 문의</h2><p>위에서 고르신 케이크 구성과 문구, 주문 기한이 내용 칸에 자동으로 들어갑니다. 픽업 시각이나 요청 사항을 이어서 적어 주세요.</p><div class="card-note" id="cardNote"></div></div>
+<form id="form"><fieldset><legend>어떤 문의인가요?</legend><div class="row" id="kinds"></div></fieldset>
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">픽업 희망 날짜<input id="f-date" name="픽업 희망 날짜" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="5" required></textarea></label>
+<input type="hidden" id="f-cake" name="고른 케이크"><input type="hidden" id="f-letter" name="케이크 문구"><input type="hidden" id="f-won" name="합계"><input type="hidden" id="f-days" name="주문 기한">
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form></section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

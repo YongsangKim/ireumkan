@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>칸칸</title>
+<meta name="claude:search" content="반찬가게 홈페이지 템플릿. 4칸, 6칸, 9칸 도시락 크기를 고르고 나물, 조림, 전, 볶음, 김치 반찬을 눌러 담고 빼면 합계와 담은 목록이 예약 문의로 들어간다. Korean banchan shop one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbit&family=Yeon+Sung&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="hanji">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">칸칸</a>
+<button id="more" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">도시락 담기</a><a href="#menu">오늘 반찬</a><a href="#craft">조리 방식</a><a href="#store">매장</a><a href="#ask">예약 문의</a></nav></header>
+<main>
+<section id="top">
+<div class="bento-stage">
+<div class="stage-head">
+<h1 aria-live="polite" id="boxTitle">6칸 도시락</h1>
+<p class="fill-count" id="fillCount">4 / 6칸 담김</p>
+</div>
+<div class="bento-tray" id="bentoTray" role="group" aria-label="도시락 칸. 담긴 반찬을 누르면 빠집니다"></div>
+<p class="tray-notice" id="trayNotice" role="status"></p>
+</div>
+<div class="bento-panel">
+<div class="ctrl-block">
+<span class="ctrl-label">도시락 크기</span>
+<div class="grid-3" id="boxBtns" role="group" aria-label="도시락 크기 고르기"></div>
+</div>
+<div class="ctrl-block">
+<span class="ctrl-label">반찬 담기 (누르면 빈칸에 담깁니다)</span>
+<div class="dish-grid" id="dishBtns" role="group" aria-label="반찬 고르기"></div>
+</div>
+<div class="sum-bar" aria-live="polite">
+<div><strong id="sumPrice">0원</strong><span id="sumList"></span></div>
+<a class="go" href="#ask" data-kind="도시락 예약">예약 문의하기</a>
+</div>
+<div class="theme-row">
+<span class="ctrl-label">상차림 색</span>
+<div class="row" id="themes" role="group" aria-label="화면 색 고르기"></div>
+</div>
+</div>
+</section>
+<section id="menu"><div class="sec-head"><h2>오늘 반찬</h2><p>매운 반찬과 견과류가 들어간 반찬은 이름 옆에 표시해 두었습니다.</p></div><div id="menuList"></div><p class="photo-note" id="photoNote" hidden></p></section>
+<section id="craft"><div class="sec-head"><h2>조리 방식</h2><p>매일 아침 그날 드실 분량만 정갈하게 준비합니다.</p></div><div id="craftGrid"></div></section>
+<section id="store"><div><h2>매장</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div><div id="front"></div></section>
+<section id="ask"><div><h2>예약 문의</h2><p>고르신 도시락 크기와 반찬, 합계가 내용 칸에 자동으로 들어갑니다. 찾으러 오실 시각을 이어서 적어 주세요.</p><div class="order-memo" id="orderMemo"></div></div>
+<form id="form"><fieldset><legend>어떤 문의인가요?</legend><div class="row" id="kinds"></div></fieldset>
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">찾으러 오실 날<input id="f-date" name="찾으러 오실 날" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="5" required></textarea></label>
+<input type="hidden" id="f-box" name="도시락 크기"><input type="hidden" id="f-dish" name="담은 반찬"><input type="hidden" id="f-won" name="합계">
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form></section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>
