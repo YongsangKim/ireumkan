@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>이름칸 | 홈페이지 템플릿</title>
-<meta name="claude:search" content="이름칸, 홈페이지 템플릿 목록 사이트. 가게 이름을 넣으면 카페, 서실, 전시 템플릿에 바로 들어간 모습을 PC와 폰 화면으로 보고, 고른 설정 그대로 제작 문의를 적는다. Website template gallery with live preview and inquiry form.">
+<meta name="claude:search" content="이름칸, 홈페이지 템플릿 목록 사이트. 가게 이름을 넣으면 카페, 서실, 전시 템플릿에 바로 들어간 모습을 PC와 폰 화면으로 보고, 고른 설정 그대로 제작 문의를 적는다. 가격과 영업시간을 가게에서 직접 고치는 관리자 화면을 추가로 고를 수 있다. Website template gallery with live preview and inquiry form.">
 <meta name="description" content="가게 이름을 넣어 보고 고르는 홈페이지 템플릿, 이름칸. U-VIBE 제작.">
 <link rel="canonical" href="https://template.uvibe.kr/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="이름칸"><meta property="og:locale" content="ko_KR">
@@ -10,7 +10,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head><body>
 <a class="skip" href="#list">템플릿 목록으로 건너뛰기</a>
 <header><a class="logo" href="#top"><img src="logo.svg" alt="이름칸" width="89" height="30"><span>홈페이지 템플릿</span></a>
@@ -22,10 +22,16 @@
 <a class="btn" id="open" href="#color">자세히 보기</a></div>
 <div class="stage" id="hero"></div></section>
 <section id="list"><h2>템플릿</h2><div class="chips" id="fits" role="group" aria-label="업종으로 고르기"></div><div id="cards"></div><p id="next"></p></section>
-<section id="ways"><h2>받는 방법 두 가지</h2><div id="wayList"></div><p class="extra">설치 뒤 문구나 사진을 고칠 때는 1회 20,000원입니다. 전용 주소를 쓰시면 등록비는 실비로 따로 받습니다.</p></section>
+<section id="ways"><h2>받는 방법 두 가지</h2><div id="wayList"></div>
+<div id="admin"><div class="adminSay"><h2>가격과 영업시간은<br>가게에서 직접 고치세요</h2><p>관리자 화면을 함께 설치하면 폰이나 PC에서 내용을 고칠 수 있습니다. 저장하면 몇 초 뒤 홈페이지에 나옵니다.</p>
+<p class="cost"><span>추가 선택, 관리자 화면</span><strong id="adminPrice"></strong>설치할 때 한 번만 냅니다. 기본 설치와 맞춤 제작 모두 넣을 수 있습니다.</p>
+<a class="btn" href="#ask" data-admin>관리자 화면도 함께 문의</a></div>
+<div class="phones"><figure><img src="img/admin-edit.jpg" alt="관리자 화면에서 아메리카노 가격을 4,800원으로 고친 모습" width="780" height="1560"><figcaption>관리자 화면에서 고치면</figcaption></figure><figure><img src="img/admin-view.jpg" alt="홈페이지 메뉴판에 고친 가격 4,800원이 보이는 모습" width="780" height="1560"><figcaption>홈페이지가 바뀝니다</figcaption></figure></div>
+<div class="can"><h3>템플릿별로 고칠 수 있는 것</h3><dl id="canList"></dl><p>잘못 고쳐도 이전에 저장한 내용으로 되돌릴 수 있습니다. 관리자 화면은 가게 주인의 구글 계정으로만 열립니다. 사진, 색, 글꼴, 가게 이름은 관리자 화면에서 바뀌지 않으니 저희에게 맡겨 주세요.</p></div></div>
+<p class="extra">설치 뒤 문구나 사진을 저희에게 맡겨 고칠 때는 1회 20,000원입니다. 전용 주소를 쓰시면 등록비는 실비로 따로 받습니다.</p></section>
 <section id="how"><h2>이렇게 진행합니다</h2><ol><li><b>고르기</b>템플릿에 가게 이름을 넣어 보고 마음에 드는 것을 고릅니다.</li><li><b>문의하기</b>보던 이름과 색이 문의 내용에 함께 담깁니다.</li><li><b>내용 맞추기</b>가게 내용을 넣고 PC와 폰에서 함께 확인합니다.</li><li><b>게시하기</b>완성된 홈페이지를 인터넷에 올립니다.</li></ol></section>
 <section id="ask"><div><h2>제작 문의</h2><p>아직 정하지 못한 것이 있어도 괜찮습니다. 아는 만큼만 적어 주세요.</p><div id="picked"></div></div>
-<form id="form"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><fieldset><legend>템플릿</legend><div class="chips" id="f-tpl"></div></fieldset><fieldset><legend>받는 방법</legend><div class="chips" id="f-way"></div></fieldset>
+<form id="form"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><fieldset><legend>템플릿</legend><div class="chips" id="f-tpl"></div></fieldset><fieldset><legend>받는 방법</legend><div class="chips" id="f-way"></div></fieldset><fieldset><legend>추가 선택</legend><div class="chips"><label class="chip"><input type="checkbox" name="관리자" id="f-admin" value="함께"><span id="f-adminText"></span></label></div></fieldset>
 <label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
 <label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
 <label for="f-text" class="wide">하고 싶은 말<textarea id="f-text" name="내용" rows="4"></textarea></label>
@@ -43,5 +49,5 @@
 <div class="facts"><div><h2>어떤 템플릿인가요</h2><p id="d-text"></p><p id="d-fit"></p></div><div><h2>들어 있는 것</h2><ul id="d-parts"></ul></div><div><h2>가격</h2><ul id="d-price"></ul></div></div>
 </main>
 <footer><img src="logo-white.svg" alt="이름칸" width="77" height="26"><p>U-VIBE 제작</p><a href="https://uvibe.kr">uvibe.kr</a></footer>
-<script src="data.js"></script><script src="script.js"></script>
+<script src="data.js?v=2"></script><script src="script.js?v=2"></script>
 </body></html>
