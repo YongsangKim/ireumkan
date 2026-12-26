@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바른결</title>
+<meta name="claude:search" content="필라테스 스튜디오 홈페이지 템플릿. 요일과 시간대를 고르면 수업과 동작 선화가 바뀌고, 1회·10회·20회 수강권 총액과 회당 가격이 계산되어 체험 수업 문의로 이어진다. Pilates studio interactive timetable one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;600;700&family=Sunflower:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="birch">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">바른결</a>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">수업 시간표</a><a href="#programs">수업과 수강권</a><a href="#space">공간</a><a href="#teacher">강사 소개</a><a href="#store">오시는 길</a><a href="#ask">체험 문의</a></nav></header>
+<main>
+<section id="top">
+<div class="ctrl-col">
+<div class="theme-bar" id="themes" role="group" aria-label="화면 색 고르기"></div>
+<h1><span>호흡에 맞춘</span><span>하루의 움직임</span></h1>
+<div class="picker-block">
+<div class="pick-row"><span class="pick-label">요일</span><div class="day-grid" id="days" role="group" aria-label="요일 고르기"></div></div>
+<div class="pick-row"><span class="pick-label">시간</span><div class="slot-grid" id="slots" role="group" aria-label="시간대 고르기"></div></div>
+<div class="pick-row"><span class="pick-label">횟수</span><div class="pass-grid" id="passes" role="group" aria-label="수강 횟수 고르기"></div></div>
+</div>
+<div class="price-strip" aria-live="polite"><strong id="passTotal">0원</strong><span id="passUnit">1회당 0원</span></div>
+<div class="hero-cta"><a class="go" id="heroCta" href="#ask" data-kind="체험 수업">이 시간으로 체험 문의</a></div>
+</div>
+<div class="pose-col">
+<div class="pose-art" id="poseArt" role="img" aria-label="선택한 수업의 필라테스 동작 그림"></div>
+<div class="pose-info" aria-live="polite"><strong id="className">기구 리포머</strong><p id="classDesc"></p><button type="button" id="jumpBtn" class="jump-btn" hidden></button></div>
+</div>
+</section>
+<section id="programs">
+<div class="sec-head"><h2>수업과 수강권</h2><p>모든 수업은 50분 기준이며 최대 4인 소규모로 진행합니다.</p></div>
+<div class="prog-grid">
+<div class="prog-col"><h3>수업 안내</h3><ul id="classList"></ul></div>
+<div class="prog-col"><h3>수강권 가격</h3><ul id="passList"></ul></div>
+</div>
+</section>
+<section id="space"><div class="sec-head"><h2>공간</h2><p>햇빛과 환기가 잘 드는 조용한 층에서 수업합니다.</p></div><div id="spaceGrid"></div><p class="photo-note" id="photoNote" hidden></p></section>
+<section id="teacher"><div id="teacherArt"></div><div id="teacherBio"></div></section>
+<section id="store">
+<div id="front"></div>
+<div class="store-info"><h2>오시는 길</h2><p class="big" id="open"></p><table><caption>운영시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+</section>
+<section id="ask">
+<div class="ask-head"><h2>체험 문의</h2><p>위에서 고른 요일·시간·수업과 수강권 정보가 내용 칸에 자동으로 들어갑니다. 처음 경험 여부나 궁금한 점을 이어서 적어 주세요.</p><div class="slip" id="slip" aria-live="polite"></div></div>
+<form id="form"><fieldset><legend>어떤 문의인가요?</legend><div class="row" id="kinds"></div></fieldset>
+<input type="hidden" id="f-class" name="고른 수업"><input type="hidden" id="f-pass" name="수강권"><input type="hidden" id="f-won" name="합계">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">희망 날짜<input id="f-date" name="희망 날짜" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="5" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form>
+</section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

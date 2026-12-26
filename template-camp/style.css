@@ -1,0 +1,151 @@
+[data-d]{--bg:#D6E4E8;--surface:#F3F8F9;--panel:#C2D5DB;--ink:#132624;--muted:#34504D;--accent:#A83814;--accent-ink:#FFF8F2;--line:#26423F;--form:dark}
+[data-d=forest]{--bg:#1B2E24;--surface:#253D30;--panel:#13221A;--ink:#F2ECE0;--muted:#C3CEC5;--accent:#EBB03E;--accent-ink:#18261E;--line:#6E8A78;--form:light}
+[data-d=starlight]{--bg:#141B29;--surface:#1E283B;--panel:#0E141F;--ink:#EFF2F7;--muted:#BCC6D6;--accent:#F29F4B;--accent-ink:#141B29;--line:#687B99;--form:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:400 16px/1.68 "Diphylleia","Malgun Gothic",serif;overflow-x:clip;word-break:keep-all;--side:clamp(16px,4vw,64px)}
+body[data-d=forest],body[data-d=starlight]{color-scheme:dark}
+body,header,section,footer,.sum-box{transition:background-color .35s,color .35s,border-color .35s}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--ink);color:var(--bg);padding:10px 16px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:16px;min-height:66px;padding:0 var(--side)}
+.logo{font:700 clamp(26px,2.8vw,36px)/1.15 "Grandiflora One","Malgun Gothic",serif;margin-right:auto;max-width:55vw;overflow-wrap:anywhere}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
+nav a:hover,footer a:hover,dd a:hover{text-decoration:underline;text-underline-offset:6px}
+h1,h2,h3{font-family:"Grandiflora One","Malgun Gothic",serif;font-weight:700;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(36px,4.8vw,64px);line-height:1.1}
+button,.go,.chip{font:400 15px/1.2 "Diphylleia","Malgun Gothic",serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:4px;background:transparent;color:inherit;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);min-height:48px;padding:0 18px}
+.go:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#more{display:none;min-height:44px;padding:0 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+section{padding:clamp(52px,7vw,104px) var(--side)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 40px;margin-bottom:clamp(28px,4vw,48px);border-bottom:1.5px solid var(--line);padding-bottom:16px}
+.sec-head p{margin:0;max-width:34em;color:var(--muted)}
+
+#top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:center;padding-top:clamp(16px,2.5vw,32px)}
+.map-stage{display:flex;flex-direction:column;gap:8px}
+.stage-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
+h1{font-size:clamp(48px,6vw,84px);line-height:1.02}
+.site-sub{margin:4px 0 0;color:var(--muted);font-variant-numeric:tabular-nums}
+.mode-toggle{display:inline-flex;gap:6px}
+.mode-toggle button{min-width:56px;background:var(--surface)}
+.mode-toggle button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.map-wrap svg{display:block;width:100%;height:auto;max-height:min(66vh,520px);border-radius:10px}
+.map-spot{cursor:pointer}
+.site-warn{margin:0;min-height:24px;font-size:14px;color:var(--accent)}
+
+.camp-panel{display:flex;flex-direction:column;gap:12px}
+.ctrl-block{display:flex;flex-direction:column;gap:5px}
+.ctrl-label{font-size:14px;color:var(--muted)}
+.site-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center}
+.stepper button{min-width:44px;padding:0;font-size:18px;background:var(--surface)}
+.stepper button[aria-disabled=true]{opacity:.45;cursor:default}
+.stepper span{text-align:center;font-variant-numeric:tabular-nums}
+#siteBtns button,#nightBtns button,#rentBtns button{background:var(--surface);padding:0 6px}
+#siteBtns button[aria-pressed=true],#nightBtns button[aria-pressed=true],#rentBtns button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#rentBtns button{flex-direction:column;gap:1px;line-height:1.15}
+#rentBtns button small{font-size:11px;opacity:.9;font-variant-numeric:tabular-nums}
+.sum-box{background:var(--surface);border:1.5px solid var(--line);padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.sum-box strong{display:block;font-family:"Diphylleia","Malgun Gothic",serif;font-weight:700;font-size:28px;line-height:1.15;color:var(--accent);font-variant-numeric:tabular-nums}
+.sum-box span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.theme-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+#themes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+#sites{background:var(--surface);border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+#siteTable{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 44px}
+.s-item{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.s-item strong{font-size:18px}
+.s-item p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.s-price{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s-price span{display:block;font-size:13px;color:var(--muted)}
+
+#infoGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.i-item{display:flex;flex-direction:column;gap:12px}
+.i-art{border:1.5px solid var(--line);background:var(--surface);aspect-ratio:4/3;overflow:hidden}
+.i-art svg,.i-art img{width:100%;height:100%;object-fit:cover;display:block}
+.i-item h3{font-size:22px}
+.i-item p{margin:0;color:var(--muted)}
+
+#store{background:var(--surface);border-top:1.5px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:end;padding-bottom:0}
+#store>div:first-child{padding-bottom:clamp(44px,6vw,84px)}
+#store h2{margin-bottom:14px}
+.big{font:700 clamp(24px,2.6vw,34px)/1.35 "Grandiflora One","Malgun Gothic",serif;margin:0 0 18px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding-bottom:8px}
+th,td{text-align:left;padding:8px 12px;border-top:1px solid var(--line);font-weight:400}
+td{text-align:right}
+tr.today{background:var(--ink);color:var(--bg)}
+#store dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;margin:22px 0 0}
+#store dt{color:var(--muted)}
+#store dd{margin:0}
+#front svg{display:block;width:100%;height:auto}
+
+#ask{background:var(--ink);color:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(28px,5vw,80px);border-top:1.5px solid var(--line)}
+#ask p{color:inherit;opacity:.92}
+.camp-slip{margin-top:22px;padding:16px 18px;border:1.5px dashed currentColor}
+.camp-slip h3{font-size:20px;margin-bottom:6px}
+.camp-slip p{margin:0;font-variant-numeric:tabular-nums}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px;color-scheme:var(--form)}
+fieldset,.wide{grid-column:1/-1}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0 0 10px}
+input:not([type=radio],[type=checkbox]),textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 0;font:400 16px/1.55 "Diphylleia","Malgun Gothic",serif;color:inherit;background:none;border:0;border-bottom:1.5px solid currentColor;border-radius:0;resize:vertical}
+.chip{position:relative;border-color:currentColor}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip:has(:checked){background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.chip:has(:focus-visible){outline:3px solid var(--bg);outline-offset:3px}
+#ask :focus-visible,footer :focus-visible{outline:3px solid var(--bg);outline-offset:3px}
+#ask .go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#ask .go:hover{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+#ask .go:focus-visible{outline:3px solid var(--bg);outline-offset:4px}
+#result{margin:14px 0 0;min-height:26px;white-space:pre-line}
+
+footer{background:var(--ink);color:var(--bg);border-top:1px solid var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:20px var(--side) 32px}
+footer b{font:700 24px/1.2 "Grandiflora One","Malgun Gothic",serif}
+footer p{margin:0 auto 0 0;font-size:15px;opacity:.9}
+
+@media(max-width:1020px){
+#top,#siteTable,#store,#ask{grid-template-columns:minmax(0,1fr)}
+#infoGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+header{min-height:52px}
+#more{display:inline-flex}
+nav{display:none;position:absolute;inset:100% 0 auto;background:var(--ink);color:var(--bg);flex-direction:column;gap:0;padding:10px var(--side) 18px;border-bottom:1.5px solid var(--line)}
+nav.on{display:flex}
+nav a{min-height:50px;font-size:19px}
+#top{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding-top:8px;padding-bottom:32px}
+.map-stage,.camp-panel{display:contents}
+.stage-head{order:1;align-items:center}
+h1{font-size:26px}
+.site-sub{font-size:12px;margin:2px 0 0}
+.mode-toggle button{min-height:44px;min-width:48px;padding:0 10px;font-size:13px}
+.map-wrap{order:2}
+.map-wrap svg{max-height:208px}
+.site-warn{order:3;min-height:0;font-size:12px}
+.ctrl-block,.two-col{order:4}
+.ctrl-label{font-size:12px}
+.site-grid,.grid-3{gap:5px}
+.two-col{gap:6px}
+#siteBtns button,#nightBtns button,#rentBtns button{min-height:44px;font-size:12px;padding:0 4px}
+.stepper button{min-height:44px}
+.sum-box{order:5;padding:8px 10px;gap:8px}
+.sum-box strong{font-size:22px}
+.sum-box span{font-size:11px;max-width:170px}
+.sum-box .go{min-height:44px;padding:0 12px;font-size:13px}
+.theme-row{order:6}
+#infoGrid,form{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+.i-art.photo{position:relative;overflow:hidden;padding:0}
+.i-art.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:760px){.s-item{gap:10px}.s-item>*{min-width:0}.s-item>.s-price{flex:none}}
+.photo-note{margin:16px 0 0;text-align:right;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}

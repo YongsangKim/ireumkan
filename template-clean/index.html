@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>빈집</title>
+<meta name="claude:search" content="입주 청소 홈페이지 템플릿. 방 그림의 먼지와 얼룩을 손가락이나 마우스, 단추로 문질러 닦고 집 평수와 추가 구역을 고르면 가격, 작업 인원, 걸리는 시간이 계산되어 문의 칸으로 이어진다. Move-in cleaning interactive wipe one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;600;700&family=Nanum+Gothic+Coding:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="soap">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">빈집</a>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">직접 닦아보기</a><a href="#pricing">청소 가격</a><a href="#zones">청소 구역</a><a href="#leader">현장 팀장</a><a href="#store">안내</a><a href="#ask">청소 문의</a></nav></header>
+<main>
+<section id="top">
+<div class="room-col">
+<div class="room-stage" id="roomStage">
+<div class="room-svg" id="roomSvg" role="img" aria-label="창문과 원목 마루, 주방 싱크대가 있는 깨끗한 방 그림"></div>
+<canvas id="dustCanvas" tabindex="0" role="application" aria-label="방 먼지 닦기 영역 (마우스나 손가락으로 문지르거나 스페이스바·엔터로 닦기)"></canvas>
+</div>
+<div class="wipe-bar">
+<span class="wipe-stat" id="wipeStat" aria-live="polite">닦은 정도 30%</span>
+<div class="wipe-btns">
+<button type="button" id="wipeStep" class="ghost">한 번 닦기</button>
+<button type="button" id="wipeAll" class="ghost">말끔히 닦기</button>
+<button type="button" id="wipeReset" class="ghost">다시 묻히기</button>
+</div>
+</div>
+</div>
+<div class="calc-col">
+<div class="theme-bar" id="themes" role="group" aria-label="화면 색 고르기"></div>
+<h1><span>문질러 보는</span><span>입주 청소</span></h1>
+<div class="quote-box" aria-live="polite"><strong id="quoteTotal">0원</strong><span id="quoteCrew">0명 · 약 0시간</span></div>
+<div class="ctl-block">
+<div class="ctl-row"><span class="ctl-lbl">평수</span><div class="size-grid" id="sizeBtns" role="group" aria-label="집 크기 고르기"></div></div>
+<div class="ctl-row"><span class="ctl-lbl">더할 곳</span><div class="extra-grid" id="extraBtns" role="group" aria-label="추가 구역 고르기"></div></div>
+</div>
+<div class="cta-row"><a class="go" href="#ask" data-kind="입주 청소">이 조건으로 청소 문의</a></div>
+</div>
+</section>
+<section id="pricing">
+<div class="sec-head"><h2>청소 가격</h2><p>평수별 기본 범위와 필요할 때만 더하는 선택 구역입니다.</p></div>
+<div class="price-grid">
+<div class="price-col"><h3>평수별 기본</h3><ul id="sizeRates"></ul></div>
+<div class="price-col"><h3>더할 곳</h3><ul id="extraRates"></ul></div>
+</div>
+</section>
+<section id="zones"><div class="sec-head"><h2>청소 구역</h2><p>눈에 띄는 먼지부터 손이 닿기 어려운 틈새까지 순서대로 닦아냅니다.</p></div><div id="zoneGrid"></div><p class="photo-note" id="photoNote" hidden></p></section>
+<section id="leader"><div id="leaderArt"></div><div id="leaderBio"></div></section>
+<section id="store">
+<div class="store-info"><h2>운영 안내</h2><p class="big" id="open"></p><table><caption>상담 시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+<div id="front"></div>
+</section>
+<section id="ask">
+<div class="ask-head"><h2>청소 문의</h2><p>고르신 평수와 추가 구역, 예상 금액·인원·시간이 내용 칸에 자동으로 들어갑니다. 입주 예정일과 건물 형태를 이어서 적어 주세요.</p><div class="slip" id="slip" aria-live="polite"></div></div>
+<form id="form"><fieldset><legend>어떤 청소인가요?</legend><div class="row" id="kinds"></div></fieldset>
+<input type="hidden" id="f-size" name="평수"><input type="hidden" id="f-extra" name="더할 곳"><input type="hidden" id="f-crew" name="인원과 시간"><input type="hidden" id="f-won" name="합계">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">청소 희망일<input id="f-date" name="청소 희망일" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="5" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form>
+</section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

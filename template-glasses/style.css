@@ -1,0 +1,172 @@
+[data-d]{--bg:#F5F7F9;--surface:#FFFFFF;--panel:#E7EDF3;--ink:#142030;--muted:#48586B;--accent:#1E5AA8;--accent-ink:#FFFFFF;--line:#1E2E42;--soft-line:rgba(20,32,48,.16);--skin:#F2CEB8;--skin-sh:#DFB299;--hair:#2E2522;--shirt:#2E4661;--halo:#E4ECF4;--form:light}
+[data-d=tortoise]{--bg:#F2ECE3;--surface:#FCF9F4;--panel:#E6DCCE;--ink:#241911;--muted:#5C4A3B;--accent:#8C4718;--accent-ink:#FFFFFF;--line:#332419;--soft-line:rgba(36,25,17,.18);--skin:#F0CBB4;--skin-sh:#DCAD92;--hair:#38261D;--shirt:#4F5D4E;--halo:#E5D9C8;--form:light}
+[data-d=titanium]{--bg:#161B22;--surface:#202731;--panel:#10141A;--ink:#EFF3F7;--muted:#B4C1CF;--accent:#6EB5F0;--accent-ink:#11161C;--line:#6E7D8E;--soft-line:rgba(239,243,247,.18);--skin:#EBC4AE;--skin-sh:#D4A58C;--hair:#231E1C;--shirt:#384A5E;--halo:#344354;--form:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:400 16px/1.65 "Asta Sans","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;--side:clamp(16px,4vw,64px)}
+body[data-d=titanium]{color-scheme:dark}
+body,header,section,footer,.slip,.frame-card{transition:background-color .35s,color .35s,border-color .35s}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:20;background:var(--accent);color:var(--accent-ink);padding:10px 16px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:16px;min-height:62px;padding:4px var(--side)}
+.logo{font:400 clamp(24px,2.3vw,30px)/1.2 "Gugi","Malgun Gothic",sans-serif;margin-right:auto;min-height:44px;display:inline-flex;align-items:center;max-width:65vw;overflow-wrap:anywhere}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px}
+nav a:hover,footer a:hover,dd a:hover{text-decoration:underline;text-underline-offset:6px}
+h1,h2,h3{font-family:"Gugi","Malgun Gothic",sans-serif;font-weight:400;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.4vw,56px);line-height:1.12}
+h3{font-size:clamp(20px,2vw,26px);line-height:1.25}
+button,.go,.chip{font:600 15px/1.2 "Asta Sans","Malgun Gothic",sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:6px;background:transparent;color:inherit;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.go:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#more{display:none;min-height:44px;padding:0 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+section{padding:clamp(48px,7vw,96px) var(--side)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 36px;margin-bottom:clamp(26px,4vw,44px);padding-bottom:16px;border-bottom:1.5px solid var(--line)}
+.sec-head p{margin:0;color:var(--muted);max-width:34em}
+
+#top{padding-top:clamp(12px,2vw,24px);padding-bottom:clamp(24px,3.5vw,44px)}
+.hero-main{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.92fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:calc(100svh - 104px)}
+.stage-col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.view-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+.mode-tabs,.face-tabs{display:inline-flex;gap:6px}
+.mode-tabs button,.face-tabs button{min-height:44px;padding:0 14px;font-size:14px}
+.mode-tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.face-tabs button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.face-tabs[hidden]{display:none}
+.lens-stage{width:100%;height:clamp(490px,68vh,620px);display:flex;align-items:center;justify-content:center;background:transparent;border:0}
+.lens-stage svg{width:100%;height:100%;display:block}
+
+.info-col{display:flex;flex-direction:column;gap:12px}
+.theme-bar{display:flex;flex-wrap:wrap;gap:6px}
+.theme-bar button{min-height:44px;padding:0 12px;font-size:13px}
+.theme-bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h1{font-size:clamp(72px,4.8vw,84px);line-height:1.06}
+h1 span{display:block}
+.frame-desc{margin:0;color:var(--muted);font-size:15px}
+.quote-strip{display:flex;align-items:baseline;gap:14px;padding:8px 0;border-top:1px solid var(--soft-line);border-bottom:1px solid var(--soft-line);font-variant-numeric:tabular-nums}
+#totalPrice{font-family:"Gugi","Malgun Gothic",sans-serif;font-size:clamp(26px,2.5vw,34px);color:var(--accent)}
+#leadDays{font-size:15px;font-weight:600;color:var(--muted)}
+.ctl-list{display:flex;flex-direction:column;gap:8px}
+.ctl-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;align-items:center}
+.ctl-lbl{font-size:13px;font-weight:700;color:var(--muted)}
+.opt-grid{display:grid;gap:6px}
+.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt-grid button{min-height:44px;padding:4px 6px;font-size:13.5px;gap:5px}
+.opt-grid button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.c-dot{width:14px;height:14px;border-radius:99px;border:1.5px solid currentColor;flex:none;display:inline-block}
+.cta-row .go{width:100%;min-height:48px}
+
+#catalog{background:var(--surface);border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.cat-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,60px);align-items:start}
+.cat-col h3{padding-bottom:10px;border-bottom:1.5px solid var(--line);margin-bottom:14px}
+#frameList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.frame-card{border:1.5px solid var(--line);background:var(--bg);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.frame-pic{aspect-ratio:16/10;background:var(--surface);border-bottom:1px solid var(--soft-line);padding:10px;display:flex;align-items:center;justify-content:center}
+.frame-pic svg,.frame-pic img{width:100%;height:100%;object-fit:contain;display:block}
+.frame-meta{padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.frame-top{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-variant-numeric:tabular-nums}
+.frame-top span{color:var(--accent)}
+.frame-meta p{margin:0;font-size:13px;color:var(--muted)}
+#lensList,#serviceList{list-style:none;margin:0;padding:0}
+#serviceList{margin-top:16px;padding-top:16px;border-top:1.5px solid var(--line)}
+#lensList li,#serviceList li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--soft-line);align-items:baseline}
+#lensList li:last-child,#serviceList li:last-child{border-bottom:0}
+.l-name{font-weight:700;font-size:15px}
+.l-val{font-weight:700;font-size:15px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.l-sub{grid-column:1/-1;font-size:13px;color:var(--muted)}
+
+#optician{background:var(--panel);border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
+#optArt{width:100%;max-width:250px;aspect-ratio:4/5;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden}
+#optArt svg,#optArt img{width:100%;height:100%;object-fit:cover;display:block}
+#optBio .role{font-weight:700;font-size:14px;color:var(--accent);margin:0 0 8px}
+#optBio h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:14px}
+#optBio p:last-child{margin:0;max-width:36em;font-size:16px;line-height:1.75}
+
+#store{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,68px);align-items:end}
+.store-info h2{margin-bottom:14px}
+.big{font:400 clamp(22px,2.4vw,30px)/1.3 "Gugi","Malgun Gothic",sans-serif;margin:0 0 18px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:700;padding-bottom:8px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--soft-line);font-weight:400}
+td{text-align:right}
+tr.today{background:var(--accent);color:var(--accent-ink)}
+tr.today th,tr.today td{font-weight:700;border-bottom-color:var(--accent)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:22px 0 0}
+dt{font-weight:700}
+dd{margin:0}
+#front{width:100%;max-width:620px;justify-self:center}
+#front svg{display:block;width:100%;height:auto}
+
+#ask{background:var(--surface);border-top:1.5px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(28px,5vw,68px);align-items:start}
+.ask-head p{margin:14px 0 18px;color:var(--muted)}
+.slip{background:var(--panel);border:1.5px solid var(--line);border-radius:6px;padding:16px 18px;font-size:15px}
+.slip-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.slip-head strong{font-family:"Gugi","Malgun Gothic",sans-serif;font-size:18px}
+.slip-total{font-weight:700;color:var(--accent);font-size:16px}
+.slip-body{margin:0;line-height:1.6}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;color-scheme:var(--form)}
+fieldset,.wide{grid-column:1/-1}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0 0 10px;font-weight:700}
+label{font-weight:700;font-size:15px}
+input:not([type=radio],[type=checkbox]),textarea{display:block;width:100%;min-height:46px;margin-top:6px;padding:10px 12px;font:400 16px/1.5 "Asta Sans","Malgun Gothic",sans-serif;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:6px;resize:vertical}
+.chip{position:relative;min-height:44px;padding:0 16px}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip:has(:checked){background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+#result{margin:14px 0 0;font-weight:700;color:var(--accent);white-space:pre-line}
+
+footer{background:var(--ink);color:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:22px var(--side) 30px}
+footer b{font:400 22px/1.2 "Gugi","Malgun Gothic",sans-serif}
+footer p{margin:0 auto 0 0;font-size:14px}
+
+@media(max-width:1040px){
+.hero-main{grid-template-columns:minmax(0,1fr);min-height:0;gap:16px}
+h1{font-size:clamp(44px,7vw,70px)}
+h1 span{display:inline;margin-right:10px}
+.lens-stage{height:clamp(260px,36vh,360px)}
+.cat-grid,#store,#ask{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+header{min-height:50px;padding:4px var(--side)}
+.logo{font-size:21px}
+#more{display:inline-flex}
+nav{display:none;position:absolute;inset:100% 0 auto;background:var(--ink);color:var(--bg);flex-direction:column;gap:0;padding:8px var(--side) 16px}
+nav.on{display:flex}
+nav a{min-height:48px;font-size:17px}
+#top{padding:6px var(--side) 12px}
+.hero-main{gap:6px}
+.stage-col{gap:6px}
+.view-bar{gap:5px}
+.mode-tabs{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.face-tabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.mode-tabs button,.face-tabs button{min-height:44px;padding:0 6px;font-size:12.5px}
+.lens-stage{height:186px}
+.info-col{gap:6px}
+.theme-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.theme-bar button{min-height:44px;padding:0 4px;font-size:12px}
+h1{font-size:21px;line-height:1.12}
+.frame-desc{display:none}
+.quote-strip{padding:4px 0;justify-content:space-between}
+#totalPrice{font-size:21px}
+#leadDays{font-size:12.5px}
+.ctl-list{gap:5px}
+.ctl-row{grid-template-columns:44px minmax(0,1fr);gap:5px}
+.ctl-lbl{font-size:11.5px}
+.opt-grid{gap:4px}
+.opt-grid button{min-height:44px;padding:2px 3px;font-size:11.5px;gap:3px}
+.c-dot{width:10px;height:10px}
+.cta-row .go{min-height:44px;font-size:14px}
+#frameList,#optician,form{grid-template-columns:minmax(0,1fr)}
+#optArt{max-width:190px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+.lens-stage.photo{position:relative;overflow:hidden;border-radius:6px;background:var(--surface)}
+.lens-stage.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.lens-stage.photo small{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:3px;background:rgba(20,32,48,.78);color:#FFFDF8;font-size:13px}
+.frame-pic.photo{position:relative;overflow:hidden;padding:0}
+.frame-pic.photo img{position:absolute;inset:0;object-fit:cover;object-position:center}
