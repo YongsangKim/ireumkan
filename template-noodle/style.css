@@ -29,7 +29,7 @@ section{padding:clamp(52px,7vw,104px) var(--side)}
 .bowl-stage{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:min(78vh,620px)}
 .stage-title{position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;margin-bottom:-28px}
 h1{font-size:clamp(54px,6.8vw,96px);line-height:1}
-#dishDesc{margin:0;color:var(--muted);max-width:26em;font-size:15px}
+#dishDesc{margin:0;color:var(--muted);max-width:26em;font-size:16px;font-weight:500}
 .bowl-stage.has-photo .stage-title{margin-bottom:10px}
 .bowl-wrap{padding:0}
 .bowl-wrap svg{display:block;width:100%;height:auto;max-height:min(76vh,600px);margin:0 auto}
@@ -48,12 +48,12 @@ h1{font-size:clamp(54px,6.8vw,96px);line-height:1}
 .top-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #brothBtns button,#sizeBtns button,#topBtns button{background:var(--surface);padding:0 8px}
 #topBtns button{flex-direction:column;gap:2px;line-height:1.15}
-#topBtns button small{font-size:11px;font-weight:400;opacity:.9;font-variant-numeric:tabular-nums}
+#topBtns button small{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
 #brothBtns button[aria-pressed=true],#sizeBtns button[aria-pressed=true],#topBtns button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 #topBtns .clear-btn{border-style:dashed;color:var(--muted)}
 .sum-box{background:var(--surface);border:2px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
 .sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
-#sumDetail{flex:1 1 0;font-size:15px;color:var(--muted)}
+#sumDetail{flex:1 1 0;font-size:16px;font-weight:500;color:var(--muted)}
 #sumPrice{flex:none;font-family:"Black Han Sans","Malgun Gothic",sans-serif;font-size:clamp(24px,2.4vw,30px);color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
 .theme-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:4px}
 #themes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -66,7 +66,7 @@ h1{font-size:clamp(54px,6.8vw,96px);line-height:1}
 .menu-col li .m-thumb{width:68px;height:68px;flex:none;object-fit:cover;object-position:center;border-radius:3px;display:block}
 .menu-col li .m-body{flex:1 1 0;min-width:0}
 .menu-col li strong{display:block;font-size:18px}
-.menu-col li p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.menu-col li p{margin:4px 0 0;font-size:15px;font-weight:500;color:var(--muted)}
 .menu-col .m-price{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
 
 #kitchenGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -80,7 +80,7 @@ h1{font-size:clamp(54px,6.8vw,96px);line-height:1}
 #cookArt{border:2px solid var(--line);background:var(--surface);overflow:hidden}
 #cookArt svg,#cookArt img{width:100%;height:auto;display:block}
 #cookInfo h2{margin-bottom:8px}
-.cook-role{font-weight:700;color:var(--accent);margin:0 0 14px}
+.cook-role{font-weight:700;color:var(--accent);margin:0 0 14px}[data-d=nam] .cook-role{color:#9E2418}
 #cookInfo p{max-width:34em;margin:0 0 22px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:2px solid var(--line);padding-top:16px;margin:0}
 .facts dt{font-size:14px;color:var(--muted);font-weight:700}
@@ -125,7 +125,7 @@ input:not([type=radio]),textarea{display:block;width:100%;min-height:48px;margin
 footer{background:var(--ink);color:var(--bg);border-top:1px solid var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:20px var(--side) 32px}
 footer b{font:400 24px/1.2 "Black Han Sans","Malgun Gothic",sans-serif}
 footer p{margin:0 auto 0 0;font-size:15px;opacity:.9}
-.sample-note{font-size:13px;opacity:.82;margin-left:6px}
+.sample-note{font-size:14px;font-weight:500;margin-left:6px}
 
 @media(max-width:1020px){
 #top,#menuBoard,#cook,#store,#ask{grid-template-columns:minmax(0,1fr)}
@@ -152,14 +152,14 @@ h1{font-size:28px}
 .bowl-stage.has-photo .bowl-wrap{margin-inline:calc(var(--side) * -1);width:calc(100% + var(--side) * 2)}
 .bowl-wrap img{max-height:196px;aspect-ratio:auto;height:196px}
 .photo-tags{order:2;margin-top:0;gap:4px}
-.photo-tag{font-size:11px;padding:2px 7px}
+.photo-tag{font-size:12.5px;padding:2px 7px}
 .pick-block{order:3;gap:3px}
-.pick-label{font-size:12px}
+.pick-label{font-size:13px}
 .grid-3,.grid-2,.top-grid{gap:5px}
 #brothBtns button,#sizeBtns button,#topBtns button{min-height:44px;padding:0 4px;font-size:12px}
 .sum-box{order:4;padding:8px 10px;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
 .sum-row{flex-direction:column;gap:0;min-width:0}
-#sumDetail{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+#sumDetail{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
 #sumPrice{font-size:22px}
 .sum-box .go{min-height:44px;padding:0 12px;font-size:13px;white-space:nowrap}
 .theme-row{order:5;padding-top:2px;gap:6px}

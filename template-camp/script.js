@@ -41,11 +41,11 @@ const spots=S.sites.map(st=>{
 const on=st.id===siteId;
 const padFill=st.zone==='숲'?(night?'#3A3228':'#C4A67C'):st.zone==='물가'?(night?'#333E47':'#C9C2B4'):(night?'#29473A':'#A2C98A');
 const marker=on?tentSvg(st.x,st.y-4,night):`<ellipse cx="${st.x}" cy="${st.y}" rx="28" ry="14" fill="${padFill}" stroke="${night?'#9AB0A6':'#3D5943'}" stroke-width="1.8" stroke-dasharray="4 3"/>`;
-const badgeY=st.y+26;
+const badgeY=st.y+26,wide=[...st.name].reduce((n,x)=>n+(x.charCodeAt(0)>255?11:6),12);
 return `<g class="map-spot" data-map-site="${esc(st.id)}">
 ${marker}
-<rect x="${st.x-26}" y="${badgeY-12}" width="52" height="19" rx="4" fill="${on?(night?'#F29F4B':'#A83814'):(night?'#111926':'#FFFFFF')}" opacity=".94"/>
-<text x="${st.x}" y="${badgeY+1}" text-anchor="middle" font-size="11" fill="${on?(night?'#141B29':'#FFF8F2'):(night?'#EFF2F7':'#132624')}">${esc(st.name)}</text>
+<g class="spot-label" style="transform-origin:${st.x}px ${badgeY-12}px"><rect x="${st.x-wide/2}" y="${badgeY-12}" width="${wide}" height="19" rx="4" fill="${on?(night?'#F29F4B':'#A83814'):(night?'#111926':'#FFFFFF')}" opacity=".94"/>
+<text x="${st.x}" y="${badgeY+1}" text-anchor="middle" font-size="11" font-weight="700" fill="${on?(night?'#141B29':'#FFF8F2'):(night?'#EFF2F7':'#132624')}">${esc(st.name)}</text></g>
 </g>`;
 }).join('');
 const sel=S.sites.find(x=>x.id===siteId)||S.sites[0];

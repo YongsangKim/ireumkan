@@ -197,7 +197,7 @@ tagsEl.innerHTML='';
 };
 if(b.image){
 stage.classList.add('has-photo');
-$('bowlSvg').innerHTML=`<img src="${esc(b.image)}" alt="${esc(b.dish)} 사진">`;
+if($('bowlSvg').querySelector('img')?.getAttribute('src')!==b.image)$('bowlSvg').innerHTML=`<img src="${esc(b.image)}" alt="${esc(b.dish)} 사진">`;
 const img=$('bowlSvg').querySelector('img');
 img.addEventListener('error',showSvg,{once:true});
 const pills=[`<span class="photo-tag accent">${esc(sz.name)}</span>`].concat(pickedTops.length?pickedTops.map(t=>`<span class="photo-tag">${esc(t.name)}</span>`):['<span class="photo-tag">고명 없음</span>']);
