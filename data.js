@@ -312,7 +312,6 @@ window.SITE = {
     }
   ],
   first: ['color', 'noodle', 'part', 'ink', 'dog', 'camp', 'type', 'glasses', 'flower'],
-  next: ['벤토', '유리 질감', '조용한 편집'],
   admin: { id: '관리자 화면', price: '99,000원' },
   ways: [
     { id: '기본 설치', price: '149,000원', text: '템플릿 모양 그대로 쓰고 싶은 분께', items: ['가게 이름, 문구, 연락처 넣기', '가게 사진 10장까지 넣기', '준비된 색 중에서 고르기', 'PC와 폰 화면 모두 포함', '인터넷에 게시'] },

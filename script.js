@@ -29,7 +29,6 @@ const LATER='아직 고르는 중',options=key=>S.kinds.map(k=>`<optgroup label=
 $('mini').innerHTML=options('id');$('from').textContent=S.ways[0].price+'부터';
 $('f-tpl').innerHTML=`<option>${LATER}</option>`+options('name');$('f-tpl').value=by(st.tpl).name;
 $('f-way').innerHTML=radio('방법',[...S.ways.map(w=>[w.id,w.id]),['상담 후 결정','상담 후 결정']]);
-$('next').textContent='다음에 나올 템플릿: '+S.next.join(', ');
 $('wayList').innerHTML=S.ways.map(w=>`<div class="way"><h3>${esc(w.id)}</h3><strong>${esc(w.price)}</strong><p>${esc(w.text)}</p><ul>${w.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><a class="btn" href="#ask" data-way="${esc(w.id)}">${esc(w.id)} 문의</a></div>`).join('');
 $('adminPrice').textContent=S.admin.price;$('f-adminText').textContent=S.admin.id+' '+S.admin.price;
 const can=new Map();T.forEach(t=>{const k=t.admin.join(', ');can.set(k,[...(can.get(k)||[]),t.name])});$('canList').innerHTML=[...can].map(([k,n])=>`<div><dt>${esc(n.join(', '))}</dt><dd>${esc(k)}</dd></div>`).join('');
