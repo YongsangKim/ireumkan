@@ -30,10 +30,10 @@ $('mini').innerHTML=options('id');$('from').textContent=S.ways[0].price+'부터'
 $('f-tpl').innerHTML=`<option>${LATER}</option>`+options('name');$('f-tpl').value=by(st.tpl).name;
 $('f-way').innerHTML=radio('방법',[...S.ways.map(w=>[w.id,w.id]),['상담 후 결정','상담 후 결정']]);
 $('wayList').innerHTML=S.ways.map(w=>`<div class="way"><h3>${esc(w.id)}</h3><strong>${esc(w.price)}</strong><p>${esc(w.text)}</p><ul>${w.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><a class="btn" href="#ask" data-way="${esc(w.id)}">${esc(w.id)} 문의</a></div>`).join('');
-$('adminPrice').textContent=S.admin.price;$('f-adminText').textContent=S.admin.id+' '+S.admin.price;
+$('formPrice').textContent=S.form.price;$('adminPrice').textContent=S.admin.price;$('f-adminText').textContent=S.admin.id+' '+S.admin.price;
 const can=new Map();T.forEach(t=>{const k=t.admin.join(', ');can.set(k,[...(can.get(k)||[]),t.name])});$('canList').innerHTML=[...can].map(([k,n])=>`<div><dt>${esc(n.join(', '))}</dt><dd>${esc(k)}</dd></div>`).join('');
 $('faqList').innerHTML=S.faq.filter(([,a])=>a||S.draft).map(([q,a])=>`<div><dt>${esc(q)}</dt><dd${a?'':' class="todo"'}>${esc(a||'시안 표시: 답을 받은 뒤 채울 자리입니다.')}</dd></div>`).join('');
-$('d-price').innerHTML=[...S.ways,{id:S.admin.id+' 추가',price:S.admin.price}].map(w=>`<li><span>${esc(w.id)}</span><b>${esc(w.price)}</b></li>`).join('');
+$('d-price').innerHTML=[...S.ways,...[S.form,S.admin].map(x=>({id:x.id+' 추가',price:x.price}))].map(w=>`<li><span>${esc(w.id)}</span><b>${esc(w.price)}</b></li>`).join('');
 const refund=S.refund.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');$('f-refund').innerHTML=refund;
 $('termList').innerHTML=S.terms.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')+`<div><dt>환불</dt><dd><dl class="refund">${refund}</dl></dd></div>`;
 $('biz').innerHTML=S.biz.filter(([,b])=>b).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
@@ -51,8 +51,8 @@ const won=s=>+s.replace(/\D/g,''),money=n=>n.toLocaleString('ko-KR')+'원';
 const label=t=>t?`<span class="kind">${esc(t.kind)}</span><b>${esc(t.name)}</b>`:`<b>${LATER}</b>`;
 const face=()=>{for(const [i,t] of [['mini',by($('mini').value)],['f-tpl',chosen()]]){const b=$(i+'-b'),h=label(t);if(b.innerHTML!==h)b.innerHTML=h}$('mini-b').setAttribute('aria-label','템플릿 고르기, 지금 '+by($('mini').value).kind+' '+by($('mini').value).name)};
 const card=()=>{const t=chosen(),i=$('f-shot');i.hidden=!t;if(t&&i.getAttribute('src')!=='img/'+t.id+'-pc.jpg')i.src='img/'+t.id+'-pc.jpg';$('f-line').textContent=t?t.line:'문의하신 뒤에 정하셔도 됩니다.'};
-const total=()=>{const f=read(),w=S.ways.find(w=>w.id===f['방법']),rows=[];if(f['방법'])rows.push([f['방법'],w?w.price:'상담 뒤 안내']);if(f['관리자'])rows.push([S.admin.id,S.admin.price]);
-const sum=w?money(won(w.price)+(f['관리자']?won(S.admin.price):0))+(w.price.endsWith('부터')?'부터':''):f['방법']?'상담 뒤 안내':'받는 방법을 골라 주세요';
+const total=()=>{const f=read(),w=S.ways.find(w=>w.id===f['방법']),rows=[],free=f['방법']===S.form.free,box=$('f-form'),label=S.form.id+' '+(free?'포함':S.form.price);box.disabled=free;if($('f-formText').textContent!==label)$('f-formText').textContent=label;if(f['방법'])rows.push([f['방법'],w?w.price:'상담 뒤 안내']);if(free)rows.push([S.form.id,'포함']);else if(box.checked)rows.push([S.form.id,S.form.price]);if(f['관리자'])rows.push([S.admin.id,S.admin.price]);
+const sum=w?money(won(w.price)+(!free&&box.checked?won(S.form.price):0)+(f['관리자']?won(S.admin.price):0))+(w.price.endsWith('부터')?'부터':''):f['방법']?'상담 뒤 안내':'받는 방법을 골라 주세요';
 const h=rows.map(([a,b])=>`<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')+`<div class="sum"><b>예상 합계</b><strong${w?'':' class="none"'}>${esc(sum)}</strong></div><p>부가세 포함입니다. 전용 주소를 쓰시면 등록비는 해마다 실비로 따로 받습니다.</p>`;if($('total').innerHTML!==h)$('total').innerHTML=h};
 const recap=()=>{face();card();total();const a=summary();$('picked').innerHTML='<b>함께 보낼 미리보기 설정</b>'+(a.length?a.map(x=>`<div>${esc(x)}</div>`).join(''):'<div>아직 넣어 본 내용이 없습니다.</div>')};
 const sync=()=>{all('.shop').forEach(i=>{if(i.value!==st.name)i.value=st.name});views.forEach(v=>v.send());recap();save()};
@@ -87,7 +87,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&view.classList.cont
 all('[data-mode]').forEach(b=>b.onclick=()=>{all('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));live.show(st.tpl,b.dataset.mode)});
 $('d-phrase').oninput=e=>{st.phrase[st.tpl]=e.target.value;sync()};
 $('d-colors').onchange=e=>{st.colors[st.tpl]=e.target.value;sync()};
-const detail=t=>{$('d-name').textContent=t.name;$('d-line').textContent=t.line;$('d-text').textContent=t.text;$('d-fit').textContent='어울리는 업종: '+t.fit.join(', ');$('d-parts').innerHTML=t.parts.map(p=>`<li>${esc(p)}</li>`).join('');
+const detail=t=>{$('d-name').textContent=t.name;$('d-line').textContent=t.line;$('d-text').textContent=t.text;$('d-fit').textContent='어울리는 업종: '+t.fit.join(', ');$('d-parts').innerHTML=t.parts.map(p=>`<li>${esc(p)}${p.endsWith('폼')?'<small>기본 설치에서는 추가 선택</small>':''}</li>`).join('');
 $('d-shop').placeholder=t.sample;$('d-phraseBox').hidden=!t.phrase;if(t.phrase){$('d-phraseBox').firstElementChild.textContent=t.phrase[0];$('d-phrase').placeholder=t.phrase[1];$('d-phrase').value=st.phrase[t.id]||''}
 $('d-colorBox').hidden=!t.colors;if(t.colors)$('d-colors').innerHTML=radio('색',t.colors,colorOf(t)[0]);live.show(t.id)};
 
@@ -96,9 +96,9 @@ const route=()=>{const h=location.hash.slice(1),t=by(h);big(false);$('home').hid
 if(t){hero.clear();pick(t.id);detail(t);document.title=t.name+' | 이름칸';scrollTo({top:0,behavior:'instant'});$('d-name').focus({preventScroll:true})}
 else{const back=document.title!=='이름칸 | 홈페이지 템플릿';live.clear();document.title='이름칸 | 홈페이지 템플릿';pick(st.tpl,false);hero.show(st.tpl);const e=h&&$(h);if(e&&back)jump(e)}
 sync()};
-if(st.v)for(const [k,v] of Object.entries(st.v))['템플릿','방법'].includes(k)?setRadio(k,v):k==='관리자'?$('f-admin').checked=true:form.elements[k]&&(form.elements[k].value=v);
+if(st.v)for(const [k,v] of Object.entries(st.v))['템플릿','방법'].includes(k)?setRadio(k,v):k==='관리자'?$('f-admin').checked=true:k==='문의폼'?$('f-form').checked=true:form.elements[k]&&(form.elements[k].value=v);
 const kept=st.v?.['템플릿'];
-document.addEventListener('click',e=>{const a=e.target.closest('[data-way]');if(a){setRadio('방법',a.dataset.way);save()}if(e.target.closest('[data-admin]')){$('f-admin').checked=true;save()}if(a||e.target.closest('[data-admin]'))recap()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-way]');if(a){setRadio('방법',a.dataset.way);save()}if(e.target.closest('[data-admin]')){$('f-admin').checked=true;save()}const x=e.target.closest('[data-form]');if(x){setRadio('방법',S.ways[0].id);$('f-form').checked=true;save()}if(a||x||e.target.closest('[data-admin]')){recap();save()}});
 addEventListener('message',e=>{const d=e.data;const t=by(st.tpl);if(!d||d.kind!=='uvibe-color'||!t.colors||d.color===colorOf(t)[0]||![...document.querySelectorAll('.stage iframe')].some(f=>f.contentWindow===e.source))return;if(!t.colors.some(c=>c[0]===d.color))return;st.colors[t.id]=d.color;all('#d-colors input').forEach(i=>i.checked=i.value===d.color);sync()});
 addEventListener('hashchange',route);route();if(kept&&!by(location.hash.slice(1))){setRadio('템플릿',kept);sync()}
 
@@ -108,7 +108,7 @@ up.onclick=()=>{scrollTo({top:0});document.querySelector('.logo').focus({prevent
 
 let askId='';
 form.addEventListener('input',()=>{askId='';$('result').textContent='';recap();save()});
-form.addEventListener('submit',async e=>{e.preventDefault();const {_honey,관리자,...f}=read(),r=$('result');f['방법']||='고르지 않음';if(관리자)f['방법']+=' + '+S.admin.id;if(_honey)return;
+form.addEventListener('submit',async e=>{e.preventDefault();const {_honey,관리자,문의폼,...f}=read(),r=$('result');f['방법']||='고르지 않음';if(문의폼&&f['방법']!==S.form.free)f['방법']+=' + '+S.form.id;if(관리자)f['방법']+=' + '+S.admin.id;if(_honey)return;
 if(!f['이름'].trim()||!f['연락처'].trim()){r.textContent='이름과 연락처를 적어 주세요.';return}
 const v={...f,미리보기:summary().join(' / ')||'없음',_id:askId=askId||Date.now()+'-'+Math.random().toString(36).slice(2)};
 if(!S.formUrl){r.textContent='아직 문의 접수를 연결하지 않아 실제로 보내지 않았습니다.';return}

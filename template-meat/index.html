@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한근</title>
+<meta name="claude:search" content="정육점, 고깃집 홈페이지 템플릿. 진열장에서 소고기와 돼지고기 부위를 고르면 큰 바늘 저울에 올라가고, 무게와 써는 방법을 맞춰 바구니에 담으면 가격, 전체 무게, 먹을 인원이 계산된다. Butcher shop interactive dial scale one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="ruby">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">한근</a>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">저울</a><a href="#pricing">가격표</a><a href="#map">부위 지도</a><a href="#cook">굽기와 보관</a><a href="#gift">선물 묶음</a><a href="#store">안내</a><a href="#ask">주문 문의</a></nav>
+<div class="themes" id="themes" role="group" aria-label="화면 색 고르기"></div></header>
+<main>
+<section id="top">
+<i class="lamp l1" aria-hidden="true"></i><i class="lamp l2" aria-hidden="true"></i>
+<h1><span>얼마나</span> <span>드릴까요?</span></h1>
+<p class="guide">진열장에서 부위를 누르면 저울에 올라갑니다.</p>
+<div class="scale" id="scale" role="img" aria-label="바늘 저울"></div>
+<div class="ctl">
+<div class="weight">
+<div class="w-head"><label for="gram">무게</label><output id="gramOut" for="gram" aria-live="polite">600g</output></div>
+<div class="w-row"><button type="button" id="minus" aria-label="100g 덜기">−</button><input id="gram" type="range"><button type="button" id="plus" aria-label="100g 더하기">+</button></div>
+</div>
+<div class="cutting"><p class="lbl" id="methodLbl">써는 방법</p><div class="methods" id="methods" role="group" aria-labelledby="methodLbl"></div><p class="m-note" id="methodNote"></p></div>
+</div>
+<div class="ticket">
+<div class="now">
+<div class="now-name"><h2 id="nowName"></h2><p id="nowNote"></p></div>
+<dl class="meta"><div><dt>원산지</dt><dd id="nowOrigin"></dd></div><div><dt>등급</dt><dd id="nowGrade"></dd></div><div><dt>100g</dt><dd id="nowUnit"></dd></div></dl>
+<div class="now-buy"><p><span><span id="nowDesc"></span> <span class="ph-note" id="phNote"></span></span><strong id="nowPrice" aria-live="polite"></strong></p><button type="button" id="add">바구니에 담기</button></div>
+<p class="scale-note" id="scaleNote"></p>
+</div>
+<div class="basket"><h3>바구니</h3><ul id="basket"></ul><p class="empty" id="empty">아직 비었습니다. 여러 부위를 담으면 한 번에 계산합니다.</p></div>
+<div class="total" aria-live="polite"><p class="t-top"><span id="totalLbl"></span><strong id="total"></strong></p><p class="t-sub"><span id="totalSub"></span> <span id="priceNote"></span></p></div>
+<a class="go" id="order" href="#ask" data-kind="고기 주문"><span>주문 문의하기</span><b id="goSum"></b></a>
+</div>
+<div class="case" role="group" aria-label="진열장에서 부위 고르기"><div class="glass" id="case"></div></div>
+</section>
+<section id="pricing" class="s"><div class="s-head"><h2>오늘의 가격표</h2><p>모두 100g 금액입니다. 원산지와 등급을 함께 적었습니다.</p></div><div class="board" id="board"></div><p class="s-note" id="boardNote"></p></section>
+<section id="map" class="s"><div class="s-head"><h2>부위 지도</h2><p>그림에서 부위를 누르면 쓰임과 가격을 보여 드립니다.</p></div>
+<div class="map-grid"><div class="map-art"><div class="animals" id="animals" role="group" aria-label="소와 돼지 고르기"></div><div id="beasts"></div></div>
+<div class="map-info" aria-live="polite"><div class="chips" id="mapChips" role="group" aria-label="부위 고르기"></div><h3 id="mapName"></h3><p class="map-part" id="mapPart"></p><dl><div><dt>쓰임</dt><dd id="mapUse"></dd></div><div><dt>써는 방법</dt><dd id="mapMethods"></dd></div><div><dt>100g</dt><dd id="mapPrice"></dd></div></dl><p id="mapNote"></p><button type="button" class="fill" id="toScale">저울에 올리기</button></div></div></section>
+<section id="cook" class="s"><div class="cook-col"><h2>굽는 법</h2><ol id="cooking"></ol></div><div class="keep-col"><h2>보관법</h2><div class="keep"><div id="fridge"></div><dl id="storage"></dl></div><p class="keep-note" id="storageNote"></p></div></section>
+<section id="gift" class="s"><div class="gift-art"><div id="boxes"></div></div><div class="gift-text"><h2>선물 묶음</h2><p>나무 상자에 부위별로 나누어 담습니다.</p><div class="gift-list" id="giftList" role="group" aria-label="선물 묶음 고르기"></div><p class="s-note" id="giftNote"></p><a class="fill" id="giftAsk" href="#ask">이 묶음으로 문의하기</a></div></section>
+<section id="people" class="s"></section>
+<section id="store" class="s">
+<div class="store-info"><h2>영업시간과 오시는 길</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+<div id="front"></div>
+</section>
+<section id="ask" class="s">
+<div class="ask-head"><h2>주문 문의</h2><p>바구니에 담은 고기가 내용 칸에 자동으로 들어갑니다. 바구니가 비었으면 저울 위 고기가 들어갑니다. 받으실 날짜와 원하시는 두께를 이어서 적어 주세요.</p><div class="slip-wrap"><div class="slip" id="slip" aria-live="polite"></div></div></div>
+<form id="form"><fieldset><legend>어떤 문의인가요?</legend><div class="row" id="kinds"></div></fieldset>
+<input type="hidden" id="f-items" name="주문 내용"><input type="hidden" id="f-weight" name="전체 무게"><input type="hidden" id="f-people" name="먹을 인원"><input type="hidden" id="f-won" name="합계">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">받으실 날짜<input id="f-date" name="받으실 날짜" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="6" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form>
+</section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

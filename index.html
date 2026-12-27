@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head><body>
 <a class="skip" href="#list">템플릿 목록으로 건너뛰기</a>
 <header><a class="logo" href="#top"><img src="logo.svg" alt="이름칸" width="89" height="30"><span>홈페이지 템플릿</span></a>
@@ -23,6 +23,7 @@
 <div class="stage" id="hero"></div></section>
 <section id="list"><h2>템플릿</h2><div class="chips" id="fits" role="group" aria-label="업종으로 고르기"></div><div id="cards" class="short"></div><button id="more" aria-expanded="false" aria-controls="cards"></button></section>
 <section id="ways"><h2>받는 방법 두 가지</h2><div id="wayList"></div>
+<div id="formAdd"><h3>문의 폼 추가</h3><strong id="formPrice"></strong><p>기본 설치의 문의 단추는 가게 전화로 연결됩니다. 문의 폼을 추가하면 손님이 고른 내용을 홈페이지에서 바로 보낼 수 있고, 구글 시트에 저장되어 메일로도 옵니다. 설치할 때 한 번만 냅니다. 맞춤 제작에는 들어 있습니다.</p><a class="btn" href="#ask" data-form>문의 폼도 함께 문의</a></div>
 <div id="admin"><div class="adminSay"><h2>가격과 영업시간은<br>가게에서 직접 고치세요</h2><p>관리자 화면을 함께 설치하면 폰이나 PC에서 내용을 고칠 수 있습니다. 저장하면 몇 초 뒤 홈페이지에 나옵니다.</p>
 <p class="cost"><span>추가 선택, 관리자 화면</span><strong id="adminPrice"></strong>설치할 때 한 번만 냅니다. 기본 설치와 맞춤 제작 모두 넣을 수 있습니다.</p>
 <a class="btn" href="#ask" data-admin>관리자 화면도 함께 문의</a></div>
@@ -33,7 +34,7 @@
 <section id="how"><h2>이렇게 진행합니다</h2><ol><li><b>고르기</b>템플릿에 가게 이름을 넣어 보고 마음에 드는 것을 고릅니다.</li><li><b>문의하기</b>보던 이름과 색이 문의 내용에 함께 담깁니다.</li><li><b>내용 맞추기</b>가게 내용을 넣고 PC와 폰에서 함께 확인합니다.</li><li><b>게시하기</b>완성된 홈페이지를 인터넷에 올립니다.</li></ol></section>
 <section id="faq"><h2>자주 묻는 질문</h2><dl id="faqList"></dl></section>
 <section id="ask"><div><h2>제작 문의</h2><p>아직 정하지 못한 것이 있어도 괜찮습니다. 아는 만큼만 적어 주세요.</p><div id="picked"></div></div>
-<form id="form"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="wide tpl"><img id="f-shot" alt="" width="1280" height="800"><div><label for="f-tpl-b" id="f-tpl-l">템플릿</label><select id="f-tpl" name="템플릿" hidden></select><button type="button" class="pick" id="f-tpl-b" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="f-tpl-l f-tpl-b"></button><p id="f-line"></p></div></div><fieldset><legend>받는 방법</legend><div class="chips" id="f-way"></div></fieldset><fieldset><legend>추가 선택</legend><div class="chips"><label class="chip"><input type="checkbox" name="관리자" id="f-admin" value="함께"><span id="f-adminText"></span></label></div></fieldset>
+<form id="form"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="wide tpl"><img id="f-shot" alt="" width="1280" height="800"><div><label for="f-tpl-b" id="f-tpl-l">템플릿</label><select id="f-tpl" name="템플릿" hidden></select><button type="button" class="pick" id="f-tpl-b" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="f-tpl-l f-tpl-b"></button><p id="f-line"></p></div></div><fieldset><legend>받는 방법</legend><div class="chips" id="f-way"></div></fieldset><fieldset><legend>추가 선택</legend><div class="chips"><label class="chip"><input type="checkbox" name="문의폼" id="f-form" value="함께"><span id="f-formText"></span></label><label class="chip"><input type="checkbox" name="관리자" id="f-admin" value="함께"><span id="f-adminText"></span></label></div></fieldset>
 <div class="wide total" id="total" role="status"></div>
 <label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
 <label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
@@ -56,5 +57,5 @@
 <dialog id="pk" aria-labelledby="pk-h"><div class="pk"><div class="pkTop"><div><h2 id="pk-h">템플릿 고르기</h2><p id="pk-now"></p></div><button type="button" id="pk-x">닫기</button></div><div class="chips" id="pk-kinds" role="group" aria-label="업종으로 고르기"></div><div id="pk-list" role="group" aria-label="템플릿"></div></div></dialog>
 <button id="up" aria-label="맨 위로" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 17V4M4 9.5 10 3.5l6 6"/></svg></button>
 <footer><img src="logo-white.svg" alt="이름칸" width="77" height="26"><p>U-VIBE 제작</p><a href="https://uvibe.kr">uvibe.kr</a><dl id="biz"></dl></footer>
-<script src="data.js?v=14"></script><script src="script.js?v=14"></script>
+<script src="data.js?v=16"></script><script src="script.js?v=15"></script>
 </body></html>
