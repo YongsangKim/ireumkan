@@ -103,7 +103,7 @@ $('artistBio').innerHTML=`<p class="role">${esc(S.artist.role)}</p><h2>${esc(S.a
 $('artistArt').innerHTML=S.artist.image?`<img src="${esc(S.artist.image)}" alt="${esc(S.artist.name)}">`:artistSvg();
 $('front').innerHTML=frontSvg();
 
-const form=$('form'),KEY='shop-ask',kinds=['손 젤 예약','발 젤 예약','케어·제거','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='nail-ask',kinds=['손 젤 예약','발 젤 예약','케어·제거','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

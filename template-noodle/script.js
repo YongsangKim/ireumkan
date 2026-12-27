@@ -143,7 +143,7 @@ window.paintShop=paint;
 let broth=S.startBroth,size=S.startSize,lastAuto='';
 const tops=new Set(S.startToppings);
 const NDL_KEY='shop-noodle-state';
-const form=$('form'),KEY='shop-ask',kinds=['포장 주문','단체 예약','육수 별도 구매','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='noodle-ask',kinds=['포장 주문','단체 예약','육수 별도 구매','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

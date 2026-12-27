@@ -238,7 +238,7 @@ else{done();return}
 requestAnimationFrame(step)};
 requestAnimationFrame(step)};
 
-const KEY='shop-ask',form=$('form'),kinds=S.kinds,result=$('result');
+const KEY='tea-ask',form=$('form'),kinds=S.kinds,result=$('result');
 const sideCup=(t,w)=>`<svg viewBox="0 0 160 130" width="${w}" role="img" aria-label="${esc(t.name)} 빛이 담긴 잔"><ellipse cx="86" cy="112" rx="68" ry="14" fill="#14284a" opacity=".18"/><ellipse cx="80" cy="106" rx="66" ry="15" fill="#8a5a34"/><ellipse cx="80" cy="103" rx="58" ry="11" fill="#a87347"/><path d="M65 92L63 104Q80 111 97 104L95 92Z" fill="#dce7ea"/><path d="M22 34C22 70 30 90 54 97Q80 105 106 97C130 90 138 70 138 34Z" fill="#f4f9f9" stroke="#8aa7b3" stroke-width="1.5"/><path d="M114 40C116 66 110 84 96 93Q128 88 134 46Z" fill="#b9ced5"/><path d="M31 46Q32 74 48 88" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M34 62C52 72 66 58 82 66S112 76 128 58" stroke="#2c5c93" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="34" rx="58" ry="20" fill="#fff" stroke="#8aa7b3" stroke-width="1.5"/><ellipse cx="80" cy="34" rx="52" ry="16" fill="#dbe8ea"/><ellipse cx="80" cy="37" rx="47" ry="12.5" fill="${t.color[1]}"/><path d="M46 38Q56 46 78 47" stroke="#fff" stroke-width="3" fill="none" opacity=".75" stroke-linecap="round"/></svg>`;
 $('cups').innerHTML=S.teas.map(t=>`<li>${sideCup(t,132)}<div class="cup-text"><h3>${esc(t.name)}</h3><p>${esc(t.text)}</p></div><span class="cup-brew">${t.temp}도, ${fmt(t.time)}</span><strong>${won(t.price)}</strong><button type="button" data-see="${t.id}" aria-label="${esc(t.name)} 우려 보기">우려 보기</button></li>`).join('');
 

@@ -115,7 +115,7 @@ $('floristArt').innerHTML=S.florist.image?`<img src="${esc(S.florist.image)}" al
 $('floristBio').innerHTML=`<p class="role">${esc(S.florist.role)}</p><h2>${esc(S.florist.name)}</h2><p>${esc(S.florist.bio)}</p>`;
 $('front').innerHTML=frontSvg();
 
-const form=$('form'),KEY='shop-ask',kinds=['꽃다발 주문','꽃바구니 주문','정기 꽃배달','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='flower-ask',kinds=['꽃다발 주문','꽃바구니 주문','정기 꽃배달','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

@@ -44,7 +44,7 @@ const cart={};
 const CART_KEY='shop-bread-cart';
 let lastAuto='';
 
-const form=$('form'),KEY='shop-ask',kinds=['빵 예약','단체 주문','선물 포장','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='bread-ask',kinds=['빵 예약','단체 주문','선물 포장','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

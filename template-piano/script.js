@@ -227,7 +227,7 @@ document.querySelectorAll('.face').forEach((el,i)=>photo(el,S.teachers[i].image,
 $('front').innerHTML=frontArt();
 $('tel').textContent=S.phone;$('tel').href='tel:'+S.phone.replace(/[^\d+]/g,'');
 
-const form=$('form'),KEY='shop-ask',kinds=['상담 예약','체험 수업','시간 변경','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='piano-ask',kinds=['상담 예약','체험 수업','시간 변경','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

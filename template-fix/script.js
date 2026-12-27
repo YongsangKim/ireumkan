@@ -222,7 +222,7 @@ $('times').addEventListener('click',e=>{const b=e.target.closest('[data-time]');
 house.addEventListener('click',e=>{const g=e.target.closest?.('.spot');if(g)toggle(g.dataset.id)});
 house.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||(e.key!=='Enter'&&e.key!==' '))return;const g=e.target.closest?.('.spot');if(g){e.preventDefault();toggle(g.dataset.id)}});
 
-const form=$('form'),KEY='shop-ask',kinds=['수리 문의','급한 고장','방문 날짜 바꾸기','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='fix-ask',kinds=['수리 문의','급한 고장','방문 날짜 바꾸기','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

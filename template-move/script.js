@@ -148,7 +148,7 @@ return{t,d,a,b,h,total,min};
 };
 const loadNames=()=>S.items.filter(i=>count[i.id]).map(i=>i.name+' '+count[i.id]+'개').join(', ')||'짐 없음';
 
-const form=$('form'),KEY='shop-ask',kinds=['이사 견적','짐 하나만 옮기기','날짜 바꾸기','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='move-ask',kinds=['이사 견적','짐 하나만 옮기기','날짜 바꾸기','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

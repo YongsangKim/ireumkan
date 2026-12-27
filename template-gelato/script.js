@@ -347,7 +347,7 @@ $('makerArt').querySelector('img')?.addEventListener('error',()=>{$('makerArt').
 $('makerRole').textContent=S.maker.role;$('makerName').textContent=S.maker.name;$('makerBio').textContent=S.maker.bio;
 $('front').innerHTML=frontArt();
 
-const form=$('form'),KEY='shop-ask',kinds=S.kinds,result=$('result');
+const form=$('form'),KEY='gelato-ask',kinds=S.kinds,result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" name="종류" value="${esc(k)}"${i?'':' checked'}>${esc(k)}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

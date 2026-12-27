@@ -49,7 +49,7 @@ $('makerArt').innerHTML=S.photographer.image?`<img src="${esc(S.photographer.ima
 $('makerBio').innerHTML=`<p class="role">${esc(S.photographer.role)}</p><h2>${esc(S.photographer.name)}</h2><p>${esc(S.photographer.bio)}</p>`;
 $('front').innerHTML=frontSvg();
 
-const form=$('form'),KEY='shop-ask',kinds=['촬영 예약','가족·단체 촬영','인화·액자 문의','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='photo-ask',kinds=['촬영 예약','가족·단체 촬영','인화·액자 문의','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

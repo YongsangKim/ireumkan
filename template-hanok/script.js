@@ -300,7 +300,7 @@ if(d===undefined){if(e.key==='Enter'||e.key===' '){e.preventDefault();slide(st.o
 e.preventDefault();cancelAnimationFrame(anim);st.open=clamp(st.open+d,0,1);door();save();
 });
 
-const form=$('form'),KEY='shop-ask',kinds=['예약 문의','날짜 바꾸기','집 전체 빌리기','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='hanok-ask',kinds=['예약 문의','날짜 바꾸기','집 전체 빌리기','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

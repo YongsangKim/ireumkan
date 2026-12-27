@@ -160,7 +160,7 @@ $('leaderArt').innerHTML=S.leader.image?`<img src="${esc(S.leader.image)}" alt="
 $('leaderBio').innerHTML=`<p class="role">${esc(S.leader.role)}</p><h2>${esc(S.leader.name)}</h2><p>${esc(S.leader.bio)}</p>`;
 $('front').innerHTML=frontSvg();
 
-const form=$('form'),KEY='shop-ask',kinds=['입주 청소','이사 청소','거주 청소','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='clean-ask',kinds=['입주 청소','이사 청소','거주 청소','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

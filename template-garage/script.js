@@ -248,7 +248,7 @@ $('open').textContent=status(p.weekday,p.hour+':'+p.minute);
 $('hours').innerHTML=Object.entries(S.hours).map(([d,h])=>`<tr${d===p.weekday?' class="today"':''}><th scope="row">${d}요일${d===p.weekday?' (오늘)':''}</th><td>${h?h.join(' – '):'휴무'}</td></tr>`).join('')};
 clock();setInterval(clock,60000);
 
-const form=$('form'),KEY='shop-ask',kinds=['정비 문의','타이어 교체','방문 날짜 바꾸기','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='garage-ask',kinds=['정비 문의','타이어 교체','방문 날짜 바꾸기','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

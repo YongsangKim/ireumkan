@@ -352,7 +352,7 @@ const mimg=$('mechArt').querySelector('img');
 if(mimg)mimg.addEventListener('error',()=>{$('mechArt').innerHTML=mechSvg()},{once:true});
 $('mechBio').innerHTML=`<p class="role">${esc(M.role)}</p><h2>${esc(M.name)}</h2><p>${esc(M.bio)}</p>`;
 
-const form=$('form'),KEY='shop-ask',kinds=['자전거 맞추기','수리 맡기기','중고 문의','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='bike-ask',kinds=['자전거 맞추기','수리 맡기기','중고 문의','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

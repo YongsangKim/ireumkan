@@ -270,7 +270,7 @@ $('keeperText').innerHTML=`<p class="role">${esc(S.keeper.role)}</p><h2>${esc(S.
 $('front').innerHTML=frontSvg();
 $('tel').textContent=S.phone;$('tel').href='tel:'+S.phone.replace(/[^\d+]/g,'');
 
-const form=$('form'),KEY='shop-ask',kinds=['꾸러미 주문','책 찾아 주세요','모임 신청','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='book-ask',kinds=['꾸러미 주문','책 찾아 주세요','모임 신청','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

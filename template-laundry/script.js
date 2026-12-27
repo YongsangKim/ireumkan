@@ -58,7 +58,7 @@ if(ex.includes('button')){const [x,y]=s.btnAt;m+=`<circle cx="${x}" cy="${y}" r=
 if(ex.includes('hem')){const [a,b,y]=s.hem;m+=`<path d="M${a} ${y-24}H${b}" stroke="#14306B" stroke-width="7"/><path d="M${a} ${y-24}H${b}" stroke="#FFD23F" stroke-width="3.5" stroke-dasharray="8 6"/><path d="M${b+4} ${y-24}l14-10M${b+4} ${y-24}l14 10" stroke="#14306B" stroke-width="3.5" stroke-linecap="round"/>`}
 return m};
 
-const KEY_P='laundry-plan',KEY='shop-ask';
+const KEY_P='laundry-plan',KEY='laundry-ask';
 let list=[],uid=0,pickup=S.pickups[0].id,themeId=S.themes.some(t=>t.id===S.start)?S.start:S.themes[0].id,touched=false;
 const make=(id,ex=[])=>({uid:++uid,id,ex});
 let stored=null;

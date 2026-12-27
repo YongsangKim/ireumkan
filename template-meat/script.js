@@ -340,7 +340,7 @@ if(row)list.scrollTop=row.offsetTop-list.offsetTop;
 });
 $('basket').addEventListener('click',e=>{const b=e.target.closest?.('[data-del]');if(!b)return;basket.splice(Number(b.dataset.del),1);renderBasket();update();($('basket').querySelector('[data-del]')||$('add')).focus({preventScroll:true})});
 
-const form=$('form'),KEY='shop-ask',kinds=['고기 주문','선물 묶음','단체 주문','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='meat-ask',kinds=['고기 주문','선물 묶음','단체 주문','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);
@@ -537,7 +537,7 @@ $('giftAsk').addEventListener('click',()=>{setKind('선물 묶음');syncAsk()});
 
 try{
 const oldForm=JSON.parse(sessionStorage.getItem(KEY)||'null');
-if(oldForm)for(const [k,v] of Object.entries(oldForm))k==='종류'?setKind(v):form.elements[k]&&(form.elements[k].value=v);
+if(oldForm)for(const [k,v] of Object.entries(oldForm))k==='종류'?kinds.includes(v)&&setKind(v):form.elements[k]&&(form.elements[k].value=v);
 }catch{}
 
 document.body.dataset.d=themeId;

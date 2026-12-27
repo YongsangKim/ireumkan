@@ -40,7 +40,7 @@ let boxCount=S.startBox;
 let picked=[...S.startPicked];
 let lastAuto='';
 const BAN_KEY='shop-banchan-state';
-const form=$('form'),KEY='shop-ask',kinds=['도시락 예약','정기 반찬','단체 도시락','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='banchan-ask',kinds=['도시락 예약','정기 반찬','단체 도시락','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

@@ -48,7 +48,7 @@ return{draw,mix,COAT,GROUND}})();
 
 const S=window.SHOP,$=i=>document.getElementById(i),won=n=>n.toLocaleString('ko-KR')+'원';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),span=m=>[m>=60?Math.floor(m/60)+'시간':'',m%60?m%60+'분':''].filter(Boolean).join(' ');
-const PARTS=['body','neck','legs','head','ears','tail'],OTHER='그 밖의 문의',NONE='정하지 않음',LATER='상담 뒤 정합니다',form=$('form'),KEY='shop-ask',result=$('result'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PARTS=['body','neck','legs','head','ears','tail'],OTHER='그 밖의 문의',NONE='정하지 않음',LATER='상담 뒤 정합니다',form=$('form'),KEY='dog-ask',result=$('result'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const even=n=>Object.fromEntries(PARTS.map(p=>[p,n])),cutOf=x=>({...even(S.lengths[x.length].fur),...(x.cut||{})});
 const state={size:Math.min(S.startSize,S.sizes.length-1),length:Math.min(S.startLength,S.lengths.length-1),care:Math.min(S.startCare,S.cares.length-1),look:-1};
 const cost=(c,z,l)=>S.cares[c].prices[z]+S.lengths[l].add,mins=(c,z,l)=>S.cares[c].minutes[z]+S.lengths[l].more;

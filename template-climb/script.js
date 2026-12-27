@@ -433,7 +433,7 @@ let win='';for(let row=0;row<2;row++)for(let c=0;c<4;c++)win+=`<rect x="${92+c*7
 let stairs='M470 220';const n=11;for(let i=0;i<n;i++)stairs+=`v${R(220/n)}h-${R(90/n)}`;
 return `<svg viewBox="0 0 600 470" role="img" aria-label="건물 뒤 계단으로 지하 1층에 내려가는 모습"><rect x="60" y="30" width="340" height="190" class="house"/><rect x="48" y="18" width="364" height="16" class="trim"/>${win}<rect x="0" y="220" width="600" height="250" class="soil"/><rect x="36" y="244" width="344" height="196" class="room"/><path d="M380 362H412V440H380Z" class="room"/><path d="M48 256H148L168 440H48ZM148 256H262L246 440H168ZM262 256H368V440H246Z" class="rock"/><path d="M148 256L168 440M262 256L246 440" class="seam"/>${holds}<rect x="36" y="420" width="344" height="22" rx="6" class="pad"/><path d="${stairs}H470Z" class="stair"/><path d="M486 190L392 404" class="rail"/><rect x="0" y="216" width="400" height="8" class="trim"/><rect x="470" y="216" width="130" height="8" class="trim"/><g class="sign"><path d="M540 218V128"/><rect x="490" y="92" width="100" height="44" rx="6"/><text x="540" y="121" text-anchor="middle">뒤 계단</text></g><g class="floorname"><rect x="232" y="444" width="1" height="1" fill="none"/><text x="208" y="464" text-anchor="middle">지하 1층</text></g></svg>`})();
 
-const form=$('form'),KEY='shop-ask',kinds=['첫 체험','회원 등록','단체와 생일','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='climb-ask',kinds=['첫 체험','회원 등록','단체와 생일','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

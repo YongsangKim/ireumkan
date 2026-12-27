@@ -1,6 +1,6 @@
 {
 const S=window.SHOP,$=i=>document.getElementById(i),won=n=>n.toLocaleString('ko-KR')+'원';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),OTHER='그 밖의 상담',KEY='shop-ask',form=$('form'),result=$('result');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),OTHER='그 밖의 상담',KEY='length-ask',form=$('form'),result=$('result');
 const SET={};
 const setup=()=>{SET.women={label:'여자',title:S.title,key:'머리 길이',ask:'지금 머리 길이',names:S.lengths,services:S.services};SET.men={label:'남자',title:S.men.title,key:'스타일',ask:'원하는 스타일',names:S.men.styles.map(s=>s.name),services:S.men.services}};setup();
 const WHO=S.who==='both'?['women','men']:[S.who==='men'?'men':'women'],tiers={women:Math.min(2,S.lengths.length-1),men:Math.min(1,S.men.styles.length-1)};

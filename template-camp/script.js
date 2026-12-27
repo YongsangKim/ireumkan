@@ -94,7 +94,7 @@ window.paintShop=paint;
 let siteId=S.startSite,mode=S.startMode,people=S.startPeople,nights=S.startNights,lastAuto='';
 const rentals=new Set(S.startRentals);
 const CAMP_KEY='shop-camp-state';
-const form=$('form'),KEY='shop-ask',kinds=['자리 예약 문의','단체 이용','장비 대여','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='camp-ask',kinds=['자리 예약 문의','단체 이용','장비 대여','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

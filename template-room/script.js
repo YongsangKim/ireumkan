@@ -284,7 +284,7 @@ document.body.dataset.d=t.id;update();paper(false);if(G)paintFloor();later();
 window.paintShop=paintTheme;
 on('themes','theme',v=>{paintTheme(v);save()});
 
-const form=$('form'),KEY='shop-ask',kinds=['도배','바닥','도배와 바닥','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='room-ask',kinds=['도배','바닥','도배와 바닥','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i===2?' checked':''}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

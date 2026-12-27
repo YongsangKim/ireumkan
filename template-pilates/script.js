@@ -92,7 +92,7 @@ $('teacherArt').innerHTML=S.instructor.image?`<img src="${esc(S.instructor.image
 $('teacherBio').innerHTML=`<p class="role">${esc(S.instructor.role)}</p><h2>${esc(S.instructor.name)}</h2><p>${esc(S.instructor.bio)}</p>`;
 $('front').innerHTML=frontSvg();
 
-const form=$('form'),KEY='shop-ask',kinds=['체험 수업','정규 수강권','1:1 개인 레슨','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='pilates-ask',kinds=['체험 수업','정규 수강권','1:1 개인 레슨','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

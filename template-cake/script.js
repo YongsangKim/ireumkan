@@ -80,7 +80,7 @@ window.paintShop=paint;
 let sizeId=S.startSize,sheetId=S.startSheet,creamId=S.startCream,letter=S.startLetter,lastAuto='';
 const decos=new Set(S.startDecos);
 const CAKE_KEY='shop-cake-state';
-const form=$('form'),KEY='shop-ask',kinds=['홀케이크 주문','기념일 맞춤','단체 디저트','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='cake-ask',kinds=['홀케이크 주문','기념일 맞춤','단체 디저트','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);

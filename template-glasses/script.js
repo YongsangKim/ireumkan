@@ -118,7 +118,7 @@ $('optArt').innerHTML=S.optician.image?`<img src="${esc(S.optician.image)}" alt=
 $('optBio').innerHTML=`<p class="role">${esc(S.optician.role)}</p><h2>${esc(S.optician.name)}</h2><p>${esc(S.optician.bio)}</p>`;
 $('front').innerHTML=frontSvg();
 
-const form=$('form'),KEY='shop-ask',kinds=['안경 맞춤 예약','렌즈 교체','피팅·수리','그 밖의 문의'],result=$('result');
+const form=$('form'),KEY='glasses-ask',kinds=['안경 맞춤 예약','렌즈 교체','피팅·수리','그 밖의 문의'],result=$('result');
 $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" id="k-${i}" name="종류" value="${k}"${i?'':' checked'}>${k}</label>`).join('');
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);
