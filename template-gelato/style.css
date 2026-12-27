@@ -103,9 +103,9 @@ nav.on{display:flex}nav a{min-height:50px;font-size:18px}
 @media(max-width:899px){
 header{height:60px;gap:6px}html{scroll-padding-top:60px}
 #top{display:flex;flex-direction:column;height:auto;min-height:0;max-height:none;--t:clamp(42px,11.8vw,72px);--art:clamp(282px,41svh,460px)}
-.awning{bottom:auto;height:calc(var(--t)*2.24 + var(--art) + 10px)}
+.awning{bottom:auto;height:calc(var(--t)*2.24 + var(--art) + 32px)}
 .t1,.t2{font-size:var(--t);line-height:1.12;text-align:center;padding:0;align-self:center}
-.t1{padding-top:10px}
+.t1{padding-top:32px}
 .art{height:var(--art);width:100%;margin-bottom:-12px}
 .case{order:1;padding:18px 8px 2px}
 .say{left:50%;transform:translateX(-50%);top:-30px;font-size:13px}
