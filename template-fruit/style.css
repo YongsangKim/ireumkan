@@ -1,0 +1,266 @@
+body[data-d=dawn]{--cloud:#fff;--page:#fbfdf8;--alt:#e6f2e6;--text:#143c36;--muted:#47605a;--hl:#17695a;--sky1:#d3ece9;--sky2:#fbeedd;--sun:#fff3c4;--far:#a9cbc0;--mid:#86b69c;--leaf:#4f8f6a;--leaf2:#79b488;--grass:#a3c98a;--wood:#d9b181;--wood2:#8c5f3b;--bar:#6b472d;--head:#f4fbf8;--ink:#143c36;--paper:#fffdf6;--accent:#17695a;--onaccent:#fff;--title:#10443c;--sub:#1d453e}
+body[data-d=noon]{--cloud:#fff;--page:#fffdf5;--alt:#e9f5da;--text:#14331f;--muted:#4b5e4f;--hl:#b72a18;--sky1:#86d3f4;--sky2:#e6f8ff;--sun:#fff6a8;--far:#9fd08a;--mid:#6fb553;--leaf:#2f8a35;--leaf2:#62b548;--grass:#93cc52;--wood:#e3b47a;--wood2:#99602f;--bar:#784823;--head:#ffffff;--ink:#14331f;--paper:#fffef7;--accent:#c62f1c;--onaccent:#fff;--title:#0c3a22;--sub:#12402a}
+body[data-d=dusk]{--cloud:#6e3f6c;--page:#2c1a35;--alt:#3b2443;--text:#fff2dd;--muted:#e2cbb9;--hl:#ffc27a;--sky1:#43285a;--sky2:#f59a5b;--sun:#ffd37a;--far:#85526a;--mid:#5e4a52;--leaf:#33492f;--leaf2:#5d6b35;--grass:#7d7439;--wood:#b97c4e;--wood2:#6b3d26;--bar:#43241a;--head:#2c1a35;--ink:#3b1d22;--paper:#fff3e2;--accent:#8d2b3f;--onaccent:#fff;--title:#fff4dd;--sub:#ffeed6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{--side:clamp(16px,3.4vw,46px);overflow-x:clip;font-family:"IBM Plex Sans KR","Malgun Gothic",sans-serif;font-weight:500;font-size:15px;line-height:1.45;color:var(--ink);background:var(--page);transition:background-color .35s;word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #1463d8;outline-offset:2px}
+header{height:64px;display:flex;align-items:center;gap:18px;padding:0 var(--side);background:var(--head);position:sticky;top:0;z-index:10}
+body[data-d=dusk] header{color:#fff4dd}
+.logo{display:flex;align-items:center;gap:8px;font:400 34px "Do Hyeon","Malgun Gothic",sans-serif;color:inherit;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:4px;order:2}
+nav a{color:inherit;text-decoration:none;font-weight:700;font-size:15px;padding:11px 10px}
+.tints{display:flex;order:3}
+.tints button{width:44px;height:44px;display:grid;place-items:center}
+.tints i{display:block;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;box-shadow:inset 0 0 0 2px var(--head)}
+.tints button[aria-pressed=true] i{box-shadow:inset 0 0 0 2px var(--head),0 0 0 3px currentColor}
+#more{display:none}
+#top{background:var(--bar);position:relative;height:max(720px,calc(100svh - 64px));display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr) 126px;column-gap:20px;padding:0 var(--side);overflow:hidden;isolation:isolate}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.title{grid-column:1;grid-row:1;padding-top:18px;text-align:center;position:relative;z-index:1;color:var(--title)}
+h1{font:400 clamp(44px,6vw,82px)/1.08 "Do Hyeon","Malgun Gothic",sans-serif;white-space:nowrap}
+.title p{font-size:17px;font-weight:700;color:var(--sub);margin-top:2px}
+.stage{grid-column:1;grid-row:2;min-height:0;position:relative}
+#stage{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bench{grid-column:1;grid-row:3;display:flex;justify-content:center;align-items:center;gap:22px;position:relative;z-index:2;color:#fff7ea}
+.bench::before{content:"";position:absolute;top:0;bottom:0;left:-100vw;right:-100vw;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 258px,rgba(0,0,0,.28) 258px 261px),linear-gradient(var(--wood2),var(--bar) 14px,var(--bar));box-shadow:inset 0 3px 0 rgba(255,255,255,.3)}
+.fruits{display:flex;gap:8px}
+.fruits button{width:88px;height:96px;border-radius:14px;background:var(--paper);color:var(--ink);font-weight:700;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.fruits svg{width:60px;height:60px;overflow:visible}
+.fruits button[aria-pressed=true]{background:#ffd84a;color:#2b1c05;transform:translateY(-6px);box-shadow:0 10px 0 rgba(0,0,0,.3),inset 0 0 0 3px #2b1c05}
+.seg{border:0;min-width:0}
+.seg legend{font-size:14px;font-weight:700;padding-bottom:5px}
+.seg div{display:flex;background:rgba(0,0,0,.3);border-radius:12px;padding:4px;gap:4px}
+.seg button{min-width:72px;height:48px;border-radius:9px;font-weight:700;font-size:16px;white-space:nowrap;padding:0 8px}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.slip{grid-column:2;grid-row:1/4;align-self:center;position:relative;z-index:3;background:var(--paper);border-radius:6px;padding:20px 22px 18px;box-shadow:0 18px 30px rgba(30,15,0,.3),0 2px 4px rgba(30,15,0,.25)}
+.slip::before{content:"";position:absolute;left:0;right:0;top:-8px;height:9px;background:linear-gradient(-45deg,var(--paper) 6px,transparent 0) 0 0/12px 100%,linear-gradient(45deg,var(--paper) 6px,transparent 0) 0 0/12px 100%}
+.slip h2{font:400 30px/1.15 "Do Hyeon","Malgun Gothic",sans-serif}
+.per{font-size:17px;font-weight:700;color:var(--accent);margin:2px 0 10px}
+.months{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px}
+.months span{height:26px;display:grid;place-items:center;font-size:14px;background:#ece7d8;color:#4a4436}
+.months span.on{background:var(--accent);color:var(--onaccent);font-weight:700}
+.when p{font-size:14px;margin-top:4px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-weight:700}
+.step{display:flex;align-items:center;border:2px solid var(--ink);border-radius:10px}
+.step button{width:46px;height:44px;font-size:24px;font-weight:700}
+.step button:disabled{color:#767064;cursor:default}
+.step output{min-width:44px;text-align:center;font-size:20px;font-weight:700}
+.pair{display:flex;gap:4px}
+.pair button{height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;font-weight:700}
+.pair button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+dl{margin-top:12px;border-top:2px dashed #a79f8a;padding-top:8px}
+dl div{display:flex;justify-content:space-between;gap:10px}
+dd{font-weight:700;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:8px;padding-top:4px;font-weight:700}
+.total strong{font:400 42px/1.2 "Do Hyeon","Malgun Gothic",sans-serif;white-space:nowrap}
+.note{font-size:14px;text-align:right}
+.go{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;height:54px;margin-top:8px;border-radius:12px;background:var(--accent);color:var(--onaccent);font-weight:700;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.fruit{transition:transform .4s cubic-bezier(.3,1.35,.5,1)}
+.fruit>g{animation:drop .4s cubic-bezier(.3,1.3,.5,1) backwards}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:10px;z-index:20;background:var(--paper);color:var(--ink);padding:10px 16px}
+header{color:var(--ink)}
+.logo{min-height:44px;min-width:0}
+.logo svg{flex:none}
+.logo span{overflow-wrap:anywhere;line-height:1.05}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.months span.now{outline:2px solid var(--ink);outline-offset:-2px}
+main>section+section{padding:clamp(52px,7vw,96px) var(--side);color:var(--text)}
+h2,h3,h4{font-family:"Do Hyeon","Malgun Gothic",sans-serif;font-weight:400;line-height:1.2}
+h2{font-size:clamp(36px,4.6vw,60px)}
+h3{font-size:25px}
+h4{font-size:19px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 36px;margin-bottom:34px}
+.head p{color:var(--muted);max-width:34em;font-size:16px}
+
+.board{background:linear-gradient(#e3b477,#c99355);border-radius:14px;padding:14px;box-shadow:0 16px 30px rgba(40,20,0,.25);color:#2e1c08}
+.prow{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:10px;align-items:center;padding:10px 6px}
+.prow+.prow{border-top:2px dashed rgba(80,45,10,.45)}
+.phead{font:400 26px "Do Hyeon","Malgun Gothic",sans-serif;text-align:center;padding:0 6px 6px}
+.prow h3{display:flex;align-items:center;gap:8px;font-size:28px}
+.prow h3 svg{width:58px;height:62px;flex:none}
+.cell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cell em{display:none;font-style:normal}
+.cell button{background:#fff8e8;border-radius:10px;min-height:66px;padding:6px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:14px;box-shadow:0 3px 0 rgba(60,30,0,.35)}
+.cell button i{font-style:normal}
+.cell button b{font-size:17px}
+.cell button[aria-pressed=true]{background:#2e1c08;color:#fff3d6}
+
+#when{background:var(--alt);display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:0 40px;align-items:stretch}
+#when .head{grid-column:1/-1}
+.cal{display:grid;grid-template-columns:70px repeat(12,minmax(0,1fr));row-gap:10px;align-content:start;align-items:center;position:relative}
+.cal button{min-height:46px;font-weight:700;font-size:16px;border-radius:8px;z-index:1}
+.cal button small{font-size:14px}
+.cal button[aria-pressed=true]{background:var(--text);color:var(--alt)}
+.cal .fname{font:400 20px "Do Hyeon","Malgun Gothic",sans-serif}
+.cal .bar{height:38px;border-radius:19px;display:grid;place-items:center;font-weight:700;font-size:14px;white-space:nowrap;z-index:1;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.pickcol{background:rgba(127,127,127,.22);border-radius:10px;align-self:stretch}
+.todaymark{justify-self:center;font-size:14px;font-weight:700;border-top:4px solid var(--hl);color:var(--hl);white-space:nowrap}
+.found{background:var(--paper);color:var(--ink);border-radius:14px;padding:22px;box-shadow:0 12px 24px rgba(30,15,0,.18)}
+.found h3{font-size:34px;margin-bottom:6px}
+.found div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.found button{width:88px;height:100px;border:2px solid var(--ink);border-radius:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.found svg{width:58px;height:62px}
+
+#ship{background:var(--page)}
+.route{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative;text-align:center}
+.route::before{content:"";position:absolute;left:12.5%;right:12.5%;top:140px;border-top:6px dotted var(--hl)}
+.route li{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+.route svg{width:110px;height:100px}
+.route .day{width:68px;height:68px;border-radius:50%;background:var(--paper);color:var(--ink);border:4px solid var(--hl);display:flex;align-items:center;justify-content:center;font:400 30px "Do Hyeon","Malgun Gothic",sans-serif;margin-top:4px}
+.route .day small{font-size:14px}
+.route p{color:var(--muted);max-width:16em}
+.many{margin-top:48px;border-top:2px solid var(--hl);border-bottom:2px solid var(--hl);padding:24px 0;display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+.many>div:first-child{max-width:34em}
+.many p{color:var(--muted);margin-top:6px}
+.count{display:grid;grid-template-columns:auto auto;gap:6px 14px;align-items:center;justify-content:start;font-weight:700}
+.count .step{border-color:currentColor}
+.count .step output{min-width:64px}
+.count .step button:disabled{color:var(--muted)}
+.count p{grid-column:1/-1;font-size:14px;max-width:24em}
+
+#care{background:var(--alt);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 56px;align-items:start}
+#care .head{grid-column:1/-1}
+.keep{list-style:none}
+.keep li{display:flex;gap:22px;align-items:center;padding:18px 0;border-top:1.5px solid rgba(127,127,127,.45)}
+.keep li:nth-child(even){flex-direction:row-reverse;text-align:right}
+.keep svg{width:96px;height:104px;flex:none}
+.keep p{color:var(--muted)}
+.claim{background:var(--paper);color:var(--ink);padding:28px 26px;border-radius:4px;box-shadow:0 16px 28px rgba(30,15,0,.22);transform:rotate(1deg)}
+.claim h3{margin-bottom:10px}
+.claim .tel a{color:inherit;font:400 30px "Do Hyeon","Malgun Gothic",sans-serif;display:inline-flex;min-height:48px;align-items:center}
+.claim h4{border-top:2px dashed #a79f8a;padding-top:14px;margin-top:6px}
+.claim .rule{margin-top:6px;border:2px dashed var(--accent);padding:12px;border-radius:8px}
+
+#farm{background:var(--page)}
+.year{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:start}
+.year li:nth-child(even){margin-top:52px}
+.year .pic{aspect-ratio:5/4;border-radius:999px 999px 12px 12px;overflow:hidden;box-shadow:0 12px 24px rgba(30,15,0,.22);margin-bottom:14px}
+.year .pic svg,.year .pic img,.portrait svg,.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.year .pic svg{object-position:center}
+.term{font-weight:700;color:var(--hl)}
+.year h3{margin:2px 0 6px}
+.year p:last-child{color:var(--muted)}
+.farmer{display:flex;gap:36px;align-items:center;justify-content:center;margin-top:56px}
+.portrait{width:220px;aspect-ratio:12/13;flex:none;border-radius:50% 50% 14px 14px;overflow:hidden}
+#bio{max-width:32em}
+#bio h3{font-size:34px;margin:4px 0 10px}
+
+#store{background:var(--alt);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:center}
+.big{font:400 28px "Do Hyeon","Malgun Gothic",sans-serif;color:var(--hl);margin:8px 0 14px}
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;font-weight:700;padding-bottom:8px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid rgba(127,127,127,.4);font-weight:500}
+td{text-align:right}
+tr.today{background:var(--text);color:var(--alt)}
+tr.today th,tr.today td{font-weight:700}
+#store dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:22px 0 0;border:0;padding:0}
+#store dt{font-weight:700}
+#store dd{text-align:left;font-weight:500}
+#store dd a{color:inherit;display:inline-flex;min-height:44px;align-items:center}
+#stall svg{display:block;width:100%;height:auto}
+
+#ask{background:var(--page);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 60px;align-items:start}
+.ask-head>p{color:var(--muted);margin:14px 0 20px}
+#summary{background:var(--paper);color:var(--ink);border-radius:8px;padding:16px 18px;box-shadow:0 10px 20px rgba(30,15,0,.18)}
+.pickline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:18px;border-bottom:2px dashed #a79f8a;padding-bottom:8px;margin-bottom:8px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+fieldset,.wide{grid-column:1/-1;min-width:0}
+#form fieldset{border:0}
+legend{font-weight:700;padding-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+label{font-weight:700}
+.chip{position:relative;min-height:46px;padding:0 18px;border:2px solid var(--text);border-radius:999px;display:inline-flex;align-items:center}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.chip:has(:checked){background:var(--text);color:var(--page)}
+.chip:has(:focus-visible){outline:3px solid #1463d8;outline-offset:2px}
+input:not([type=radio]),textarea{display:block;width:100%;min-width:0;min-height:48px;margin-top:6px;padding:10px 12px;font:500 16px/1.5 "IBM Plex Sans KR","Malgun Gothic",sans-serif;color:#1f2a1c;background:#fffef9;border:2px solid #8b8370;border-radius:8px;resize:vertical}
+#send{margin:0;max-width:320px}
+#result{margin-top:12px;font-weight:700;color:var(--hl)}
+footer{background:var(--bar);color:#fff7ea;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:24px var(--side) 32px}
+footer b{font:400 26px "Do Hyeon","Malgun Gothic",sans-serif;overflow-wrap:anywhere}
+footer p{margin-right:auto;font-size:14px}
+footer a{color:inherit;display:inline-flex;min-height:44px;align-items:center}
+[hidden]{display:none!important}
+@media (max-width:1099px){nav{display:none;order:5}#more{display:block;order:4;height:44px;padding:0 14px;border:2px solid currentColor;border-radius:10px;font-weight:700}nav.on{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--head);padding:8px var(--side);box-shadow:0 8px 12px rgba(0,0,0,.2)}}
+@media (max-width:899px){
+header{height:56px;gap:8px}
+.logo{font-size:24px;gap:6px}
+.tints button{width:44px}
+#top{height:auto;display:flex;flex-direction:column;padding:0}
+.scene{height:460px;bottom:auto}
+.title{padding:12px 12px 0}
+h1{font-size:min(9.6vw,54px)}
+.title p{font-size:13px}
+.stage{height:min(72vw,500px);margin-top:4px;align-self:stretch}
+.bench{flex-wrap:wrap;gap:10px 8px;padding:12px 12px 14px;align-self:stretch}
+.bench::before{left:0;right:0}
+.fruits{width:100%;justify-content:space-between;gap:8px}
+.fruits button{flex:1;width:auto;height:84px;font-size:15px}
+.fruits svg{width:48px;height:48px}
+.seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sizes{flex:3}
+#lidSub,#wallOrigin{display:none}
+#lidName{transform:translateY(14px)}
+.thick{flex:2.3}
+.seg button{flex:1;min-width:0;font-size:14px;padding:0 2px}
+.slip{align-self:stretch;margin:14px 12px 24px;display:flex;flex-direction:column;padding:14px 16px 18px}
+.pay{display:contents}
+.total{order:-4;border:0;margin:0;padding:0}
+.note{order:-4}
+.line.boxes{order:-3;margin-top:4px}
+.go{order:-2;flex:none;margin:10px 0 14px}
+}
+@media (min-width:900px) and (max-height:799px){.slip{padding-top:12px;padding-bottom:12px}.slip dl{margin-top:6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:1040px){
+#when,#care,#store,#ask{grid-template-columns:minmax(0,1fr)}
+.found{margin-top:26px}
+.claim{margin-top:28px;transform:none}
+.year{grid-template-columns:repeat(2,minmax(0,1fr))}
+.year li:nth-child(even){margin-top:32px}
+.prow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prow h3{grid-column:1/-1}
+.phead{display:none}
+.cell{grid-template-columns:minmax(0,1fr)}
+.cell em{display:block;text-align:center;font:400 22px "Do Hyeon","Malgun Gothic",sans-serif}
+}
+@media (max-width:760px){
+.route{grid-template-columns:minmax(0,1fr);gap:28px;text-align:left}
+.route::before{display:none}
+.route li{display:grid;grid-template-columns:96px 68px minmax(0,1fr);gap:4px 12px;align-items:center}
+.route svg{width:96px;height:88px;grid-row:span 2}
+.route .day{grid-row:span 2;margin:0}
+.route h3{align-self:end}
+.route p{align-self:start}
+.cal{grid-template-columns:52px repeat(12,minmax(0,1fr))}
+.cal button{font-size:14px;padding:0}
+.cal button small{display:none}
+.cal .fname{font-size:17px}
+.cal .bar span{font-size:13px}
+.keep li{gap:14px}
+.keep svg{width:66px;height:72px}
+.farmer{flex-direction:column;gap:18px;text-align:center}
+form{grid-template-columns:minmax(0,1fr)}
+.prow{gap:6px;padding:12px 0}
+.board{padding:8px}
+.cell button{font-size:13px}
+.cell button b{font-size:15px}
+}
+@media (max-width:480px){
+.year{grid-template-columns:minmax(0,1fr)}
+.year li:nth-child(even){margin-top:8px}
+.cell button span i{display:block}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#store dl{align-items:center}
+@media (max-width:1040px){.phead+.prow{border-top:0}}
+@media (min-width:900px) and (max-width:1279px){#top{grid-template-rows:auto minmax(0,1fr) auto}.bench{flex-wrap:wrap;gap:8px 14px;padding:12px 0}.fruits{width:100%;justify-content:center}.fruits button{height:80px}.fruits svg{width:46px;height:46px}.seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.logo{flex:0 1 auto;white-space:normal}
+@media (max-width:480px){.logo{font-size:20px}.logo svg{width:28px;height:28px}}
+@media (min-width:900px) and (max-width:1279px){#top{height:max(660px,calc(100svh - 64px))}}

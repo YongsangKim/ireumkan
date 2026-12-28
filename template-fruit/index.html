@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>꼭지</title>
+<meta name="claude:search" content="과일 농장 직거래 홈페이지 템플릿. 뚜껑 열린 과일 상자에서 사과, 배, 복숭아, 포도와 상자 무게, 알 굵기, 상자 개수를 고르면 금액이 계산되어 문의 칸으로 이어진다. Fruit farm direct order one-page website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="noon">
+<a class="skip" href="#price">본문으로 건너뛰기</a>
+<header>
+<a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 14C28 7 38 13 36 23C34 33 26 38 20 34C14 38 6 33 4 23C2 13 12 7 20 14Z" fill="#e0442f"/><path d="M20 14C19 9 21 5 24 3" fill="none" stroke="#6b4424" stroke-width="3" stroke-linecap="round"/><path d="M22 9C26 2 34 3 35 5C33 11 26 12 22 9Z" fill="#4f9d3a"/></svg><span data-shop="name">꼭지</span></a>
+<div class="tints" id="tints" role="group" aria-label="색 고르기"></div>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#top">과일 고르기</a><a href="#price">상자 가격</a><a href="#when">나오는 때</a><a href="#ship">보내는 날</a><a href="#care">받은 뒤</a><a href="#farm">과수원</a><a href="#store">오시는 길</a><a href="#ask">문의</a></nav>
+</header>
+<main>
+<section id="top">
+<svg class="scene" id="scene" viewBox="0 0 1360 736" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<div class="title"><h1>어떤 상자로 보낼까요?</h1><p>과일, 무게, 알 굵기를 고르면 상자에 그대로 담깁니다.</p></div>
+<div class="stage"><svg id="stage" viewBox="0 -16 900 556" role="img"></svg></div>
+<div class="bench">
+<div class="fruits" id="fruits" role="group" aria-label="과일 고르기"></div>
+<fieldset class="seg sizes"><legend>상자 크기</legend><div id="sizes"></div></fieldset>
+<fieldset class="seg thick"><legend>알 굵기</legend><div id="thick"></div></fieldset>
+</div>
+<aside class="slip" aria-label="주문 내용">
+<h2 id="pickName" aria-live="polite"></h2>
+<p class="per" id="per"></p>
+<div class="when"><div class="months" id="months" role="img"></div><p id="seasonText"></p></div>
+<div class="line boxes"><span id="boxLabel">상자 개수</span><div class="step" role="group" aria-labelledby="boxLabel"><button type="button" id="minus" aria-label="한 상자 빼기">−</button><output id="boxes"></output><button type="button" id="plus" aria-label="한 상자 더하기">+</button></div></div>
+<div class="line dest"><span>받는 곳</span><div class="pair" id="dest" role="group" aria-label="받는 곳 수"></div></div>
+<dl>
+<div><dt>과일값</dt><dd id="goods"></dd></div>
+<div><dt id="feeLabel">배송비</dt><dd id="fee"></dd></div>
+<div><dt>원산지</dt><dd id="origin"></dd></div>
+</dl>
+<div class="pay"><div class="total"><span>합계</span><strong id="total" aria-live="polite"></strong></div>
+<p class="note">견본 금액입니다</p>
+<a class="go" id="order" href="#ask" data-kind="과일 주문">이대로 주문 문의</a></div>
+</aside>
+</section>
+<section id="price"><div class="head"><h2>상자 가격표</h2><p>금액을 누르면 맨 위 상자에 그대로 담깁니다. 굵은 것은 같은 무게에 개수가 적습니다. 견본 금액이며 배송비는 따로입니다.</p></div><div class="board" id="board"></div></section>
+<section id="when"><div class="head"><h2>나오는 때</h2><p>달을 누르면 그 달에 받을 수 있는 과일이 보입니다. 날씨에 따라 앞뒤로 달라집니다.</p></div><div class="cal" id="cal"></div><div class="found" id="found" aria-live="polite"></div></section>
+<section id="ship"><div class="head"><h2>보내는 날</h2><p>한 주를 이렇게 보냅니다. 따고 나서 오래 두지 않습니다.</p></div><ol class="route" id="route"></ol>
+<div class="many"><div><h3>받는 곳이 여럿일 때</h3><p>받는 분의 이름과 주소는 여기에 적지 않습니다. 몇 곳인지만 먼저 알려 주시면, 주소는 연락드릴 때 따로 받습니다.</p></div>
+<div class="count"><span id="placeLabel">받는 곳</span><div class="step" role="group" aria-labelledby="placeLabel"><button type="button" id="less" aria-label="받는 곳 하나 빼기">−</button><output id="places"></output><button type="button" id="add" aria-label="받는 곳 하나 더하기">+</button></div><p id="placeNote" aria-live="polite"></p></div></div></section>
+<section id="care"><div class="head"><h2>받은 뒤</h2><p>상자를 받으면 바로 열어 눌린 것이 없는지 살펴 주세요.</p></div><ul class="keep" id="keep"></ul><div class="claim" id="claim"></div></section>
+<section id="farm"><div class="head"><h2>과수원의 한 해</h2><p>상자에 담기까지 나무 곁에서 하는 일입니다.</p></div><ol class="year" id="year"></ol><div class="farmer"><div class="portrait" id="portrait"></div><div id="bio"></div></div></section>
+<section id="store">
+<div><h2>전화 받는 시간</h2><p class="big" id="open"></p><table><caption>요일별 시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+<div id="stall"></div>
+</section>
+<section id="ask">
+<div class="ask-head"><h2>주문 문의</h2><p>맨 위에서 고른 상자와 개수, 받는 곳 수, 합계가 내용 칸에 들어갑니다. 받고 싶은 날을 이어서 적어 주세요.</p><div class="order" id="summary" aria-live="polite"></div></div>
+<form id="form"><fieldset><legend>무엇을 도와드릴까요?</legend><div class="row" id="kinds"></div></fieldset>
+<input type="hidden" id="f-fruit" name="과일"><input type="hidden" id="f-size" name="상자 크기"><input type="hidden" id="f-thick" name="알 굵기"><input type="hidden" id="f-boxes" name="상자 개수"><input type="hidden" id="f-places" name="받는 곳"><input type="hidden" id="f-won" name="합계">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">받고 싶은 날<input id="f-date" name="받고 싶은 날" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="5" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form>
+</section>
+</main>
+<footer><b data-shop="name">꼭지</b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

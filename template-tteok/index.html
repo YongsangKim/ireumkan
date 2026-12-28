@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>켜켜</title>
+<meta name="claude:search" content="떡집, 답례떡, 잔치떡 홈페이지 템플릿. 떡 여섯 가지를 상자 칸에 담고 상자 개수와 포장을 고르면 금액과 주문 마감일이 계산되어 문의 칸으로 이어진다. Korean rice cake gift box builder one-page website template.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Hahmlet:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="ssuk">
+<svg id="defs" width="0" height="0" aria-hidden="true" focusable="false"></svg>
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header>
+  <a class="logo" href="#top" data-shop="name">켜켜</a>
+  <button type="button" id="more" aria-expanded="false" aria-controls="nav">메뉴</button>
+  <nav id="nav" aria-label="메뉴"><a href="#top">떡 담아 보기</a><a href="#price">떡 가격</a><a href="#sets">쓰임별 묶음</a><a href="#order">주문하는 법</a><a href="#dawn">떡 짓는 새벽</a><a href="#store">오시는 길</a><a href="#ask">주문 문의</a></nav>
+  <div class="dots" id="dots" role="group" aria-label="색 조합"></div>
+</header>
+<main>
+<section id="top">
+  <div class="head"><h1>몇 분께 드릴까요?</h1>
+  <p class="guide">떡 카드를 누르면 상자에 담기고, 다시 누르면 빠집니다.</p></div>
+  <div class="stage"><svg id="scene" viewBox="0 0 920 440" role="group"></svg></div>
+  <section class="picker" aria-label="떡 고르기">
+    <ul id="picks"></ul>
+  </section>
+  <aside class="order" aria-label="상자와 금액">
+    <fieldset class="f-size">
+      <legend>상자 칸 수</legend>
+      <div class="seg" id="sizes"></div>
+    </fieldset>
+    <div class="f-count">
+      <label for="range">상자 개수</label>
+      <div class="stepper">
+        <button type="button" id="minus" aria-label="10상자 줄이기">−</button>
+        <output id="count" for="range"></output>
+        <button type="button" id="plus" aria-label="10상자 늘리기">+</button>
+      </div>
+    </div>
+    <div class="f-range"><input type="range" id="range" aria-label="상자 개수 막대"></div>
+    <fieldset class="f-wrap">
+      <legend>포장</legend>
+      <div class="seg" id="wraps"></div>
+    </fieldset>
+    <div class="sum" aria-live="polite">
+      <dl>
+        <div><dt>상자 하나</dt><dd id="one"></dd></div>
+        <div class="total"><dt>전체 금액</dt><dd id="total"></dd></div>
+      </dl>
+      <p id="warn"></p>
+    </div>
+    <div class="f-go">
+      <button type="button" id="go">이대로 주문 문의</button>
+      <p class="small">견본 금액입니다.</p>
+      <p id="hint" role="status"></p>
+    </div>
+  </aside>
+</section>
+<section id="price">
+<div class="sec-head"><h2>떡 가격표</h2><p>한 칸에 들어가는 양의 값입니다. 상자값과 보자기값은 첫 화면에서 더해집니다. 모두 한 주방에서 만들어 콩, 깨, 견과, 밀이 섞일 수 있습니다.</p></div>
+<ul id="menu"></ul>
+<div id="put-bar" hidden><p id="put-say" role="status"></p><a href="#top">상자 보기</a></div>
+</section>
+<section id="sets">
+<div class="sec-head"><h2>쓰임별 묶음</h2><p>하나를 고르면 칸 수, 떡, 포장, 개수가 첫 화면 상자에 한 번에 담깁니다. 담은 뒤에 마음대로 바꿀 수 있습니다.</p></div>
+<div id="uses"></div>
+</section>
+<section id="order">
+<div class="order-text"><h2>주문하는 법</h2>
+<ol><li><b>상자를 채웁니다.</b> 칸 수와 떡, 포장, 개수를 고릅니다.</li><li><b>받으실 날을 고릅니다.</b> 50개까지는 3일 전, 그보다 많으면 7일 전까지 주문합니다.</li><li><b>문의합니다.</b> 고른 내용과 받으실 곳을 알려 주세요.</li></ol>
+<label for="day">받으실 날</label>
+<input type="date" id="day">
+<p id="daysay" role="status"></p>
+<a class="go" href="#ask" data-kind="날짜 상담">날짜 상담하기</a></div>
+<div class="cal" aria-hidden="true"><div class="cal-page"><p id="cal-head"></p><p id="cal-month"></p><p id="cal-day"></p><p id="cal-week"></p></div></div>
+</section>
+<section id="keep">
+<div class="sec-head"><h2>보관하는 법</h2></div>
+<ol id="keeps"></ol>
+</section>
+<section id="dawn">
+<div class="sec-head"><h2>떡 짓는 새벽</h2><p>받으시는 날 새벽에 찝니다. 시각은 수량에 따라 달라질 수 있습니다.</p></div>
+<ol id="steps"></ol>
+<div class="maker"><div id="maker-art"></div><div><h3 id="maker-name"></h3><p id="maker-role"></p><p id="maker-bio"></p></div></div>
+</section>
+<section id="store">
+<div class="store-info"><h2>오시는 길</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+<div id="front"></div>
+</section>
+<section id="ask">
+<div class="ask-head"><h2>주문 문의</h2><p>상자에 담은 내용과 금액, 받으실 날이 내용 칸에 들어갑니다. 받으실 곳이나 시간, 덧붙일 말을 이어서 적어 주세요.</p>
+<div class="slip" aria-live="polite"><p id="slip-title"></p><p id="slip-list"></p><p id="slip-total"></p></div></div>
+<form id="form"><fieldset><legend>무엇을 도와드릴까요?</legend><div class="row" id="kinds"></div></fieldset>
+<input type="hidden" id="f-box" name="상자"><input type="hidden" id="f-tteok" name="담은 떡"><input type="hidden" id="f-wrap" name="포장"><input type="hidden" id="f-count" name="개수"><input type="hidden" id="f-won" name="합계">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">받으실 날<input id="f-date" name="받으실 날" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="5" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form>
+</section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>덧댐</title>
+<meta name="claude:search" content="옷 수선집 홈페이지 템플릿. 바지, 셔츠, 코트, 치마 그림에서 고칠 곳을 누르면 초크 선과 시침핀이 나타나고 합계 금액과 걸리는 날이 계산되어 문의 칸으로 이어진다. Clothing alteration and repair shop one-page website template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-d="denim">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<header><a class="logo" href="#top" data-shop="name">덧댐</a>
+<button id="more" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#pricing">수선 가격</a><a href="#compare">전과 뒤</a><a href="#how">맡기는 법</a><a href="#fabric">옷감 안내</a><a href="#story">작업대</a><a href="#store">오시는 길</a><a href="#ask">문의</a></nav>
+<div class="colors" id="colors" role="group" aria-label="색 조합"></div></header>
+<main>
+<section id="top">
+<div class="intro">
+<h1 id="title"></h1>
+<p id="lead"></p>
+<div id="garments" role="group" aria-label="옷 고르기"></div>
+</div>
+<div class="bench" role="group" aria-label="수선 작업대">
+<div class="stage" id="stage">
+<svg id="art" viewBox="0 0 700 720" role="img"></svg>
+<div id="tags"></div>
+</div>
+</div>
+<div class="slip" role="group" aria-label="수선 전표">
+<h2 id="slipname"></h2>
+<ul id="rows"></ul>
+<div class="others" id="others"></div>
+<label class="rush" id="rushbox"><input type="checkbox" id="rush"><span><b>당일 수선</b><small id="rushnote"></small></span></label>
+<div class="sum">
+<div class="money" aria-live="polite"><strong id="total"></strong><span id="days"></span><span id="mix"></span></div>
+<button type="button" id="go">이대로 수선 문의</button>
+</div>
+<p class="note" id="note"></p>
+</div>
+</section>
+<section id="pricing">
+<div class="sec-head"><h2>수선 가격</h2><p>칸을 누르면 맨 위 작업대에서 그 옷의 그 자리가 골라집니다.</p></div>
+<div id="ledger"></div>
+<p class="fine" id="priceNote"></p>
+</section>
+<section id="compare">
+<div class="sec-head"><h2>고치기 전과 뒤</h2><p>그림 아래 막대를 움직이면 고친 모습이 드러납니다.</p></div>
+<div id="pairs"></div>
+</section>
+<section id="how">
+<div class="sec-head"><h2>맡기는 법</h2><p>집에서 먼저 재 보고 줄일 길이를 알려 주세요. 모르시면 비워 두고 오세요.</p></div>
+<div id="measures"></div>
+</section>
+<section id="fabric">
+<div class="sec-head"><h2>옷감 안내</h2><p>옷감마다 할 수 있는 일과 먼저 살펴야 하는 것이 다릅니다.</p></div>
+<ul id="swatches"></ul>
+</section>
+<section id="story">
+<div class="sec-head"><h2>작업대 이야기</h2><p>옷이 들어와서 나갈 때까지 거치는 다섯 순서입니다.</p></div>
+<ol id="steps"></ol>
+<div id="person"></div>
+</section>
+<section id="store">
+<div class="store-info"><h2>영업시간과 오시는 길</h2><p class="big" id="open"></p><table><caption>영업시간</caption><tbody id="hours"></tbody></table>
+<dl><dt>주소</dt><dd data-shop="address"></dd><dt>오시는 길</dt><dd data-shop="way"></dd><dt>전화</dt><dd><a id="tel" href="#"></a></dd></dl></div>
+<div id="front"></div>
+</section>
+<section id="ask">
+<div class="ask-head"><h2>문의</h2><p>작업대에서 고른 곳과 적어 주신 길이가 내용 칸에 들어갑니다. 옷감이나 원하는 모양을 이어서 적어 주세요.</p><div class="memo" id="memo" aria-live="polite"></div></div>
+<form id="form"><fieldset><legend>무엇을 도와드릴까요?</legend><div class="row" id="kinds"></div></fieldset>
+<input type="hidden" id="f-items" name="고칠 곳"><input type="hidden" id="f-length" name="줄일 길이"><input type="hidden" id="f-rush" name="당일"><input type="hidden" id="f-won" name="합계"><input type="hidden" id="f-days" name="걸리는 날">
+<label for="f-name">이름<input id="f-name" name="이름" autocomplete="name" required></label>
+<label for="f-contact">전화번호나 이메일<input id="f-contact" name="연락처" required></label>
+<label for="f-date" class="wide">가져오실 날<input id="f-date" name="가져오실 날" type="date"></label>
+<label for="f-text" class="wide">내용<textarea id="f-text" name="내용" rows="5" required></textarea></label>
+<div class="wide"><button class="go" id="send">문의 보내기</button><p id="result" role="status"></p></div></form>
+</section>
+</main>
+<footer><b data-shop="name"></b><p>상호, 주소, 전화번호, 가격은 모두 견본입니다.</p><a href="#top">맨 위로</a></footer>
+<script src="data.js"></script><script src="script.js"></script><script src="preview.js"></script>
+</body></html>
