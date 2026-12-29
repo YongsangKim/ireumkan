@@ -38,7 +38,7 @@ $('d-price').innerHTML=[...S.ways,...[S.form,S.admin].map(x=>({id:x.id+' 추가'
 const refund=S.refund.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');$('f-refund').innerHTML=refund;
 $('termList').innerHTML=S.terms.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')+`<div><dt>환불</dt><dd><dl class="refund">${refund}</dl></dd></div>`;
 $('biz').innerHTML=S.biz.filter(([,b])=>b).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
-$('visitNote').hidden=!(S.gaId||S.draft);
+{const d=[...$('biz').children].find(d=>d.firstElementChild.textContent==='이메일');if(d){const c=document.createElement('dd');c.append($('policyOpen'));d.className='mail';d.append(c)}}
 const fits=['전체',...S.kinds];
 $('fits').innerHTML=fits.map((f,i)=>`<button data-fit="${esc(f)}" aria-pressed="${!i}">${esc(f)}</button>`).join('');
 $('cards').innerHTML=T.map(t=>`<a class="card" href="#${t.id}" data-card="${t.id}"><span class="shot" style="--back:${t.back}"><img class="pc" src="img/${t.id}-pc.jpg" alt="" width="1280" height="800"><img class="ph" src="img/${t.id}-phone.jpg" alt="" width="390" height="780"></span><h3>${esc(t.name)}</h3><p>${esc(t.line)}</p><small>${esc(t.fit.join(', '))}</small></a>`).join('');
@@ -83,6 +83,9 @@ pk.addEventListener('close',()=>{all('.pick').forEach(b=>b.setAttribute('aria-ex
 addEventListener('popstate',()=>{if(pkWait){pkWait=false;if(pk.open&&sheet.matches)pkPush();return}if(pk.open){pkBack=false;pk.close()}});addEventListener('resize',()=>{if(pk.open)pkPlace()});
 for(const i of ['mini','f-tpl'])$(i+'-b').onclick=()=>pkOpen(i);
 
+const policy=$('policy');$('policyOpen').onclick=()=>{policy.showModal();policy.querySelector('.policyBody').scrollTop=0};$('policyX').onclick=()=>policy.close();
+policy.addEventListener('click',e=>{if(e.target===policy||e.target.closest('a[href="#ask"]'))policy.close()});
+
 const view=$('view'),big=on=>{view.classList.toggle('on',on);$('full').textContent=on?'닫기':'크게 보기';$('full').setAttribute('aria-pressed',on);document.body.style.overflow=on?'hidden':''};
 $('full').onclick=()=>big(!view.classList.contains('on'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&view.classList.contains('on')){big(false);$('full').focus()}});
@@ -101,7 +104,7 @@ sync()};
 if(st.v)for(const [k,v] of Object.entries(st.v))['템플릿','방법'].includes(k)?setRadio(k,v):k==='관리자'?$('f-admin').checked=true:k==='문의폼'?$('f-form').checked=true:form.elements[k]&&(form.elements[k].value=v);
 const kept=st.v?.['템플릿'];
 document.addEventListener('click',e=>{const a=e.target.closest('[data-way]');if(a){setRadio('방법',a.dataset.way);save()}if(e.target.closest('[data-admin]')){$('f-admin').checked=true;save()}const x=e.target.closest('[data-form]');if(x){setRadio('방법',S.ways[0].id);$('f-form').checked=true;save()}if(a||x||e.target.closest('[data-admin]')){recap();save()}});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href="#ask"]');if(a)note('ask_click',{from:a.closest('nav')?'menu':a.closest('#detail')?'detail':'price'})});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#ask"]');if(a&&!a.closest('#policy'))note('ask_click',{from:a.closest('nav')?'menu':a.closest('#detail')?'detail':'price'})});
 form.addEventListener('input',e=>{if(!asked&&['f-name','f-contact','f-text'].includes(e.target.id)&&e.target.value){asked=true;note('ask_start',{template:chosen()?.name||LATER})}});
 addEventListener('message',e=>{const d=e.data;const t=by(st.tpl);if(!d||d.kind!=='uvibe-color'||!t.colors||d.color===colorOf(t)[0]||![...document.querySelectorAll('.stage iframe')].some(f=>f.contentWindow===e.source))return;if(!t.colors.some(c=>c[0]===d.color))return;st.colors[t.id]=d.color;all('#d-colors input').forEach(i=>i.checked=i.value===d.color);sync()});
 addEventListener('hashchange',route);route();if(kept&&!by(location.hash.slice(1))){setRadio('템플릿',kept);sync()}
