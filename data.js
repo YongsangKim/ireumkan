@@ -1,5 +1,6 @@
 window.SITE = {
   formUrl: 'https://script.google.com/macros/s/AKfycbztIqi0OoJ6Gu53tcZ4AA_prF6b9XYg8g6xVJnQVmpybKSwVUckOlxvPRRObp9rPVo4/exec',
+  gaId: 'G-J5ZTMDRG80',
   kinds: ['음식', '미용', '카페', '수업과 공방', '생활', '여행', '전시'],
   templates: [
     {

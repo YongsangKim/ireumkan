@@ -9,6 +9,7 @@ if(!st.free){st.free=1;if(st.v)delete st.v['방법']}
 const colorOf=t=>t.colors?(t.colors.find(c=>c[0]===st.colors[t.id])||t.colors[0]):null;
 const backOf=t=>t.colors?.some(c=>c[2].toLowerCase()===t.back.toLowerCase())?colorOf(t)[2]:t.back;
 const form=$('form'),read=()=>Object.fromEntries(new FormData(form));
+const note=(n,v)=>{try{window.visit(n,v)}catch{}};let named=false,asked=false;
 const save=()=>{st.v=read();try{sessionStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 
 const views=[];
@@ -37,6 +38,7 @@ $('d-price').innerHTML=[...S.ways,...[S.form,S.admin].map(x=>({id:x.id+' 추가'
 const refund=S.refund.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');$('f-refund').innerHTML=refund;
 $('termList').innerHTML=S.terms.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')+`<div><dt>환불</dt><dd><dl class="refund">${refund}</dl></dd></div>`;
 $('biz').innerHTML=S.biz.filter(([,b])=>b).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+$('visitNote').hidden=!(S.gaId||S.draft);
 const fits=['전체',...S.kinds];
 $('fits').innerHTML=fits.map((f,i)=>`<button data-fit="${esc(f)}" aria-pressed="${!i}">${esc(f)}</button>`).join('');
 $('cards').innerHTML=T.map(t=>`<a class="card" href="#${t.id}" data-card="${t.id}"><span class="shot" style="--back:${t.back}"><img class="pc" src="img/${t.id}-pc.jpg" alt="" width="1280" height="800"><img class="ph" src="img/${t.id}-phone.jpg" alt="" width="390" height="780"></span><h3>${esc(t.name)}</h3><p>${esc(t.line)}</p><small>${esc(t.fit.join(', '))}</small></a>`).join('');
@@ -56,7 +58,7 @@ const sum=w?money(won(w.price)+(!free&&box.checked?won(S.form.price):0)+(f['관�
 const h=rows.map(([a,b])=>`<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')+`<div class="sum"><b>예상 합계</b><strong${w?'':' class="none"'}>${esc(sum)}</strong></div><p>부가세 포함입니다. 전용 주소를 쓰시면 등록비는 해마다 실비로 따로 받습니다.</p>`;if($('total').innerHTML!==h)$('total').innerHTML=h};
 const recap=()=>{face();card();total();const a=summary();$('picked').innerHTML='<b>함께 보낼 미리보기 설정</b>'+(a.length?a.map(x=>`<div>${esc(x)}</div>`).join(''):'<div>아직 넣어 본 내용이 없습니다.</div>')};
 const sync=()=>{all('.shop').forEach(i=>{if(i.value!==st.name)i.value=st.name});views.forEach(v=>v.send());recap();save()};
-all('.shop').forEach(i=>i.addEventListener('input',()=>{st.name=i.value;$('result').textContent='';sync()}));
+all('.shop').forEach(i=>i.addEventListener('input',()=>{st.name=i.value;$('result').textContent='';sync();if(!named&&i.value){named=true;note('name_try',{template:by(st.tpl).name})}}));
 const pick=(id,radio=true)=>{st.tpl=id;$('mini').value=id;$('open').href='#'+id;if(radio)setRadio('템플릿',by(id).name)};
 const choose=id=>{pick(id);hero.show(id);sync()};
 $('mini').onchange=e=>choose(e.target.value);
@@ -93,12 +95,14 @@ $('d-colorBox').hidden=!t.colors;if(t.colors)$('d-colors').innerHTML=radio('색'
 
 const jump=e=>e.scrollIntoView({behavior:'instant'});
 const route=()=>{const h=location.hash.slice(1),t=by(h);big(false);$('home').hidden=!!t;$('detail').hidden=!t;
-if(t){hero.clear();pick(t.id);detail(t);document.title=t.name+' | 이름칸';scrollTo({top:0,behavior:'instant'});$('d-name').focus({preventScroll:true})}
+if(t){hero.clear();pick(t.id);detail(t);document.title=t.name+' | 이름칸';scrollTo({top:0,behavior:'instant'});$('d-name').focus({preventScroll:true});note('template_view',{template:t.name,kind:t.kind})}
 else{const back=document.title!=='이름칸 | 홈페이지 템플릿';live.clear();document.title='이름칸 | 홈페이지 템플릿';pick(st.tpl,false);hero.show(st.tpl);const e=h&&$(h);if(e&&back)jump(e)}
 sync()};
 if(st.v)for(const [k,v] of Object.entries(st.v))['템플릿','방법'].includes(k)?setRadio(k,v):k==='관리자'?$('f-admin').checked=true:k==='문의폼'?$('f-form').checked=true:form.elements[k]&&(form.elements[k].value=v);
 const kept=st.v?.['템플릿'];
 document.addEventListener('click',e=>{const a=e.target.closest('[data-way]');if(a){setRadio('방법',a.dataset.way);save()}if(e.target.closest('[data-admin]')){$('f-admin').checked=true;save()}const x=e.target.closest('[data-form]');if(x){setRadio('방법',S.ways[0].id);$('f-form').checked=true;save()}if(a||x||e.target.closest('[data-admin]')){recap();save()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#ask"]');if(a)note('ask_click',{from:a.closest('nav')?'menu':a.closest('#detail')?'detail':'price'})});
+form.addEventListener('input',e=>{if(!asked&&['f-name','f-contact','f-text'].includes(e.target.id)&&e.target.value){asked=true;note('ask_start',{template:chosen()?.name||LATER})}});
 addEventListener('message',e=>{const d=e.data;const t=by(st.tpl);if(!d||d.kind!=='uvibe-color'||!t.colors||d.color===colorOf(t)[0]||![...document.querySelectorAll('.stage iframe')].some(f=>f.contentWindow===e.source))return;if(!t.colors.some(c=>c[0]===d.color))return;st.colors[t.id]=d.color;all('#d-colors input').forEach(i=>i.checked=i.value===d.color);sync()});
 addEventListener('hashchange',route);route();if(kept&&!by(location.hash.slice(1))){setRadio('템플릿',kept);sync()}
 
@@ -108,12 +112,12 @@ up.onclick=()=>{scrollTo({top:0});document.querySelector('.logo').focus({prevent
 
 let askId='';
 form.addEventListener('input',()=>{askId='';$('result').textContent='';recap();save()});
-form.addEventListener('submit',async e=>{e.preventDefault();const {_honey,관리자,문의폼,...f}=read(),r=$('result');f['방법']||='고르지 않음';if(문의폼&&f['방법']!==S.form.free)f['방법']+=' + '+S.form.id;if(관리자)f['방법']+=' + '+S.admin.id;if(_honey)return;
+form.addEventListener('submit',async e=>{e.preventDefault();const {_honey,관리자,문의폼,...f}=read(),r=$('result');f['방법']||='고르지 않음';const way=f['방법'];if(문의폼&&f['방법']!==S.form.free)f['방법']+=' + '+S.form.id;if(관리자)f['방법']+=' + '+S.admin.id;if(_honey)return;
 if(!f['이름'].trim()||!f['연락처'].trim()){r.textContent='이름과 연락처를 적어 주세요.';return}
 const v={...f,미리보기:summary().join(' / ')||'없음',_id:askId=askId||Date.now()+'-'+Math.random().toString(36).slice(2)};
 if(!S.formUrl){r.textContent='아직 문의 접수를 연결하지 않아 실제로 보내지 않았습니다.';return}
 $('send').disabled=true;r.textContent='보내는 중입니다. 잠시만 기다려 주세요.';
-try{const q=await fetch(S.formUrl,{method:'POST',body:JSON.stringify(v)}),j=await q.json().catch(()=>({}));if(!q.ok||String(j.success)!=='true')throw 0;askId='';['f-name','f-contact','f-text'].forEach(i=>$(i).value='');$('f-agree').checked=false;save();r.textContent='문의를 보냈습니다. 확인하고 연락드리겠습니다.'}
+try{const q=await fetch(S.formUrl,{method:'POST',body:JSON.stringify(v)}),j=await q.json().catch(()=>({}));if(!q.ok||String(j.success)!=='true')throw 0;askId='';['f-name','f-contact','f-text'].forEach(i=>$(i).value='');$('f-agree').checked=false;save();r.textContent='문의를 보냈습니다. 확인하고 연락드리겠습니다.';note('generate_lead',{template:f['템플릿']||LATER,way})}
 catch{r.textContent='문의를 보내지 못했습니다. 잠시 뒤 다시 보내 주세요.'}
 $('send').disabled=false});
 }
