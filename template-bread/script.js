@@ -39,7 +39,6 @@ paint(S.start);
 window.paintShop=paint;
 
 let slotIdx=Math.max(0,S.slots.findIndex(x=>x.time===S.startSlot));
-let selectedId=S.breads.find(b=>b.time===S.slots[slotIdx].time)?.id||S.breads[0].id;
 const cart={};
 const CART_KEY='shop-bread-cart';
 let lastAuto='';
@@ -49,9 +48,9 @@ $('kinds').innerHTML=kinds.map((k,i)=>`<label class="chip"><input type="radio" i
 const read=()=>Object.fromEntries(new FormData(form));
 const setKind=v=>form.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===v);
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(read()))}catch{}};
-const saveCart=()=>{try{sessionStorage.setItem(CART_KEY,JSON.stringify({cart,lastAuto,slotIdx,selectedId}))}catch{}};
+const saveCart=()=>{try{sessionStorage.setItem(CART_KEY,JSON.stringify({cart,lastAuto,slotIdx}))}catch{}};
 try{const old=JSON.parse(sessionStorage.getItem(KEY)||'null');if(old)for(const [k,v] of Object.entries(old))k==='종류'?setKind(v):form.elements[k]&&(form.elements[k].value=v)}catch{}
-try{const saved=JSON.parse(sessionStorage.getItem(CART_KEY)||'null');if(saved){if(saved.cart&&typeof saved.cart==='object')for(const [k,v] of Object.entries(saved.cart))if(S.breads.some(b=>b.id===k)&&Number(v)>0)cart[k]=Number(v);if(typeof saved.lastAuto==='string')lastAuto=saved.lastAuto;if(Number.isInteger(saved.slotIdx)&&saved.slotIdx>=0&&saved.slotIdx<S.slots.length)slotIdx=saved.slotIdx;if(typeof saved.selectedId==='string'&&S.breads.some(b=>b.id===saved.selectedId))selectedId=saved.selectedId}}catch{}
+try{const saved=JSON.parse(sessionStorage.getItem(CART_KEY)||'null');if(saved){if(saved.cart&&typeof saved.cart==='object')for(const [k,v] of Object.entries(saved.cart))if(S.breads.some(b=>b.id===k)&&Number(v)>0)cart[k]=Number(v);if(typeof saved.lastAuto==='string')lastAuto=saved.lastAuto;if(Number.isInteger(saved.slotIdx)&&saved.slotIdx>=0&&saved.slotIdx<S.slots.length)slotIdx=saved.slotIdx}}catch{}
 
 const orderSummary=()=>{
 const picked=S.breads.filter(b=>cart[b.id]>0);
@@ -96,17 +95,25 @@ const renderBag=()=>{
 const {line,total,picked}=orderSummary();
 $('bagTotal').textContent=won(total);
 $('f-pick').value=picked.map(b=>`${b.name} ${cart[b.id]}개`).join(', ');$('f-won').value=picked.length?won(total):'';
-$('bagList').textContent=picked.length?line:'진열대에서 빵을 눌러 담아 보세요.';
+keepFocus($('bagList'),()=>{
+$('bagList').innerHTML=picked.length
+?`<ul class="bag-items">${picked.map(b=>{const cnt=cart[b.id];return `<li class="bag-row"><span class="bag-name">${esc(b.name)}</span><span class="bag-amt">${won(b.price*cnt)}</span><span class="bag-qty" aria-label="${esc(b.name)} 개수 조절"><button type="button" data-act="dec" data-id="${esc(b.id)}" aria-label="${esc(b.name)} 한 개 빼기">-</button><span class="bag-cnt">${cnt}</span><button type="button" data-act="inc" data-id="${esc(b.id)}" aria-label="${esc(b.name)} 한 개 담기">+</button></span></li>`;}).join('')}</ul>`
+:'<p class="bag-empty">진열대에서 빵을 눌러 담아 보세요.</p>';
+});
 $('bagClear').disabled=!picked.length;
 $('ticket').innerHTML=`<h3>예약 내역 미리보기</h3><p>${picked.length?esc(line):'아직 고른 빵이 없습니다. 위 진열대나 가격표에서 담아 보세요.'}</p>`;
 };
 
-const renderDetail=()=>{
-keepFocus($('detail'),()=>{
-const b=S.breads.find(x=>x.id===selectedId)||S.breads[0];
-const count=cart[b.id]||0;
-$('detail').innerHTML=`<div><h3>${esc(b.name)}</h3><div class="detail-meta">${esc(b.time)} 출고 · ${won(b.price)}</div><p>${esc(b.text)}</p></div>
-<div class="qty" aria-label="${esc(b.name)} 개수 조절"><button type="button" data-act="dec" data-id="${esc(b.id)}" aria-label="${esc(b.name)} 한 개 빼기" aria-disabled="${count?'false':'true'}">-</button><span>${count}</span><button type="button" data-act="inc" data-id="${esc(b.id)}" aria-label="${esc(b.name)} 한 개 담기">+</button></div>`;
+const syncCounts=()=>{
+$('rack').querySelectorAll('[data-bread]').forEach(btn=>{
+const cnt=cart[btn.dataset.bread]||0;
+btn.setAttribute('aria-pressed',String(cnt>0));
+const badge=btn.querySelector('.slot-badge');
+if(badge){badge.textContent=cnt?String(cnt):'';badge.hidden=!cnt;}
+});
+$('ledger').querySelectorAll('.item-add[data-id]').forEach(btn=>{
+const cnt=cart[btn.dataset.id]||0;
+btn.textContent=cnt?`담음 (${cnt}) +`:'담기 +';
 });
 };
 
@@ -118,7 +125,6 @@ $('clockNote').textContent=curSlot.note;
 $('timeRange').value=String(slotIdx);
 $('timeBtns').querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.slot)===slotIdx)));
 const readyList=S.breads.filter(b=>b.time<=curSlot.time);
-if(!readyList.some(b=>b.id===selectedId)&&readyList.length)selectedId=readyList[readyList.length-1].id;
 $('rackCount').textContent=`진열된 빵 ${readyList.length} / ${S.breads.length}종`;
 keepFocus($('rack'),()=>{
 $('rack').innerHTML=S.breads.map(b=>{
@@ -128,10 +134,9 @@ if(!ready){
 return `<div class="slot empty" aria-label="${esc(b.name)} ${esc(b.time)} 예정"><span class="slot-wait">${esc(b.time)}<br>굽는 예정</span></div>`;
 }
 const art=picOf(b)?`<img src="${esc(b.image)}" alt="${esc(b.name)}" data-pic>`:breadSvg(b.shape);
-return `<button type="button" class="slot ready${picOf(b)?' photo':''}" data-bread="${esc(b.id)}" aria-pressed="${b.id===selectedId}">${cnt?`<span class="slot-badge">${cnt}</span>`:''}<span class="slot-art">${art}</span><span class="slot-name">${esc(b.name)}</span><span class="slot-price">${won(b.price)}</span></button>`;
+return `<button type="button" class="slot ready${picOf(b)?' photo':''}" data-bread="${esc(b.id)}" aria-pressed="${cnt>0}"><span class="slot-badge"${cnt?'':' hidden'}>${cnt||''}</span><span class="slot-art">${art}</span><span class="slot-name">${esc(b.name)}</span><span class="slot-price">${won(b.price)}</span></button>`;
 }).join('');
 });
-renderDetail();
 };
 
 const badPic=new Set();
@@ -153,9 +158,7 @@ return `<li>${pics?`<div class="item-pic">${picOf(b)?`<img src="${esc(b.image)}"
 const changeQty=(id,delta)=>{
 const next=Math.max(0,(cart[id]||0)+delta);
 if(next)cart[id]=next;else delete cart[id];
-selectedId=id;
-renderRack();
-renderLedger();
+syncCounts();
 renderBag();
 syncTextArea();
 };
@@ -168,10 +171,9 @@ const btn=e.target.closest('[data-bread]');
 if(!btn)return;
 changeQty(btn.dataset.bread,1);
 });
-$('detail').addEventListener('click',e=>{
+$('bagList').addEventListener('click',e=>{
 const btn=e.target.closest('[data-act]');
 if(!btn)return;
-if(btn.getAttribute('aria-disabled')==='true')return;
 changeQty(btn.dataset.id,btn.dataset.act==='inc'?1:-1);
 });
 $('ledger').addEventListener('click',e=>{
@@ -181,8 +183,7 @@ changeQty(btn.dataset.id,1);
 });
 $('bagClear').addEventListener('click',()=>{
 Object.keys(cart).forEach(k=>delete cart[k]);
-renderRack();
-renderLedger();
+syncCounts();
 renderBag();
 syncTextArea();
 });
