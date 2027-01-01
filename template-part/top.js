@@ -21,7 +21,14 @@ $('f-dye').innerHTML=['고르지 않음',...S.dyes.map(d=>d.name)].map(n=>`<opti
 const cheap=()=>{const least=(S.who==='men'?S.men.services:S.services).find(s=>s.name===S.dyeService);$('dyeWon').textContent=least?`${least.name} ${Math.min(...least.prices).toLocaleString('ko-KR')}원부터`:''};
 const paint=id=>{hue=Math.max(0,S.dyes.findIndex(d=>d.id===id));const d=S.dyes[hue],[h,s,l]=d.tone,to=document.body.style;to.setProperty('--ink',d.deep);to.setProperty('--pop',`hsl(${h} ${s}% ${Math.min(l,33)}%)`);to.setProperty('--bg',`hsl(${h} ${Math.min(90,s+20)}% 87%)`);to.setProperty('--soft',`hsl(${h} ${s}% 93%)`);
 $('dyeName').textContent=d.name;$('dyeAsk').textContent=`${d.name}${(d.name.charCodeAt(d.name.length-1)-44032)%28%28>0&&(d.name.charCodeAt(d.name.length-1)-44032)%28!==8?'으로':'로'} 예약 문의`;[...$('dyes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===hue));comb()};
-$('dyes').onclick=e=>{const b=e.target.closest('button');if(b)window.paintShop(S.dyes[b.dataset.dye].id)};
+const dyes=$('dyes');let drag=null,skipClick=false;
+const pickNearest=x=>{const btns=[...dyes.children];let best=0,dist=Infinity;for(let i=0;i<btns.length;i++){const r=btns[i].getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2));if(d<dist){dist=d;best=i}}if(best!==hue)window.paintShop(S.dyes[best].id)};
+dyes.addEventListener('pointerdown',e=>{if(e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false}});
+dyes.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved){if(Math.abs(dx)<4||Math.abs(dx)<Math.abs(dy))return;drag.moved=true;try{dyes.setPointerCapture(e.pointerId)}catch{}}pickNearest(e.clientX)});
+const endDrag=e=>{if(!drag||drag.id!==e.pointerId)return;if(drag.moved){skipClick=true;setTimeout(()=>{skipClick=false},0)}try{if(dyes.hasPointerCapture&&dyes.hasPointerCapture(e.pointerId))dyes.releasePointerCapture(e.pointerId)}catch{}drag=null};
+dyes.addEventListener('pointerup',endDrag);
+dyes.addEventListener('pointercancel',endDrag);
+dyes.onclick=e=>{if(skipClick){skipClick=false;return}const b=e.target.closest('button');if(b)window.paintShop(S.dyes[b.dataset.dye].id)};
 $('dyeAsk').onclick=()=>{$('f-dye').value=S.dyes[hue].name;window.Shop.job(S.dyeService)};
 window.Top={paint,sync:cheap};
 window.Art.front=name=>`<svg viewBox="0 0 640 620" role="img" aria-label="밤에 불을 켠 가게 앞모습"><path d="M-1800 560H1800V620H-1800Z" opacity=".28"/><path d="M40 86H600V560H40Z" style="fill:var(--ink)"/><path d="M24 70H616V98H24Z" fill="#fff6ec"/><path d="M76 122H564V218H76Z" style="fill:var(--bg)"/><text x="320" y="190" text-anchor="middle" font-size="68" style="fill:var(--ink);font-family:var(--big)">${name}</text>
